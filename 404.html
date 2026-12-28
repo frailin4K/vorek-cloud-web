@@ -1018,6 +1018,26 @@ function gateLogin(err=""){
     me=data.user;gateConnect();
   };
 }
+function gateRecovery(err=""){
+  $("#gate").style.display="grid";$("#app").style.display="none";$("#gateCard").classList.remove("splash");
+  $("#gateCard").innerHTML=`
+   <img class="logo" src="/assets/logo-cloud.png?v=1.8.1" alt="VOREK">
+   <h1>VOREK Cloud</h1>
+   <p class="sub">Pon tu contraseña nueva para frailin@vorek.lat.</p>
+   <form id="loginForm">
+     ${err?`<div class="gate-err" style="display:block">${esc(err)}</div>`:""}
+     <label>Nueva contraseña<input id="loginPass" type="password" autocomplete="new-password" placeholder="Contraseña nueva" required></label>
+     <button class="btn" style="justify-content:center" id="loginBtn">Guardar contraseña</button>
+   </form>`;
+  $("#loginForm").onsubmit=async e=>{
+    e.preventDefault();
+    const btn=$("#loginBtn");btn.disabled=true;btn.textContent="Guardando…";
+    const {data,error}=await sb.auth.updateUser({password:$("#loginPass").value});
+    if(error){gateRecovery("No se pudo guardar: "+error.message);return}
+    history.replaceState(null,"",location.pathname);
+    me=data.user;gateConnect();
+  };
+}
 const CLOUDUP_SVG=`<svg class="cloudup" viewBox="0 0 210 170" aria-hidden="true"><g class="cloudbody"><path d="M58 108a30 30 0 0 1-4-59.6A42 42 0 0 1 136 34a34 34 0 0 1 30 33.4A27 27 0 0 1 158 108Z" fill="var(--accent)"/></g><line class="trail" x1="105" y1="112" x2="105" y2="150" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" opacity=".45"/><g class="upfile"><rect x="88" y="104" width="34" height="42" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5"/><path d="M96 118h18M96 127h18M96 136h11" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" opacity=".65"/></g><g class="uparrow"><path d="M105 96V74M93 86l12-12 12 12" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
 async function gateConnect(err=""){
   $("#gate").style.display="grid";$("#app").style.display="none";
@@ -2278,6 +2298,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch
     const v=params.get("view");if(v&&TITLES[v])go(v);
     return;
   }
+  if(/type=recovery/.test(location.hash)){await sb.auth.getSession();gateRecovery();return}
   const {data}=await sb.auth.getSession();
   if(data?.session?.user){me=data.session.user;gateConnect()}
   else gateLogin();
