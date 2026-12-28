@@ -1,3 +1,7 @@
+VOREK Cloud web v1.6.2
+2026-12-28
+Texto de subida simple: fuera «parte X de Y», solo «Subiendo…», MB, velocidad, tiempo y porcentaje, iconos pausar/cancelar completamente redondos. La subida por partes sigue por dentro.
+
 VOREK Cloud web v1.6.1
 2026-12-28
 Arreglo 400 vista previa foto: el puente prueba todas las variantes de cabeceras (antes un 400 de la primera cortaba el bucle), no manda cookie ni Referer al CDN firmado tras redireccion, registra estado/host en logs sin secretos y responde motivo real en espanol (502 upstream, 410 enlace caducado, 400 enlace no valido, 401 sesion). Frontend lee el motivo, reintenta con enlace temporal nuevo y respaldo miniatura grande. Bordes completamente redondos: botones, buscador, pastillas, campos, menus, barra de seleccion, toasts y movil en pastilla; tarjetas, modales y vista previa con radio maximo sin deformar; claro y oscuro.
