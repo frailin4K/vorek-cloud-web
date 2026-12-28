@@ -374,7 +374,6 @@ html[data-theme="dark"] #gate{background:#09090b}
     <aside>
       <div class="brand"><img src="/assets/logo-cloud.png?v=1.6.0" alt="VOREK Cloud"><span>Tu nube personal · carpeta VorekCloud</span></div>
       <nav id="nav"></nav>
-      <div class="connbox" id="connBox"></div>
     </aside>
     <main>
       <div class="topbar">
@@ -722,7 +721,7 @@ function gateLogin(err=""){
      <label>Contraseña<input id="loginPass" type="password" autocomplete="current-password" placeholder="Tu contraseña de VREK" required></label>
      <button class="btn" style="justify-content:center" id="loginBtn">Entrar a mi nube</button>
    </form>
-   <p class="gate-note">VOREK Cloud es privado: solo la cuenta propietaria puede entrar.<br>Sin planes ni pagos, es tu herramienta personal.</p>`;
+   `;
   $("#loginForm").onsubmit=async e=>{
     e.preventDefault();
     const btn=$("#loginBtn");btn.disabled=true;btn.innerHTML='<span class="spin"></span> Entrando…';
@@ -748,7 +747,7 @@ async function gateConnect(err=""){
       const r=await api("connection-status");
       if(r.saved&&r.valid){
         savedConn=true;ndus="";tbUser=r.user;quota=r.quota;
-        enterApp();toast("Conectado como "+(tbUser?.name||"tu cuenta")+" · sin pegar nada");
+        enterApp();toast("Hola, "+(tbUser?.name||"Frailin"));
         return;
       }
       if(r.saved&&!r.valid)err="Tu conexión guardada de TeraBox caducó. Pega una sesión nueva y la reemplazo en tu cuenta.";
@@ -771,8 +770,7 @@ async function gateConnect(err=""){
        <span>Guardar en mi cuenta<small>Queda cifrada en el servidor, asociada a tu cuenta VREK. La próxima vez entras directo sin pegar nada. Nunca se muestra ni vuelve a tu navegador.</small></span></label>
      <button class="btn" style="justify-content:center" id="connectBtn">Conectar mi nube</button>
    </form>
-   <p class="gate-note">Tu sesión se guarda cifrada y solo el puente seguro la descifra tras comprobar que eres la cuenta propietaria. Puedes borrarla cuando quieras en Configuración. Igual caducará algún día: ese día pegas una nueva una sola vez.<br><br>
-   <button id="signOutBtn" style="color:var(--mut);font-weight:700;text-decoration:underline">Cerrar sesión de VREK</button></p>`;
+   </form>`;
   $("#connectForm").onsubmit=async e=>{
     e.preventDefault();
     const btn=$("#connectBtn");btn.disabled=true;btn.innerHTML='<span class="spin"></span> Conectando…';
@@ -843,12 +841,6 @@ function renderNav(){
   const chip=$("#connChip");
   if(demo){chip.textContent="Sin conectar";chip.className="chip amber"}
   else{chip.textContent="● "+(tbUser?.name||"TeraBox conectado");chip.className="chip green"}
-  const box=$("#connBox");
-  if(box)box.innerHTML=demo
-    ? `<div class="ric">${ico("cloud",26)}</div><b>Conecta tu nube</b><p>Conecta tu TeraBox y queda guardado en tu cuenta.</p><button class="btn small" onclick="gateConnect()">Conectar</button>`
-    : `<div class="ric">${ico("cloud",26)}</div><b>Conectado como ${esc(tbUser?.name||"tu cuenta")}</b>
-       <p>${savedConn?"Conexión guardada cifrada en tu cuenta. Entras directo, sin pegar nada.":"Sesión solo de esta visita, sin guardar."}</p>
-       <button class="btn ghost small" onclick="disconnectSaved()">Desconectar</button>`;
 }
 function renderStorage(){
   const total=quota?.total||1099511627776, used=quota?.used||0;
@@ -1562,7 +1554,7 @@ function renderConfig(){
          <button class="btn ghost small" onclick="signOutAll()">Cerrar sesión</button>
        </div>
        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-         <div style="flex:1;min-width:220px"><b>TeraBox</b><div style="color:var(--faint);font-size:13px;line-height:1.5">${demo?"Sin conectar":"Conectado como "+esc(tbUser?.name||"tu cuenta")+(savedConn?" · conexión guardada cifrada en tu cuenta, entras directo sin pegar nada":" · sesión solo de esta visita")}</div></div>
+         <div style="flex:1;min-width:220px"><b>TeraBox</b><div style="color:var(--faint);font-size:13px;line-height:1.5">${demo?"Sin conectar":"Conectado como "+esc(tbUser?.name||"tu cuenta")}</div></div>
          <button class="btn ghost small" onclick="gateConnect()">${demo?"Conectar":"Cambiar sesión"}</button>
          ${!demo?`<button class="btn danger small" onclick="disconnectSaved()">Desconectar y borrar guardada</button>`:""}
        </div>
@@ -1578,12 +1570,6 @@ function renderConfig(){
          <div style="flex:1;min-width:220px"><b>Atajos</b><div style="color:var(--faint);font-size:13px;line-height:1.6">Ctrl+K buscar · Ctrl+A seleccionar todo · Supr eliminar · Enter abrir · ←/→ en vista previa · Esc cerrar</div></div>
        </div>
      </div>
-     <p style="color:var(--faint);font-size:12.5px;line-height:1.6;margin-top:24px">
-       Honesto: TeraBox no tiene API oficial, así que esto usa su API interna web con tu sesión.
-       Tu conexión guardada va cifrada en el servidor y solo el puente la descifra tras comprobar
-       que eres la cuenta propietaria; nunca vuelve a tu navegador. La sesión de TeraBox caducará
-       algún día y ese día pegas una nueva una sola vez. La cuenta gratis admite archivos de hasta
-       4 GB y la descarga puede ir lenta: no uses esto como única copia de lo importante.</p>
    </div>`;
 }
 function setTheme(t){
