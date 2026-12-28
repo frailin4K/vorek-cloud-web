@@ -1,6 +1,6 @@
 VOREK Cloud web v1.8.1
 2026-12-28
-Sin brillos: fuera resplandores y degradados brillantes; en claro se conservan las sombras suaves hermosas tal cual, en oscuro acabado mate sin sombras ni resplandor. Se mantiene la propuesta aprobada y todas las funciones. Miniaturas reales de muy baja calidad en filas Archivos/lista, cuadricula y recientes, con cache; si el listado no trae miniatura el puente la busca por fs_id en su carpeta e icono solo de respaldo. Boton Cerrar sesion con icono en Configuracion, con confirmacion propia, sin borrar el ndus guardado en la cuenta.
+Sin brillos: fuera resplandores y degradados brillantes; en claro se conservan las sombras suaves hermosas tal cual, en oscuro acabado mate sin sombras ni resplandor. Se mantiene la propuesta aprobada y todas las funciones. Miniaturas reales de muy baja calidad en filas Archivos/lista, cuadricula y recientes, con cache; si el listado no trae miniatura el puente la busca por fs_id en su carpeta e icono solo de respaldo.
 
 VOREK Cloud web v1.8.0
 2026-12-28
