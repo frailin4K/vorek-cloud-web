@@ -5,11 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VOREK Cloud — cloud.vorek.lat</title>
 <meta name="description" content="Tu nube personal VOREK: tus archivos, en tu cuenta, desde cualquier navegador.">
-<link rel="icon" href="/assets/favicon-cloud.png?v=1.5.7">
+<link rel="icon" href="/assets/favicon-cloud.png?v=1.6.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#eceaf5">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="VOREK Cloud">
+<link rel="apple-touch-icon" href="/assets/favicon-cloud.png?v=1.6.0">
 <script>try{var _t=localStorage.getItem("vorek-cloud-theme");if(_t!=="dark"&&_t!=="light")_t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=_t}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>
 :root{
@@ -325,6 +331,27 @@ html[data-theme="dark"] #gate{background:#09090b}
 @keyframes arrowup{0%,100%{transform:translateY(4px)}50%{transform:translateY(-5px)}}
 @keyframes trailmove{to{stroke-dashoffset:-20}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== v1.6 producto terminado ===== */
+.ctxmenu{position:fixed;z-index:90;min-width:220px;padding:7px;border-radius:16px;background:var(--surface);border:1px solid var(--stroke);box-shadow:var(--shadow);display:none}
+.ctxmenu.open{display:grid}.ctxmenu button{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:11px;font-weight:700;text-align:left}
+.ctxmenu button:hover{background:var(--surface2)}.ctxmenu button.danger{color:var(--red)}
+.favbtn{position:absolute;top:12px;right:12px;z-index:2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--faint);box-shadow:var(--shadow-sm)}
+.favbtn.on{color:#f5a623}.foldercard .favbtn{right:40px}
+.dotsbtn{position:absolute;top:12px;right:12px;z-index:2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--mut);background:transparent}
+.dotsbtn:hover{background:var(--surface3)}
+.file .favbtn{right:48px}
+[draggable="true"]{cursor:grab}.droptarget{outline:2px dashed var(--accent);outline-offset:-4px;background:var(--accent-soft)!important}
+.filterbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-4px 0 16px}
+.filterbar select{width:auto;border-radius:999px;padding:8px 13px;font-weight:700;font-size:13px;background:var(--surface2);border:0}
+.actrow{display:flex;gap:13px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--surface2)}
+.actrow .grow{flex:1;min-width:0}.actrow .meta{color:var(--faint);font-size:12.5px}
+.empty .eico{width:64px;height:64px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.foldercard .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arcwrap .big{margin-top:-46px}
+#previewBox{max-height:92dvh;overflow:auto}
+.pvtools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+@media(max-width:860px){.toolbar .btn.ghost{display:none}.toolbar .btn,.toolbar select,.toolbar .seg{flex:none}.selbar{justify-content:flex-start}.countpills{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.countpill{flex:none}main{padding-bottom:150px}}
 </style>
 </head>
 <body>
@@ -333,7 +360,7 @@ html[data-theme="dark"] #gate{background:#09090b}
 <section id="gate">
   <button class="themebtn" id="gateTheme" onclick="toggleTheme()" title="Cambiar claro / oscuro" aria-label="Cambiar claro / oscuro"><svg class="sun" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
   <div class="glass gate-card splash" id="gateCard">
-    <img class="logo" src="/assets/logo-cloud.png?v=1.5.7" alt="VOREK">
+    <img class="logo" src="/assets/logo-cloud.png?v=1.6.0" alt="VOREK">
     <h1>VOREK Cloud</h1>
     <svg class="cloudup" viewBox="0 0 210 170" aria-hidden="true"><defs><linearGradient id="cloudGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent-dark)"/></linearGradient></defs><g class="cloudbody"><path d="M58 108a30 30 0 0 1-4-59.6A42 42 0 0 1 136 34a34 34 0 0 1 30 33.4A27 27 0 0 1 158 108Z" fill="url(#cloudGrad)" opacity=".95"/></g><line class="trail" x1="105" y1="112" x2="105" y2="150" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" opacity=".45"/><g class="upfile"><rect x="88" y="104" width="34" height="42" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5"/><path d="M96 118h18M96 127h18M96 136h11" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" opacity=".65"/></g><g class="uparrow"><path d="M105 96V74M93 86l12-12 12 12" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
     <p>Abriendo tu nube…</p>
@@ -345,7 +372,7 @@ html[data-theme="dark"] #gate{background:#09090b}
 <div id="app">
   <div class="layout">
     <aside>
-      <div class="brand"><img src="/assets/logo-cloud.png?v=1.5.7" alt="VOREK Cloud"><span>Tu nube personal · carpeta VorekCloud</span></div>
+      <div class="brand"><img src="/assets/logo-cloud.png?v=1.6.0" alt="VOREK Cloud"><span>Tu nube personal · carpeta VorekCloud</span></div>
       <nav id="nav"></nav>
       <div class="connbox" id="connBox"></div>
     </aside>
@@ -372,15 +399,15 @@ html[data-theme="dark"] #gate{background:#09090b}
     </main>
     <section class="rightpanel">
       <div class="rhead"><span class="spacer"></span>
-        <button class="themebtn" onclick="toggleTheme()" title="Cambiar claro / oscuro" aria-label="Cambiar claro / oscuro"><svg class="sun" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button><button class="bell" title="Estado de tu nube" onclick="toast(demo?'Modo demo: conecta tu TeraBox':'Tu nube está conectada')"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i></i></button>
+        <button class="themebtn" onclick="toggleTheme()" title="Cambiar claro / oscuro" aria-label="Cambiar claro / oscuro"><svg class="sun" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button><button class="bell" title="Estado de tu nube" onclick="toast('Tu nube está conectada')"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i></i></button>
         <div class="avatar" id="avatarBox" title="Tu cuenta">F</div>
       </div>
-      <h3>Storage</h3>
+      <h3>Almacenamiento</h3>
       <div id="rightStorage"></div>
       <div id="rightBreak"></div>
       <button class="importzone" onclick="document.querySelector('#filePicker').click()">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98 6 6 0 0 0-11.6 1.4A4 4 0 0 0 7 19z"/><path d="M12 12v7m0-7-2.5 2.5M12 12l2.5 2.5"/></svg>
-        <div>Import Files</div><small>o arrastra tus archivos aquí</small>
+        <div>Subir archivos</div><small>o arrastra tus archivos aquí</small>
       </button>
       <h3 style="margin-top:26px">Recientes</h3>
       <div id="rightRecent"><p style="color:var(--faint);font-size:13px">Aquí verás tus archivos recientes.</p></div>
@@ -390,6 +417,7 @@ html[data-theme="dark"] #gate{background:#09090b}
 </div>
 
 <div class="selbar glass" id="selbar"></div>
+<div class="ctxmenu" id="ctxMenu" role="menu"></div>
 <div id="toast"></div>
 <div id="dropveil"><div>Suelta para subir a tu nube</div></div>
 
@@ -399,8 +427,8 @@ html[data-theme="dark"] #gate{background:#09090b}
     <b id="previewName" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b><span class="chip" id="previewCount"></span>
     <button class="btn ghost small" id="previewPrev" onclick="previewStep(-1)" title="Anterior">‹</button>
     <button class="btn ghost small" id="previewNext" onclick="previewStep(1)" title="Siguiente">›</button>
-    <button class="btn ghost small" id="previewDownload">Descargar</button>
-    <button class="btn ghost small" onclick="closePreview()">Cerrar</button>
+    <button class="btn ghost small" id="previewDownload" title="Descargar" aria-label="Descargar">⬇</button>
+    <button class="btn ghost small" onclick="closePreview()" title="Cerrar" aria-label="Cerrar">✕</button>
   </div>
   <div id="previewBody"></div>
 </div></div>
@@ -430,6 +458,7 @@ const urlString=(v,d=0)=>{
 const cleanMsg=m=>/\[object Object\]|Invalid URL/i.test(String(m||""))
   ? "No se pudo preparar el enlace del archivo. Inténtalo otra vez." : String(m||"");
 const fmtBytes=b=>{b=Number(b||0);if(b<1024)return b+" B";if(b<1048576)return (b/1024).toFixed(0)+" KB";if(b<1073741824)return (b/1048576).toFixed(1)+" MB";if(b<1099511627776)return (b/1073741824).toFixed(2)+" GB";return (b/1099511627776).toFixed(2)+" TB"};
+const plural=(n,w="archivo")=>n.toLocaleString("es")+" "+w+(n===1?"":"s");
 const fmtDate=ts=>{if(!ts)return"—";const d=new Date(ts*1000);return isNaN(d)?"—":d.toLocaleDateString("es-DO",{day:"numeric",month:"short",year:"numeric"})};
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),4200)}
 document.addEventListener("pointerdown",e=>{const b=e.target.closest("button");if(!b)return;b.classList.add("pressing");setTimeout(()=>b.classList.remove("pressing"),140)});
@@ -442,6 +471,8 @@ const P={
  video:'<rect x="2" y="5" width="15" height="14" rx="3"/><path d="m17 10 5-3v10l-5-3"/>',
  doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',
  share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+ star:'<path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9z"/>',
+ activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  trash:'<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>',
  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z"/>',
@@ -450,6 +481,20 @@ const P={
  archive:'<rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/>',
  up:'<path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',
  check:'<path d="M20 6 9 17l-5-5"/>',
+ download:'<path d="M12 4v12m0 0 4-4m-4 4-4-4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',
+ edit:'<path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5z"/>',
+ move:'<path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/>',
+ copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+ restore:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+ list:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+ rotate:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+ pause:'<path d="M9 5v14M15 5v14"/>',
+ play:'<path d="m7 4 13 8-13 8z"/>',
  cloud:'<path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98 6 6 0 0 0-11.6 1.4A4 4 0 0 0 7 19z"/>'
 };
 const ico=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[n]||P.file}</svg>`;
@@ -458,27 +503,31 @@ const ico=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="n
 /* ===== Estado ===== */
 const NAV=[
  ["inicio","home","Inicio"],["archivos","folder","Mis archivos"],["fotos","image","Fotos"],
- ["videos","video","Vídeos"],["documentos","doc","Documentos"],["compartidos","share","Compartidos"],
+ ["videos","video","Vídeos"],["documentos","doc","Documentos"],["favoritos","star","Favoritos"],["compartidos","share","Compartidos"],["actividad","activity","Actividad"],
  ["recientes","clock","Recientes"],["papelera","trash","Papelera"],["config","gear","Configuración"]
 ];
 const TITLES={inicio:["Inicio","Tus archivos, siempre a mano"],archivos:["Mis archivos","Todo tu almacenamiento"],
  fotos:["Fotos","Tus imágenes"],videos:["Vídeos","Tus vídeos"],documentos:["Documentos","Tus documentos"],
- compartidos:["Compartidos","Enlaces que has creado"],recientes:["Recientes","Lo último que subiste"],
+ favoritos:["Favoritos","Lo que marcas con estrella"],compartidos:["Compartidos","Enlaces que has creado"],actividad:["Actividad","Lo que has hecho en tu nube"],recientes:["Recientes","Lo último que subiste"],
  papelera:["Papelera","Lo eliminado, antes de irse del todo"],config:["Configuración","Tu nube, a tu manera"],
  buscar:["Buscar","Resultados en toda tu nube"]};
 const CATS={videos:1,fotos:3,documentos:4};
 let me=null, ndus="", tbUser=null, quota=null, demo=false;
 let view="inicio", dir="/VorekCloud", files=[], shares=[], selected=new Set(), layout="grid", sortBy="name";
 let transfers=[];
+let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem("vorek-cloud-favs")||"[]"))}catch{}
+let activityLog=[];try{activityLog=JSON.parse(localStorage.getItem("vorek-cloud-activity")||"[]")}catch{}
+function logActivity(txt){activityLog.unshift({txt,at:Date.now()});activityLog=activityLog.slice(0,80);try{localStorage.setItem("vorek-cloud-activity",JSON.stringify(activityLog))}catch{}}
+function toggleFav(id){favorites.has(id)?favorites.delete(id):favorites.add(id);try{localStorage.setItem("vorek-cloud-favs",JSON.stringify([...favorites]))}catch{}const f=findFile(id);logActivity((favorites.has(id)?"Marcaste favorito: ":"Quitaste favorito: ")+(f?.server_filename||""));renderFiles();if(view==="inicio")renderHome()}
 let savedConn=false, stats=null, visibleCount=120, lastSelIdx=-1, loadSeq=0, searchSeq=0;
 let returnCtx=null, downloading=false;
 try{layout=localStorage.getItem("vorek-cloud-layout")||layout;sortBy=localStorage.getItem("vorek-cloud-sort")||sortBy}catch{}
 const TYPE_META={
- documentos:{label:"Documents",icon:"doc",bg:"#fff4e0",fg:"#f59e0b",view:"documentos"},
- fotos:{label:"Photos",icon:"image",bg:"#e3f2ff",fg:"#2f7bff",view:"fotos"},
- videos:{label:"Videos",icon:"video",bg:"#ffe9e9",fg:"#ef4444",view:"videos"},
- musica:{label:"Musics",icon:"music",bg:"#f3e8ff",fg:"#9333ea",view:"recientes"},
- otros:{label:"Other Files",icon:"file",bg:"#ffe3ee",fg:"#ec4899",view:"archivos"}};
+ documentos:{label:"Documentos",icon:"doc",bg:"#fff4e0",fg:"#f59e0b",view:"documentos"},
+ fotos:{label:"Fotos",icon:"image",bg:"#e3f2ff",fg:"#2f7bff",view:"fotos"},
+ videos:{label:"Vídeos",icon:"video",bg:"#ffe9e9",fg:"#ef4444",view:"videos"},
+ musica:{label:"Música",icon:"music",bg:"#f3e8ff",fg:"#9333ea",view:"recientes"},
+ otros:{label:"Otros archivos",icon:"file",bg:"#ffe3ee",fg:"#ec4899",view:"archivos"}};
 function typeOf(f){
   const ext=(f.server_filename.split(".").pop()||"").toLowerCase();
   if(f.category===3||["jpg","jpeg","png","gif","webp","bmp","svg","heic","avif"].includes(ext))return"fotos";
@@ -547,7 +596,7 @@ async function bridgeFetch(u,opts={}){
   return r;
 }
 async function api(action,extra={},attempt=0){
-  if(demo) throw new Error("Estás en modo demo: conecta tu TeraBox para hacerlo de verdad");
+  if(demo) throw new Error("Conecta tu TeraBox para hacerlo de verdad");
   await freshSession(attempt>0&&api._forceRefresh===action);
   if(api._forceRefresh===action)api._forceRefresh="";
   let timer;
@@ -664,7 +713,7 @@ async function apiChunk(form,onProgress,signal,attempt=0){
 function gateLogin(err=""){
   $("#gate").style.display="grid";$("#app").style.display="none";$("#gateCard").classList.remove("splash");
   $("#gateCard").innerHTML=`
-   <img class="logo" src="/assets/logo-cloud.png?v=1.5.7" alt="VOREK">
+   <img class="logo" src="/assets/logo-cloud.png?v=1.6.0" alt="VOREK">
    <h1>VOREK Cloud</h1>
    <p class="sub">Tu nube personal. Entra con tu cuenta de VREK para abrirla.</p>
    <form id="loginForm">
@@ -691,7 +740,7 @@ async function gateConnect(err=""){
   $("#gate").style.display="grid";$("#app").style.display="none";
   if(!err&&!demo){
     $("#gateCard").classList.add("splash");
-    $("#gateCard").innerHTML=`<img class="logo" src="/assets/logo-cloud.png?v=1.5.7" alt="VOREK">
+    $("#gateCard").innerHTML=`<img class="logo" src="/assets/logo-cloud.png?v=1.6.0" alt="VOREK">
       <h1>VOREK Cloud</h1>`+CLOUDUP_SVG+`
       <p>Buscando tu conexión guardada…</p>
       <span class="uv-dots"><i></i><i></i><i></i></span>`;
@@ -707,7 +756,7 @@ async function gateConnect(err=""){
   }
   $("#gateCard").classList.remove("splash");
   $("#gateCard").innerHTML=`
-   <img class="logo" src="/assets/logo-cloud.png?v=1.5.7" alt="VOREK">
+   <img class="logo" src="/assets/logo-cloud.png?v=1.6.0" alt="VOREK">
    <h1>Conecta tu TeraBox</h1>
    <p class="sub">Tus archivos viven en tu cuenta de TeraBox de 1 TB.<br>Conéctala una vez y queda guardada en tu cuenta.</p>
    <div class="steps">
@@ -721,7 +770,6 @@ async function gateConnect(err=""){
      <label class="savecheck"><input type="checkbox" id="saveConn" checked>
        <span>Guardar en mi cuenta<small>Queda cifrada en el servidor, asociada a tu cuenta VREK. La próxima vez entras directo sin pegar nada. Nunca se muestra ni vuelve a tu navegador.</small></span></label>
      <button class="btn" style="justify-content:center" id="connectBtn">Conectar mi nube</button>
-     <button type="button" class="btn ghost" style="justify-content:center" id="demoBtn">Ver demo sin conectar</button>
    </form>
    <p class="gate-note">Tu sesión se guarda cifrada y solo el puente seguro la descifra tras comprobar que eres la cuenta propietaria. Puedes borrarla cuando quieras en Configuración. Igual caducará algún día: ese día pegas una nueva una sola vez.<br><br>
    <button id="signOutBtn" style="color:var(--mut);font-weight:700;text-decoration:underline">Cerrar sesión de VREK</button></p>`;
@@ -737,10 +785,6 @@ async function gateConnect(err=""){
       enterApp();
       toast(savedConn?"Guardada en tu cuenta. La próxima entras directo":"Nube conectada. Hola, "+(tbUser?.name||"Frailin"));
     }catch(ex){ndus="";gateConnect(ex.message)}
-  };
-  $("#demoBtn").onclick=()=>{
-    demo=true;ndus="";savedConn=false;tbUser={name:"Demo"};quota={total:1099511627776,used:256901120};
-    stats=null;enterApp();toast("Modo demo: conecta tu TeraBox para ver tus archivos reales");
   };
   $("#signOutBtn").onclick=async()=>{await sb.auth.signOut();me=null;gateLogin()};
 }
@@ -797,11 +841,11 @@ function renderNav(){
   $("#mobilebar").innerHTML=[["inicio","home","Inicio"],["archivos","folder","Archivos"],["fotos","image","Fotos"],["recientes","clock","Recientes"],["config","gear","Ajustes"]]
     .map(([id,ic,label])=>`<button class="${view===id?"on":""}" onclick="go('${id}')">${ico(ic,21)}${label}</button>`).join("");
   const chip=$("#connChip");
-  if(demo){chip.textContent="Demo · sin conectar";chip.className="chip amber"}
+  if(demo){chip.textContent="Sin conectar";chip.className="chip amber"}
   else{chip.textContent="● "+(tbUser?.name||"TeraBox conectado");chip.className="chip green"}
   const box=$("#connBox");
   if(box)box.innerHTML=demo
-    ? `<div class="ric">${ico("cloud",26)}</div><b>Modo demo</b><p>Conecta tu TeraBox y queda guardado en tu cuenta.</p><button class="btn small" onclick="gateConnect()">Conectar</button>`
+    ? `<div class="ric">${ico("cloud",26)}</div><b>Conecta tu nube</b><p>Conecta tu TeraBox y queda guardado en tu cuenta.</p><button class="btn small" onclick="gateConnect()">Conectar</button>`
     : `<div class="ric">${ico("cloud",26)}</div><b>Conectado como ${esc(tbUser?.name||"tu cuenta")}</b>
        <p>${savedConn?"Conexión guardada cifrada en tu cuenta. Entras directo, sin pegar nada.":"Sesión solo de esta visita, sin guardar."}</p>
        <button class="btn ghost small" onclick="disconnectSaved()">Desconectar</button>`;
@@ -827,7 +871,7 @@ function renderStorage(){
         stroke-dasharray="${fill.toFixed(1)} ${C.toFixed(1)}" stroke-linecap="${pct<1?"butt":"round"}"/>
     </svg>
     <div class="big">${fmtBytes(used)}</div>
-    <div class="s">De ${fmtBytes(total)} en tu cuenta · ${pctTxt}% usado${demo?" · datos de demo":""}</div>
+    <div class="s">De ${fmtBytes(total)} en tu cuenta · ${pctTxt}% usado</div>
   </div>`;
   const rb=$("#rightBreak");
   if(rb)rb.innerHTML=Object.entries(TYPE_META).map(([k,m])=>{
@@ -835,7 +879,7 @@ function renderStorage(){
     return `<button class="breakrow" onclick="go('${m.view}')">
       <span class="tic" style="background:${m.bg};color:${m.fg}">${ico(m.icon,20)}</span>
       <span class="grow"><span class="name">${m.label}</span>
-      <span class="meta" style="display:block">${st?st.count.toLocaleString("es")+" archivos":'<span class="uv-dots"><i></i><i></i><i></i></span> Calculando' }</span></span>
+      <span class="meta" style="display:block">${st?plural(st.count):'<span class="uv-dots"><i></i><i></i><i></i></span> Calculando' }</span></span>
       <span class="gb">${st?fmtBytes(st.size):'<span class="uv-bars"><i></i><i></i><i></i><i></i></span>'}</span></button>`;
   }).join("");
 }
@@ -855,6 +899,8 @@ async function loadView(){
   const v=$("#view");
   if(view==="inicio")return renderHome();
   if(view==="config")return renderConfig();
+  if(view==="actividad")return renderActivity();
+  if(view==="favoritos"){files=demo?demoFiles.filter(f=>favorites.has(f.fs_id)):[];renderFiles();if(!demo){fetchCached("recent").then(r=>{if(view!=="favoritos")return;const all=[...(cachedData("list",{dir:"/VorekCloud"})?.list||[]),...(r.list||[])];const seen=new Map(all.map(f=>[f.fs_id,f]));files=[...favorites].map(id=>seen.get(id)).filter(Boolean);renderFiles()}).catch(()=>{})}return}
   const paint=()=>{
     if(seq!==loadSeq)return;
     if(view==="compartidos")renderShares();else renderFiles();
@@ -865,6 +911,7 @@ async function loadView(){
       else if(view==="archivos")files=dir==="/VorekCloud"?demoFiles:[];
       else if(view==="recientes")files=[...demoFiles].sort((a,b)=>b.server_mtime-a.server_mtime);
       else if(view==="papelera")files=[];
+      else if(view==="favoritos")files=demoFiles.filter(f=>favorites.has(f.fs_id));
       else files=demoFiles.filter(f=>f.category===CATS[view]);
       paint();return;
     }
@@ -972,11 +1019,17 @@ async function flushThumbs(){
   if(imgs.length>80)hydrateThumbs();
 }
 function sortedFiles(){
-  const arr=[...files];
+  let arr=[...files];
+  if(filterType!=="all")arr=arr.filter(f=>f.isdir||typeOf(f)===filterType);
+  const now=Date.now()/1000;
+  if(filterDate!=="all"){const span={today:86400,week:604800,month:2592000}[filterDate];arr=arr.filter(f=>(f.server_mtime||0)>=now-span)}
+  if(filterSize==="small")arr=arr.filter(f=>f.isdir||(f.size||0)<10485760);
+  if(filterSize==="big")arr=arr.filter(f=>!f.isdir&&(f.size||0)>104857600);
   const by={name:(a,b)=>(b.isdir-a.isdir)||a.server_filename.localeCompare(b.server_filename,"es"),
     date:(a,b)=>(b.server_mtime||0)-(a.server_mtime||0),
-    size:(a,b)=>(b.size||0)-(a.size||0)};
-  return arr.sort(by[sortBy]||by.name);
+    size:(a,b)=>(b.size||0)-(a.size||0),
+    type:(a,b)=>(b.isdir-a.isdir)||typeOf(a).localeCompare(typeOf(b))||a.server_filename.localeCompare(b.server_filename,"es")};
+  return arr.sort((a,b)=>(by[sortBy]||by.name)(a,b)*sortDir);
 }
 function crumbsHtml(){
   if(view!=="archivos")return "";
@@ -985,24 +1038,32 @@ function crumbsHtml(){
   return `<div class="crumbs"><button onclick="openDir('/VorekCloud')">Mi nube</button>`+
     parts.map(p=>{acc+="/"+p;const target=acc;return `<span class="sep">›</span><button onclick="openDir('${esc(target)}')">${esc(p)}</button>`}).join("")+"</div>";
 }
+let filterType="all",filterDate="all",filterSize="all",sortDir=1;
 function toolbarHtml(){
+  const ib=(icon,label,fn,cls="ghost")=>`<button class="btn ${cls} small" title="${label}" aria-label="${label}" onclick="${fn}">${ico(icon,17)}</button>`;
   return `<div class="toolbar">
     ${crumbsHtml()}
     <div class="spacer"></div>
-    ${view==="papelera"&&files.length?`<button class="btn danger small" onclick="clearTrash()">Vaciar papelera</button>`:""}
-    ${view!=="papelera"?`<button class="btn ghost small" onclick="mkdirModal()">Nueva carpeta</button>
-    <button class="btn ghost small" onclick="remoteModal()">Subir desde enlace</button>
-    <button class="btn small" onclick="document.querySelector('#filePicker').click()">${ico("up",16)} Subir</button>`:""}
-    ${files.length?`<button class="btn ghost small" onclick="selectAll()">Seleccionar todo</button>`:""}
-    <select class="sort" onchange="sortBy=this.value;try{localStorage.setItem('vorek-cloud-sort',sortBy)}catch{}renderFiles()" aria-label="Ordenar">
+    ${view==="papelera"&&files.length?ib("trash","Vaciar papelera (solo lo tuyo)","clearTrash()","danger"):""}
+    ${view!=="papelera"&&view!=="actividad"?`${ib("folder","Nueva carpeta","mkdirModal()")}${ib("link","Subir desde enlace","remoteModal()")}${ib("up","Subir archivos","document.querySelector('#filePicker').click()","")}`:""}
+    ${files.length?ib("check","Seleccionar todo","selectAll()"):""}
+    <button class="btn ghost small" title="Invertir orden" aria-label="Invertir orden" onclick="sortDir*=-1;renderFiles()">${ico("activity",16)}</button>
+    <select class="sort" onchange="sortBy=this.value;try{localStorage.setItem('vorek-cloud-sort',sortBy)}catch{}renderFiles()" aria-label="Ordenar por">
       <option value="name" ${sortBy==="name"?"selected":""}>Nombre</option>
       <option value="date" ${sortBy==="date"?"selected":""}>Fecha</option>
       <option value="size" ${sortBy==="size"?"selected":""}>Tamaño</option>
+      <option value="type" ${sortBy==="type"?"selected":""}>Tipo</option>
     </select>
-    <div class="seg">
-      <button class="${layout==="grid"?"on":""}" onclick="layout='grid';try{localStorage.setItem('vorek-cloud-layout',layout)}catch{}renderFiles()">Cuadrícula</button>
-      <button class="${layout==="list"?"on":""}" onclick="layout='list';try{localStorage.setItem('vorek-cloud-layout',layout)}catch{}renderFiles()">Lista</button>
+    <div class="seg" role="group" aria-label="Vista">
+      <button class="${layout==="grid"?"on":""}" title="Cuadrícula" aria-label="Cuadrícula" onclick="layout='grid';try{localStorage.setItem('vorek-cloud-layout',layout)}catch{}renderFiles()">${ico("grid",16)}</button>
+      <button class="${layout==="list"?"on":""}" title="Lista" aria-label="Lista" onclick="layout='list';try{localStorage.setItem('vorek-cloud-layout',layout)}catch{}renderFiles()">${ico("list",16)}</button>
     </div>
+  </div>
+  <div class="filterbar" aria-label="Filtros">
+    <select aria-label="Filtrar por tipo" onchange="filterType=this.value;renderFiles()"><option value="all">Todo tipo</option>${Object.entries(TYPE_META).map(([k,m])=>`<option value="${k}" ${filterType===k?"selected":""}>${m.label}</option>`).join("")}</select>
+    <select aria-label="Filtrar por fecha" onchange="filterDate=this.value;renderFiles()"><option value="all">Cualquier fecha</option><option value="today" ${filterDate==="today"?"selected":""}>Hoy</option><option value="week" ${filterDate==="week"?"selected":""}>Esta semana</option><option value="month" ${filterDate==="month"?"selected":""}>Este mes</option></select>
+    <select aria-label="Filtrar por tamaño" onchange="filterSize=this.value;renderFiles()"><option value="all">Cualquier tamaño</option><option value="small" ${filterSize==="small"?"selected":""}>Menos de 10 MB</option><option value="big" ${filterSize==="big"?"selected":""}>Más de 100 MB</option></select>
+    ${(filterType!=="all"||filterDate!=="all"||filterSize!=="all")?`<button class="btn ghost small" title="Quitar filtros" aria-label="Quitar filtros" onclick="filterType=filterDate=filterSize='all';renderFiles()">${ico("x",15)}</button>`:""}
   </div>`;
 }
 const EMPTY_MSG={
@@ -1011,15 +1072,17 @@ const EMPTY_MSG={
  videos:["Sin vídeos todavía","Sube tu primer vídeo y aparecerá aquí."],
  documentos:["Sin documentos todavía","Sube tu primer documento y aparecerá aquí."],
  recientes:["Sin recientes todavía","Sube tu primer archivo y aparecerá aquí."],
+ favoritos:["Sin favoritos todavía","Toca la estrella de un archivo o carpeta para guardarlo aquí."],
  buscar:["Sin resultados","Prueba con otra palabra o revisa la ortografía."]};
 function fileCard(f){
-  if(f.isdir)return `<div class="foldercard ${selected.has(f.fs_id)?"sel":""}" onclick="fileOpen(${f.fs_id})">
+  if(f.isdir)return `<div class="foldercard ${selected.has(f.fs_id)?"sel":""}" tabindex="0" role="button" aria-label="${esc(f.server_filename)}" draggable="true" ondragstart="dragStart(event,${f.fs_id})" ondragover="dragOverFolder(event)" ondragleave="this.classList.remove('droptarget')" ondrop="dropOnFolder(event,'${esc(f.path)}')" oncontextmenu="openCtx(event,${f.fs_id})" onclick="fileOpen(${f.fs_id})">
     <span class="check" title="Seleccionar" onclick="event.stopPropagation();fileClick(event,${f.fs_id})">${ico("check",13)}</span>
-    <span class="dots">⋮</span>
+    <button class="favbtn ${favorites.has(f.fs_id)?"on":""}" title="Favorito" aria-label="Favorito" onclick="event.stopPropagation();toggleFav(${f.fs_id})">${ico("star",16)}</button><button class="dotsbtn" title="Más acciones" aria-label="Más acciones" onclick="event.stopPropagation();openCtx(event,${f.fs_id})">⋮</button>
     <div class="fic"><svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></div>
     <div class="name">${esc(f.server_filename)}</div>
-    <div class="meta">Carpeta · ${fmtDate(f.server_mtime)}</div></div>`;
-  return `<div class="file ${selected.has(f.fs_id)?"sel":""}" onclick="fileOpen(${f.fs_id})">
+    <div class="meta">Carpeta · ${fmtDate(f.server_mtime).replace(/ de \d{4}$/,"")}</div></div>`;
+  return `<div class="file ${selected.has(f.fs_id)?"sel":""}" tabindex="0" role="button" aria-label="${esc(f.server_filename)}" draggable="true" ondragstart="dragStart(event,${f.fs_id})" oncontextmenu="openCtx(event,${f.fs_id})" onclick="fileOpen(${f.fs_id})">
+    <button class="favbtn ${favorites.has(f.fs_id)?"on":""}" title="Favorito" aria-label="Favorito" onclick="event.stopPropagation();toggleFav(${f.fs_id})">${ico("star",16)}</button><button class="dotsbtn" title="Más acciones" aria-label="Más acciones" onclick="event.stopPropagation();openCtx(event,${f.fs_id})">⋮</button>
     <span class="check" title="Seleccionar" onclick="event.stopPropagation();fileClick(event,${f.fs_id})">${ico("check",13)}</span>
     <div class="thumb">${thumbHtml(f)}</div>
     <div class="name">${esc(f.server_filename)}</div>
@@ -1032,13 +1095,13 @@ function fileRow(f){
     : (t&&!demo&&(typeOf(f)==="fotos"||typeOf(f)==="videos")
       ? `<span class="tic" style="background:${extStyle(f).bg};color:${extStyle(f).fg}">${ico(extStyle(f).icon,19)}<img ${thumbCache.get(t)?`src="${esc(thumbCache.get(t))}" class="loaded"`:""} data-thumb="${esc(t)}" alt="" loading="lazy" decoding="async" fetchpriority="low" onload="this.classList.add('loaded')" onerror="this.remove()"></span>`
       : typeIcon(f));
-  return `<div class="trow ${selected.has(f.fs_id)?"sel":""}" onclick="fileOpen(${f.fs_id})">
+  return `<div class="trow ${selected.has(f.fs_id)?"sel":""}" tabindex="0" draggable="true" ondragstart="dragStart(event,${f.fs_id})" ${f.isdir?`ondragover="dragOverFolder(event)" ondragleave="this.classList.remove('droptarget')" ondrop="dropOnFolder(event,'${esc(f.path)}')"`:""} oncontextmenu="openCtx(event,${f.fs_id})" onclick="fileOpen(${f.fs_id})">
     <div class="fname"><span class="check" style="width:23px;height:23px;border-radius:50%;border:2px solid var(--stroke2);display:grid;place-items:center;color:transparent;background:var(--surface);flex:none;${selected.has(f.fs_id)?"background:var(--accent);border-color:var(--accent);color:#fff":""}" title="Seleccionar" onclick="event.stopPropagation();fileClick(event,${f.fs_id})">${ico("check",13)}</span>
     ${icon}<span>${esc(f.server_filename)}</span></div>
     <div class="cell">${f.isdir?"—":fmtBytes(f.size)}</div>
     <div class="cell hide-m">${fmtDate(f.server_mtime)}</div>
     <div class="members hide-m"><span class="mava">${esc((me?.email||"F")[0].toUpperCase())}</span><small>Solo tú</small></div>
-    <button class="btn ghost small" title="Abrir" onclick="event.stopPropagation();fileOpen(${f.fs_id})">⋮</button></div>`;
+    <button class="btn ghost small" title="Más acciones" aria-label="Más acciones" onclick="event.stopPropagation();openCtx(event,${f.fs_id})">⋮</button></div>`;
 }
 function typeIconById(id){const f=findFile(id);return f?typeIcon(f):""}
 function renderFiles(){
@@ -1046,12 +1109,12 @@ function renderFiles(){
   const shown=arr.slice(0,visibleCount);
   const em=EMPTY_MSG[view]||["Nada por aquí todavía","Sube tu primer archivo o crea una carpeta para empezar."];
   const body=!arr.length
-    ? `<div class="empty"><b>${em[0]}</b>${em[1]}${view!=="papelera"&&view!=="buscar"?`<br><br><button class="btn small" onclick="document.querySelector('#filePicker').click()">Subir archivos</button>`:""}</div>`
+    ? `<div class="empty"><div class="eico">${ico("cloud",30)}</div><b>${em[0]}</b>${em[1]}${view!=="papelera"&&view!=="buscar"?`<br><br><button class="btn small" onclick="document.querySelector('#filePicker').click()">Subir archivos</button>`:""}</div>`
     : layout==="grid"
       ? `<div class="foldergrid">${shown.map(fileCard).join("")}</div>`
       : `<div class="ftable"><div class="thead"><span>Nombre ↑</span><span>Tamaño</span><span class="hide-m">Modificado</span><span class="hide-m">Miembros</span><span></span></div>${shown.map(fileRow).join("")}</div>`;
   $("#view").innerHTML=toolbarHtml()+body+
-    (arr.length?`<p style="color:var(--faint);font-size:12.5px;margin-top:16px">Mostrando ${shown.length} de ${arr.length} elemento(s) · toca para abrir, el círculo para seleccionar, Mayús+clic para rango${demo?" · DEMO":""}</p>
+    (arr.length?`<p style="color:var(--faint);font-size:12.5px;margin-top:16px">Mostrando ${shown.length} de ${arr.length} elemento(s) · toca para abrir, el círculo para seleccionar, Mayús+clic para rango</p>
     ${arr.length>shown.length?`<div style="text-align:center;margin-top:14px"><button class="btn ghost" onclick="visibleCount+=240;renderFiles()">Mostrar más (${arr.length-shown.length} restantes)</button></div>`:""}`:"");
   renderSelbar();
   hydrateThumbs();
@@ -1076,23 +1139,86 @@ function fileOpen(id){
 }
 function openDir(d){dir=d;selected.clear();loadView()}
 function renderSelbar(){
-  const bar=$("#selbar");
-  const n=selected.size;
-  bar.classList.toggle("show",n>0&&view!=="compartidos"&&view!=="config"&&view!=="inicio");
+  const bar=$("#selbar");const n=selected.size;
+  bar.classList.toggle("show",n>0&&!["compartidos","config","inicio","actividad"].includes(view));
   if(!n){bar.innerHTML="";return}
   const one=n===1;
-  bar.innerHTML=`<b>${n} seleccionado(s) · ${fmtBytes(selFiles().reduce((a,f)=>a+(f.size||0),0))}</b>
-    ${one?`<button class="btn ghost small" onclick="fileOpen([...selected][0])">Abrir</button>`:""}
-    <button class="btn ghost small" onclick="downloadSelected()">Descargar</button>
-    <button class="btn ghost small" onclick="shareModal()">Compartir</button>
-    ${one?`<button class="btn ghost small" onclick="renameModal()">Renombrar</button>`:""}
-    <button class="btn ghost small" onclick="moveModal('move')">Mover</button>
-    <button class="btn ghost small" onclick="moveModal('copy')">Copiar</button>
-    <button class="btn danger small" onclick="deleteSelected()">Eliminar</button>
-    <button class="btn ghost small" onclick="selected.clear();renderFiles()">Cancelar</button>`;
+  const ib=(icon,label,fn,cls="ghost")=>`<button class="btn ${cls} small" title="${label}" aria-label="${label}" onclick="${fn}">${ico(icon,17)}</button>`;
+  if(view==="papelera"){
+    bar.innerHTML=`<b>${plural(n,"elemento")} en papelera</b>
+      ${ib("restore","Restaurar a su carpeta","restoreSelected()")}
+      ${ib("trash","Eliminar para siempre","deleteForeverSelected()","danger")}
+      ${ib("x","Cancelar selección","selected.clear();renderFiles()")}`;
+    return;
+  }
+  bar.innerHTML=`<b>${plural(n,"seleccionado")} · ${fmtBytes(selFiles().reduce((a,f)=>a+(f.size||0),0))}</b>
+    ${one?ib("play","Abrir","fileOpen([...selected][0])"):""}
+    ${ib("download","Descargar","downloadSelected()")}
+    ${ib("share","Compartir enlace","shareModal()")}
+    ${one?ib("star","Favorito","toggleFav([...selected][0])"):""}
+    ${one?ib("edit","Renombrar","renameModal()"):""}
+    ${ib("move","Mover a…","moveModal('move')")}
+    ${ib("copy","Copiar a…","moveModal('copy')")}
+    ${ib("trash","Eliminar","deleteSelected()","danger")}
+    ${ib("x","Cancelar selección","selected.clear();renderFiles()")}`;
 }
 const selFiles=()=>files.filter(f=>selected.has(f.fs_id));
 
+
+let dragIds=[];
+function dragStart(e,id){dragIds=selected.has(id)?[...selected]:[id];e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",String(id))}catch{}}
+function dragOverFolder(e){if(!dragIds.length)return;e.preventDefault();e.currentTarget.classList.add("droptarget")}
+async function dropOnFolder(e,dest){e.preventDefault();e.stopPropagation();e.currentTarget.classList.remove("droptarget");
+  const items=files.filter(f=>dragIds.includes(f.fs_id)&&f.path!==dest);dragIds=[];
+  if(!items.length)return;
+  try{await api("op",{op:"move",items,dest});selected.clear();toast("Movido a "+dest);logActivity("Moviste "+plural(items.length,"elemento")+" a "+dest);invalidateLists();loadView();refreshRecent()}catch(ex){toast(ex.message)}}
+function closeCtx(){$("#ctxMenu").classList.remove("open")}
+document.addEventListener("click",e=>{if(!e.target.closest("#ctxMenu"))closeCtx()});
+function openCtx(e,id){
+  e.preventDefault();e.stopPropagation();
+  const f=findFile(id);if(!f)return;
+  if(!selected.has(id)){selected=new Set([id]);renderFiles()}
+  const m=$("#ctxMenu");
+  const item=(icon,label,fn,cls="")=>`<button class="${cls}" role="menuitem" onclick="closeCtx();${fn}">${ico(icon,17)}<span>${label}</span></button>`;
+  m.innerHTML=view==="papelera"
+    ? item("restore","Restaurar","restoreSelected()")+item("trash","Eliminar para siempre","deleteForeverSelected()","danger")
+    : item("play","Abrir",`fileOpen(${id})`)
+      +(f.isdir?"":item("download","Descargar","downloadSelected()")+item("share","Compartir enlace","shareModal()"))
+      +item("star",favorites.has(id)?"Quitar favorito":"Favorito",`toggleFav(${id})`)
+      +item("edit","Renombrar","renameModal()")
+      +item("move","Mover a…","moveModal('move')")
+      +item("copy","Copiar a…","moveModal('copy')")
+      +item("info","Información",`infoModal(${id})`)
+      +item("trash","Eliminar","deleteSelected()","danger");
+  m.classList.add("open");
+  const x=Math.min(e.clientX||e.pageX||20,innerWidth-240),y=Math.min(e.clientY||e.pageY||20,innerHeight-360);
+  m.style.left=Math.max(8,x)+"px";m.style.top=Math.max(8,y)+"px";
+  m.querySelector("button")?.focus();
+}
+function infoModal(id){const f=findFile(id);if(!f)return;
+  openModal(`<h3>${esc(f.server_filename)}</h3><p class="hint">
+    Tipo: ${f.isdir?"Carpeta":TYPE_META[typeOf(f)].label}<br>
+    Tamaño: ${f.isdir?"—":fmtBytes(f.size)}<br>
+    Modificado: ${fmtDate(f.server_mtime)}<br>
+    Ruta: ${esc(f.path||"")}</p>
+    <div class="actions"><button class="btn" onclick="closeModal()">Cerrar</button></div>`)}
+async function restoreSelected(){
+  const items=selFiles();if(!items.length)return;
+  try{await api("trash-restore",{items});selected.clear();toast("Restaurado a su carpeta");logActivity("Restauraste "+plural(items.length,"elemento"));invalidateLists();loadView();refreshRecent();loadStats()}
+  catch(e){toast(e.message)}
+}
+async function deleteForeverSelected(){
+  const items=selFiles();if(!items.length)return;
+  if(!confirm("¿Eliminar para siempre "+plural(items.length,"elemento")+"? No se podrá recuperar."))return;
+  try{await api("trash-delete",{items});selected.clear();toast("Eliminado para siempre");logActivity("Eliminaste para siempre "+plural(items.length,"elemento"));invalidateLists();loadView();refreshQuota(true);loadStats()}
+  catch(e){toast(e.message)}
+}
+function renderActivity(){
+  $("#view").innerHTML=activityLog.length
+    ? `<div style="display:grid;gap:8px;max-width:760px">${activityLog.map(a=>`<div class="actrow"><span style="color:var(--accent)">${ico("activity",20)}</span><div class="grow"><b>${esc(a.txt)}</b><div class="meta">${new Date(a.at).toLocaleString("es-DO")}</div></div></div>`).join("")}</div>
+       <br><button class="btn ghost small" onclick="activityLog=[];try{localStorage.removeItem('vorek-cloud-activity')}catch{}renderActivity()">Limpiar actividad</button>`
+    : `<div class="empty"><div class="eico">${ico("activity",30)}</div><b>Sin actividad todavía</b>Subir, mover, compartir y restaurar aparecerá aquí.</div>`;
+}
 async function downloadSelected(){
   if(downloading)return toast("Ya hay una descarga preparándose…");
   const items=selFiles().filter(f=>!f.isdir);
@@ -1118,12 +1244,13 @@ async function downloadSelected(){
 async function deleteSelected(){
   const items=selFiles();
   if(!confirm(`¿Eliminar ${items.length} elemento(s)? Irán a la papelera.`))return;
-  try{await api("op",{op:"delete",items});selected.clear();toast("Eliminado");invalidateLists();loadView();refreshQuota(true);loadStats();refreshRecent()}
+  try{await api("op",{op:"delete",items});selected.clear();toast("Eliminado");logActivity("Eliminaste "+plural(items.length,"elemento"));invalidateLists();loadView();refreshQuota(true);loadStats();refreshRecent()}
   catch(e){toast(e.message)}
 }
 async function clearTrash(){
-  if(!confirm("¿Vaciar la papelera del todo? Esto no se puede deshacer."))return;
-  try{await api("trash-clear");toast("Papelera vacía");invalidateLists();loadView();refreshQuota(true);loadStats()}
+  if(!files.length)return;
+  if(!confirm("¿Vaciar la papelera? Solo se eliminará para siempre lo de tu carpeta VorekCloud ("+plural(files.length,"elemento")+")."))return;
+  try{await api("trash-delete",{items:files});toast("Papelera vacía");logActivity("Vaciaste la papelera");invalidateLists();loadView();refreshQuota(true);loadStats()}
   catch(e){toast(e.message)}
 }
 
@@ -1138,7 +1265,7 @@ function mkdirModal(){
    <button class="btn">Crear carpeta</button></div></form>`);
   $("#mForm").onsubmit=async e=>{e.preventDefault();
     try{await api("mkdir",{path:(view==="archivos"?dir:"/VorekCloud")+"/"+$("#mName").value.trim()});
-      closeModal();toast("Carpeta creada");invalidateLists();if(view!=="archivos")go("archivos");else loadView()}
+      closeModal();toast("Carpeta creada");logActivity("Creaste una carpeta");invalidateLists();if(view!=="archivos")go("archivos");else loadView()}
     catch(ex){toast(ex.message)}};
 }
 function renameModal(){
@@ -1151,7 +1278,7 @@ function renameModal(){
   if(dot>0)inp.setSelectionRange(0,dot);
   $("#mForm").onsubmit=async e=>{e.preventDefault();
     try{await api("op",{op:"rename",items:[{...f,newname:$("#mName").value.trim()}]});
-      closeModal();selected.clear();toast("Renombrado");invalidateLists();loadView();refreshRecent()}
+      closeModal();selected.clear();toast("Renombrado");logActivity("Renombraste un elemento");invalidateLists();loadView();refreshRecent()}
     catch(ex){toast(ex.message)}};
 }
 function moveModal(op){
@@ -1205,7 +1332,7 @@ function shareModal(){
         ? `<label>Tu enlace<input readonly value="${esc(urlString(r.link))}" onclick="this.select()"></label>
            ${r.pass?`<p class="hint" style="margin:8px 0 0">Clave: <b>${esc(r.pass)}</b></p>`:""}`
         : `<p class="hint">Enlace creado; míralo en Compartidos.</p>`;
-      invalidateCache(["shares"]);toast("Enlace creado");
+      invalidateCache(["shares"]);toast("Enlace creado");logActivity("Creaste un enlace compartido");
     }catch(ex){toast(ex.message)}
     btn.disabled=false};
 }
@@ -1233,7 +1360,7 @@ function previewError(f,msg){
   $("#previewBody").innerHTML=`<div style="text-align:center;color:var(--mut);line-height:1.6">
     ${fileIcon(f)}<br><br>${esc(cleanMsg(msg))}<br><br>
     <button class="btn ghost small" onclick="previewFile(previewFileNow,true)">Reintentar</button>
-    <button class="btn small" onclick="downloadPreview()">Descargar</button></div>`;
+    <button class="btn small" onclick="downloadPreview()" title="Descargar" aria-label="Descargar">⬇</button></div>`;
 }
 async function previewFile(f,keepList=false){
   if(!f)return;
@@ -1243,6 +1370,8 @@ async function previewFile(f,keepList=false){
     previewIdx=previewList.findIndex(x=>x.fs_id===f.fs_id);
   }
   $("#previewName").textContent=f.server_filename;
+  let pvTools=$("#pvTools");if(!pvTools){pvTools=document.createElement("div");pvTools.id="pvTools";pvTools.className="pvtools";$("#previewBox").appendChild(pvTools)}
+  pvTools.innerHTML=`<button class="btn ghost small" title="Girar" aria-label="Girar" onclick="rotatePreview()">${ico("rotate",16)}</button><button class="btn ghost small" title="Ampliar" aria-label="Ampliar" onclick="zoomPreview()">${ico("grid",16)}</button><button class="btn ghost small" title="Compartir" aria-label="Compartir" onclick="selected=new Set([${f.fs_id}]);shareModal()">${ico("share",16)}</button><button class="btn ghost small" title="Favorito" aria-label="Favorito" onclick="toggleFav(${f.fs_id})">${ico("star",16)}</button><button class="btn ghost small" title="Información" aria-label="Información" onclick="infoModal(${f.fs_id})">${ico("info",16)}</button>`;
   $("#previewCount").textContent=previewIdx>=0?(previewIdx+1)+" de "+previewList.length:"";
   $("#previewBody").innerHTML=`<div style="text-align:center;color:var(--mut)"><div class="uv-ring"></div><br>Preparando vista previa…<br><span class="uv-dots"><i></i><i></i><i></i></span></div>`;
   $("#previewModal").classList.add("open");
@@ -1322,6 +1451,9 @@ function previewStep(d){
   previewIdx=n;
   previewFile(previewList[n],true);
 }
+let pvRot=0,pvZoom=1;
+function rotatePreview(){pvRot=(pvRot+90)%360;const im=$("#previewBody img");if(im)im.style.transform=`rotate(${pvRot}deg) scale(${pvZoom})`}
+function zoomPreview(){pvZoom=pvZoom>=2?1:pvZoom+0.5;const im=$("#previewBody img");if(im){im.style.transform=`rotate(${pvRot}deg) scale(${pvZoom})`;im.classList.toggle("zoom",pvZoom>1)}}
 function downloadPreview(){
   const href=bridgeUrl(previewLink);
   if(!href)return toast("Espera a que cargue la vista previa");
@@ -1359,13 +1491,13 @@ async function renderHome(){
     const st=stats?.[k];
     return `<button class="countpill" onclick="go('${m.view}')">
       <span class="tic" style="background:${m.bg};color:${m.fg}">${ico(m.icon,17)}</span>
-      ${st?st.count.toLocaleString("es")+" archivos":'<span class="uv-dots"><i></i><i></i><i></i></span>'}</button>`;
+      ${st?plural(st.count):'<span class="uv-dots"><i></i><i></i><i></i></span>'}</button>`;
   }).join("");
   const cachedHome=!demo&&cachedData("list",{dir:"/VorekCloud"})&&cachedData("recent");
   v.innerHTML=`<div class="countpills">${pills}</div>
-   <div class="sec-head" style="margin-top:0"><h3>Folders</h3><button onclick="go('archivos')">Ver todo</button></div>
+   <div class="sec-head" style="margin-top:0"><h3>Carpetas</h3><button onclick="go('archivos')">Ver todo</button></div>
    <div id="homeFolders">${cachedHome?"":loadingHtml()}</div>
-   <div class="sec-head"><h3>Files</h3><button onclick="go('recientes')">Ver todo</button></div>
+   <div class="sec-head"><h3>Archivos</h3><button onclick="go('recientes')">Ver todo</button></div>
    <div id="homeRecent">${cachedHome?"":loadingHtml()}</div>`;
   const paintHome=(rootList,recentList)=>{
     const folders=rootList.filter(f=>f.isdir);
@@ -1430,7 +1562,7 @@ function renderConfig(){
          <button class="btn ghost small" onclick="signOutAll()">Cerrar sesión</button>
        </div>
        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-         <div style="flex:1;min-width:220px"><b>TeraBox</b><div style="color:var(--faint);font-size:13px;line-height:1.5">${demo?"Modo demo, sin conectar":"Conectado como "+esc(tbUser?.name||"tu cuenta")+(savedConn?" · conexión guardada cifrada en tu cuenta, entras directo sin pegar nada":" · sesión solo de esta visita")}</div></div>
+         <div style="flex:1;min-width:220px"><b>TeraBox</b><div style="color:var(--faint);font-size:13px;line-height:1.5">${demo?"Sin conectar":"Conectado como "+esc(tbUser?.name||"tu cuenta")+(savedConn?" · conexión guardada cifrada en tu cuenta, entras directo sin pegar nada":" · sesión solo de esta visita")}</div></div>
          <button class="btn ghost small" onclick="gateConnect()">${demo?"Conectar":"Cambiar sesión"}</button>
          ${!demo?`<button class="btn danger small" onclick="disconnectSaved()">Desconectar y borrar guardada</button>`:""}
        </div>
@@ -1564,9 +1696,12 @@ function renderTransfers(){
           ${t.error?`<button class="btn ghost small" onclick="retryTransfer(${i})">Reintentar</button>`:""}
           <button class="btn ghost small" onclick="transfers.splice(${i},1);renderTransfers()">Quitar</button>`
        : `<span class="chip">${t.size?Math.floor(t.done/t.size*100):0}%</span>
-          <button class="btn danger small" onclick="cancelTransfer(${i})">Cancelar</button>`}
+          <button class="btn ghost small" title="${t.paused?"Reanudar":"Pausar"}" aria-label="${t.paused?"Reanudar":"Pausar"}" onclick="togglePause(${i})">${ico(t.paused?"play":"pause",15)}</button>
+          <button class="btn danger small" title="Cancelar" aria-label="Cancelar" onclick="cancelTransfer(${i})">${ico("x",15)}</button>`}
    </div>`).join("");
 }
+function togglePause(i){const t=transfers[i];if(!t)return;t.paused=!t.paused;t.status=t.paused?"En pausa":"Subiendo…";renderTransfers()}
+async function waitWhilePaused(t){while(t.paused&&!t.abort.signal.aborted)await new Promise(r=>setTimeout(r,300))}
 function cancelTransfer(i){const t=transfers[i];if(t?.abort)t.abort.abort()}
 async function retryTransfer(i){
   const t=transfers[i];if(!t?.file)return;
@@ -1577,7 +1712,7 @@ async function hashAndUpload(file,destDir){
   const t={name:file.webkitRelativePath||file.name,size:file.size,done:0,status:"Preparando…",finished:false,error:"",file,destDir,abort:new AbortController(),speed:0,eta:0};
   transfers.unshift(t);renderTransfers();
   try{
-    if(demo)throw new Error("Modo demo: conecta tu TeraBox para subir de verdad");
+    if(demo)throw new Error("Conecta tu TeraBox para subir de verdad");
     if(file.size>4*1024*1024*1024)throw new Error("La cuenta gratis de TeraBox admite hasta 4 GB por archivo");
     const chunks=Math.max(1,Math.ceil(file.size/CHUNK));
     const fileMd5=new Md5(), sliceMd5=new Md5(), chunkMd5s=[];
@@ -1599,6 +1734,7 @@ async function hashAndUpload(file,destDir){
     const pre=await api("upload-precreate",{dir:destDir,name:file.name,size:file.size,hash});
     if(pre.return_type!==2){
       for(let i=0;i<chunks;i++){
+        await waitWhilePaused(t);
         const form=new FormData();
         form.append("ndus",ndus);form.append("dir",destDir);form.append("name",file.name);
         form.append("uploadid",pre.uploadid);form.append("partseq",String(i));
@@ -1618,7 +1754,7 @@ async function hashAndUpload(file,destDir){
     t.status="Terminando…";renderTransfers();
     await api("upload-create",{dir:destDir,name:file.name,size:file.size,hash,uploadid:pre.uploadid});
     t.done=file.size;t.status="En tu nube";t.finished=true;renderTransfers();
-    toast("Subido: "+file.name);
+    toast("Subido: "+file.name);logActivity("Subiste "+file.name);
     invalidateLists();refreshQuota(true);loadStats();refreshRecent();previewCache.clear();
     loadView();
     setTimeout(()=>{transfers=transfers.filter(x=>x!==t);renderTransfers()},6000);
@@ -1664,6 +1800,7 @@ document.addEventListener("drop",e=>{
   if(e.dataTransfer.files.length)uploadFiles([...e.dataTransfer.files]);
 });
 
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
 /* ===== Arranque ===== */
 (async()=>{
   const params=new URLSearchParams(location.search);
