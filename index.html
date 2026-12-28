@@ -383,7 +383,7 @@ html[data-theme="dark"] #gate{background:#09090b}
           <input id="searchInput" type="search" placeholder="Buscar en tu nube…" autocomplete="off">
         </div>
         <div class="createwrap">
-          <button class="btn" id="createBtn" onclick="toggleCreate(event)">＋ Crear nuevo</button>
+          <button class="btn" id="createBtn" onclick="toggleCreate(event)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Crear nuevo</button>
           <div class="createmenu" id="createMenu">
             <button onclick="closeCreate();document.querySelector('#filePicker').click()">Subir archivos</button>
             <button onclick="closeCreate();document.querySelector('#folderPicker').click()">Subir carpeta</button>
@@ -424,10 +424,10 @@ html[data-theme="dark"] #gate{background:#09090b}
 <div class="modal" id="previewModal"><div class="glass" id="previewBox">
   <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
     <b id="previewName" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b><span class="chip" id="previewCount"></span>
-    <button class="btn ghost small" id="previewPrev" onclick="previewStep(-1)" title="Anterior">‹</button>
-    <button class="btn ghost small" id="previewNext" onclick="previewStep(1)" title="Siguiente">›</button>
-    <button class="btn ghost small" id="previewDownload" title="Descargar" aria-label="Descargar">⬇</button>
-    <button class="btn ghost small" onclick="closePreview()" title="Cerrar" aria-label="Cerrar">✕</button>
+    <button class="btn ghost small" id="previewPrev" onclick="previewStep(-1)" title="Anterior" aria-label="Anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+    <button class="btn ghost small" id="previewNext" onclick="previewStep(1)" title="Siguiente" aria-label="Siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+    <button class="btn ghost small" id="previewDownload" title="Descargar" aria-label="Descargar"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0 4-4m-4 4-4-4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></button>
+    <button class="btn ghost small" onclick="closePreview()" title="Cerrar" aria-label="Cerrar"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
   <div id="previewBody"></div>
 </div></div>
@@ -494,6 +494,9 @@ const P={
  rotate:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
  pause:'<path d="M9 5v14M15 5v14"/>',
  play:'<path d="m7 4 13 8-13 8z"/>',
+ dots:'<circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/>',
+ chevl:'<path d="m15 6-6 6 6 6"/>',
+ chevr:'<path d="m9 6 6 6-6 6"/>',
  cloud:'<path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98 6 6 0 0 0-11.6 1.4A4 4 0 0 0 7 19z"/>'
 };
 const ico=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[n]||P.file}</svg>`;
@@ -1035,7 +1038,7 @@ function crumbsHtml(){
   const parts=dir.replace(/^\/VorekCloud/,"").split("/").filter(Boolean);
   let acc="/VorekCloud";
   return `<div class="crumbs"><button onclick="openDir('/VorekCloud')">Mi nube</button>`+
-    parts.map(p=>{acc+="/"+p;const target=acc;return `<span class="sep">›</span><button onclick="openDir('${esc(target)}')">${esc(p)}</button>`}).join("")+"</div>";
+    parts.map(p=>{acc+="/"+p;const target=acc;return `<span class="sep">/</span><button onclick="openDir('${esc(target)}')">${esc(p)}</button>`}).join("")+"</div>";
 }
 let filterType="all",filterDate="all",filterSize="all",sortDir=1;
 function toolbarHtml(){
@@ -1076,12 +1079,12 @@ const EMPTY_MSG={
 function fileCard(f){
   if(f.isdir)return `<div class="foldercard ${selected.has(f.fs_id)?"sel":""}" tabindex="0" role="button" aria-label="${esc(f.server_filename)}" draggable="true" ondragstart="dragStart(event,${f.fs_id})" ondragover="dragOverFolder(event)" ondragleave="this.classList.remove('droptarget')" ondrop="dropOnFolder(event,'${esc(f.path)}')" oncontextmenu="openCtx(event,${f.fs_id})" onclick="fileOpen(${f.fs_id})">
     <span class="check" title="Seleccionar" onclick="event.stopPropagation();fileClick(event,${f.fs_id})">${ico("check",13)}</span>
-    <button class="favbtn ${favorites.has(f.fs_id)?"on":""}" title="Favorito" aria-label="Favorito" onclick="event.stopPropagation();toggleFav(${f.fs_id})">${ico("star",16)}</button><button class="dotsbtn" title="Más acciones" aria-label="Más acciones" onclick="event.stopPropagation();openCtx(event,${f.fs_id})">⋮</button>
+    <button class="favbtn ${favorites.has(f.fs_id)?"on":""}" title="Favorito" aria-label="Favorito" onclick="event.stopPropagation();toggleFav(${f.fs_id})">${ico("star",16)}</button><button class="dotsbtn" title="Más acciones" aria-label="Más acciones" onclick="event.stopPropagation();openCtx(event,${f.fs_id})">${ico("dots",18)}</button>
     <div class="fic"><svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></div>
     <div class="name">${esc(f.server_filename)}</div>
     <div class="meta">Carpeta · ${fmtDate(f.server_mtime).replace(/ de \d{4}$/,"")}</div></div>`;
   return `<div class="file ${selected.has(f.fs_id)?"sel":""}" tabindex="0" role="button" aria-label="${esc(f.server_filename)}" draggable="true" ondragstart="dragStart(event,${f.fs_id})" oncontextmenu="openCtx(event,${f.fs_id})" onclick="fileOpen(${f.fs_id})">
-    <button class="favbtn ${favorites.has(f.fs_id)?"on":""}" title="Favorito" aria-label="Favorito" onclick="event.stopPropagation();toggleFav(${f.fs_id})">${ico("star",16)}</button><button class="dotsbtn" title="Más acciones" aria-label="Más acciones" onclick="event.stopPropagation();openCtx(event,${f.fs_id})">⋮</button>
+    <button class="favbtn ${favorites.has(f.fs_id)?"on":""}" title="Favorito" aria-label="Favorito" onclick="event.stopPropagation();toggleFav(${f.fs_id})">${ico("star",16)}</button><button class="dotsbtn" title="Más acciones" aria-label="Más acciones" onclick="event.stopPropagation();openCtx(event,${f.fs_id})">${ico("dots",18)}</button>
     <span class="check" title="Seleccionar" onclick="event.stopPropagation();fileClick(event,${f.fs_id})">${ico("check",13)}</span>
     <div class="thumb">${thumbHtml(f)}</div>
     <div class="name">${esc(f.server_filename)}</div>
@@ -1100,7 +1103,7 @@ function fileRow(f){
     <div class="cell">${f.isdir?"—":fmtBytes(f.size)}</div>
     <div class="cell hide-m">${fmtDate(f.server_mtime)}</div>
     <div class="members hide-m"><span class="mava">${esc((me?.email||"F")[0].toUpperCase())}</span><small>Solo tú</small></div>
-    <button class="btn ghost small" title="Más acciones" aria-label="Más acciones" onclick="event.stopPropagation();openCtx(event,${f.fs_id})">⋮</button></div>`;
+    <button class="btn ghost small" title="Más acciones" aria-label="Más acciones" onclick="event.stopPropagation();openCtx(event,${f.fs_id})">${ico("dots",18)}</button></div>`;
 }
 function typeIconById(id){const f=findFile(id);return f?typeIcon(f):""}
 function renderFiles(){
@@ -1111,7 +1114,7 @@ function renderFiles(){
     ? `<div class="empty"><div class="eico">${ico("cloud",30)}</div><b>${em[0]}</b>${em[1]}${view!=="papelera"&&view!=="buscar"?`<br><br><button class="btn small" onclick="document.querySelector('#filePicker').click()">Subir archivos</button>`:""}</div>`
     : layout==="grid"
       ? `<div class="foldergrid">${shown.map(fileCard).join("")}</div>`
-      : `<div class="ftable"><div class="thead"><span>Nombre ↑</span><span>Tamaño</span><span class="hide-m">Modificado</span><span class="hide-m">Miembros</span><span></span></div>${shown.map(fileRow).join("")}</div>`;
+      : `<div class="ftable"><div class="thead"><span>Nombre</span><span>Tamaño</span><span class="hide-m">Modificado</span><span class="hide-m">Miembros</span><span></span></div>${shown.map(fileRow).join("")}</div>`;
   $("#view").innerHTML=toolbarHtml()+body+
     (arr.length?`<p style="color:var(--faint);font-size:12.5px;margin-top:16px">Mostrando ${shown.length} de ${arr.length} elemento(s) · toca para abrir, el círculo para seleccionar, Mayús+clic para rango</p>
     ${arr.length>shown.length?`<div style="text-align:center;margin-top:14px"><button class="btn ghost" onclick="visibleCount+=240;renderFiles()">Mostrar más (${arr.length-shown.length} restantes)</button></div>`:""}`:"");
@@ -1359,7 +1362,7 @@ function previewError(f,msg){
   $("#previewBody").innerHTML=`<div style="text-align:center;color:var(--mut);line-height:1.6">
     ${fileIcon(f)}<br><br>${esc(cleanMsg(msg))}<br><br>
     <button class="btn ghost small" onclick="previewFile(previewFileNow,true)">Reintentar</button>
-    <button class="btn small" onclick="downloadPreview()" title="Descargar" aria-label="Descargar">⬇</button></div>`;
+    <button class="btn small" onclick="downloadPreview()" title="Descargar" aria-label="Descargar"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0 4-4m-4 4-4-4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></button></div>`;
 }
 async function previewFile(f,keepList=false){
   if(!f)return;
@@ -1509,7 +1512,7 @@ async function renderHome(){
     if(rr)rr.innerHTML=recentList.length?recentList.slice(0,6).map(f=>recentRow(f)).join(""):`<p style="color:var(--faint);font-size:13px">Sin recientes todavía.</p>`;
     const hr=$("#homeRecent");if(!hr)return false;
     hr.innerHTML=recentList.length
-      ? `<div class="ftable"><div class="thead"><span>Nombre ↑</span><span>Tamaño</span><span class="hide-m">Modificado</span><span class="hide-m">Miembros</span><span></span></div>${recentList.slice(0,10).map(fileRow).join("")}</div>`
+      ? `<div class="ftable"><div class="thead"><span>Nombre</span><span>Tamaño</span><span class="hide-m">Modificado</span><span class="hide-m">Miembros</span><span></span></div>${recentList.slice(0,10).map(fileRow).join("")}</div>`
       : `<div class="empty"><b>Sin archivos todavía</b>Sube tu primer archivo y aparecerá aquí.<br><br><button class="btn small" onclick="document.querySelector('#filePicker').click()">Subir archivos</button></div>`;
     hydrateThumbs();return true;
   };
