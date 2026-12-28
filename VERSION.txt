@@ -1,3 +1,7 @@
+VOREK Cloud web v1.6.3
+2026-12-28
+Bordes en su punto: tarjetas de archivo/foto 20px, miniatura 14px sin ovalo, modales y vista previa 24px, media 16px. Botones, buscador, pastillas, campos e iconos circulo siguen completamente redondos. Claro, oscuro y movil. Arco Storage: pista gris visible con contraste en claro y oscuro, tramo usado honesto integrado al inicio con extremo redondo sin rayita suelta, cifra centrada dentro sin solape y texto debajo legible.
+
 VOREK Cloud web v1.6.2
 2026-12-28
 Texto de subida simple: fuera «parte X de Y», solo «Subiendo…», MB, velocidad, tiempo y porcentaje, iconos pausar/cancelar completamente redondos. La subida por partes sigue por dentro.
