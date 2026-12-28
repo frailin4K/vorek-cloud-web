@@ -6,90 +6,124 @@
 <title>VOREK Cloud — cloud.vorek.lat</title>
 <meta name="description" content="Tu nube personal VOREK: tus archivos, en tu cuenta, desde cualquier navegador.">
 <link rel="icon" href="/assets/favicon.png">
-<meta name="theme-color" content="#c3cbde">
+<meta name="theme-color" content="#eceaf5">
 <style>
 :root{
-  /* Referencia de Frailin, medida de la imagen: fondo #c3cbde, morado #7163ba,
-     tarjeta morada #6c5eb3→#62579b, rosa #fb8cad, contenedor blanco */
-  --bg:#c3cbde; --surface:#ffffff; --surface2:#f4f5f9; --surface3:#eceef5;
-  --stroke:#e7e9f2; --stroke2:#d8dbe9;
-  --text:#33384d; --mut:#7a7f96; --faint:#a3a8bc;
-  --accent:#6c5ce7; --accent-dark:#5a4bd1; --accent-soft:#efeaff;
-  --purple:#7163ba; --purple2:#7f70cb; --purple-deep:#4a3f7d;
-  --pink:#f06595; --pink-soft:#ffe3ee;
+  /* Referencia Cloudo de Frailin: fondo lila muy claro #eceaf5, contenedor
+     blanco grande redondeado, azul #2f7bff, grises suaves, iconos de colores */
+  --bg:#eceaf5; --surface:#ffffff; --surface2:#f7f7fa; --surface3:#f1f2f7;
+  --stroke:#ececf2; --stroke2:#dcdde8;
+  --text:#23232e; --mut:#8a8a9c; --faint:#b3b3c2;
+  --accent:#2f7bff; --accent-dark:#1f63d6; --accent-soft:#eaf2ff;
+  --purple:#7163ba; --pink:#f06595;
   --green:#37b26d; --red:#e5484d; --amber:#e0a63c;
-  --shadow:0 18px 45px rgba(90,100,150,.18);
-  --shadow-sm:0 8px 24px rgba(90,100,150,.12);
-  --radius:22px;
+  --shadow:0 24px 60px rgba(90,90,140,.16);
+  --shadow-sm:0 8px 24px rgba(90,90,140,.08);
+  --radius:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent;font-size:15px;line-height:1.45}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
-button:active,.pressing{transform:scale(.96)}
-button,.file,.lrow{transition:transform .1s ease,background .15s ease,border-color .15s ease,box-shadow .15s ease}
+button:active,.pressing{transform:scale(.97)}
+button,.file,.lrow,.foldercard{transition:transform .1s ease,background .15s ease,border-color .15s ease,box-shadow .15s ease}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-input,select,textarea{font:inherit;color:var(--text);background:var(--surface2);border:1px solid transparent;border-radius:14px;padding:12px 14px;outline:none;width:100%}
-input:focus,select:focus,textarea:focus{border-color:var(--accent);background:#fff}
+input,select,textarea{font:inherit;color:var(--text);background:#fff;border:1px solid var(--stroke2);border-radius:14px;padding:12px 14px;outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 ::placeholder{color:var(--faint)}
 .glass{background:var(--surface);border:1px solid var(--stroke);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:999px;background:linear-gradient(135deg,var(--purple2),var(--accent));color:#fff;font-weight:700;font-size:14.5px;box-shadow:0 10px 22px rgba(108,92,231,.32)}
-.btn:hover{background:linear-gradient(135deg,var(--accent),var(--accent-dark))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:14px;background:var(--accent);color:#fff;font-weight:700;font-size:14.5px;box-shadow:0 10px 22px rgba(47,123,255,.28)}
+.btn:hover{background:var(--accent-dark)}
 .btn.ghost{background:var(--surface3);color:var(--text);box-shadow:none}
 .btn.ghost:hover{background:var(--stroke2)}
-.btn.danger{background:linear-gradient(135deg,#fb8cad,var(--pink));color:#fff;box-shadow:0 10px 22px rgba(240,101,149,.3)}
-.btn.small{padding:8px 14px;font-size:13.5px}
+.btn.danger{background:#fff1f3;color:var(--red);box-shadow:none}
+.btn.small{padding:8px 14px;font-size:13.5px;border-radius:11px}
 .btn:disabled{opacity:.45;pointer-events:none}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--surface2);font-size:12px;color:var(--mut);font-weight:700}
 .chip.green{color:var(--green)} .chip.amber{color:var(--amber)} .chip.red{color:var(--red)}
 
 /* ===== Login / conectar ===== */
 #gate{min-height:100vh;display:grid;place-items:center;padding:22px}
-.gate-card{width:min(440px,100%);padding:38px 34px;text-align:center;border-radius:34px;box-shadow:var(--shadow)}
-.gate-card img.logo{height:34px;margin-bottom:14px;background:linear-gradient(135deg,var(--purple2),var(--purple));padding:12px 20px;border-radius:18px;box-sizing:content-box}
-.gate-card h1{font-size:27px;letter-spacing:-.02em;font-weight:800}
+.gate-card{width:min(460px,100%);padding:40px 36px;text-align:center;border-radius:28px;box-shadow:var(--shadow)}
+.gate-card img.logo{height:30px;margin-bottom:14px}
+.gate-card h1{font-size:27px;letter-spacing:-.02em;font-weight:800;color:var(--accent)}
 .gate-card .sub{color:var(--mut);margin:8px 0 22px;font-size:14.5px;line-height:1.55}
 .gate-card form{display:grid;gap:12px;text-align:left}
 .gate-card label{font-size:13px;color:var(--mut);font-weight:700;display:grid;gap:6px}
-.gate-err{display:none;background:var(--pink-soft);border:1px solid #ffc2d6;color:#c2255c;border-radius:14px;padding:11px 14px;font-size:13.5px;text-align:left}
+.gate-err{display:none;background:#fff1f3;border:1px solid #ffc2d6;color:#c2255c;border-radius:14px;padding:11px 14px;font-size:13.5px;text-align:left}
 .gate-note{margin-top:18px;font-size:12.5px;color:var(--faint);line-height:1.55}
 .steps{text-align:left;display:grid;gap:9px;margin:0 0 18px;font-size:13.5px;color:var(--mut);line-height:1.55}
 .steps b{color:var(--text)}
 .steps code{background:var(--accent-soft);padding:1px 7px;border-radius:7px;font-size:12.5px;color:var(--accent-dark)}
+.savecheck{display:flex!important;grid-template-columns:none!important;align-items:flex-start;gap:10px;background:var(--accent-soft);border-radius:14px;padding:12px 14px;cursor:pointer}
+.savecheck input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:var(--accent)}
+.savecheck span{font-size:13.5px;color:var(--text);font-weight:700;line-height:1.45}
+.savecheck small{display:block;color:var(--mut);font-weight:600;margin-top:2px}
 
-/* ===== App: contenedor blanco redondeado sobre fondo lila ===== */
-#app{display:none;min-height:100vh;padding:22px}
-.layout{display:grid;grid-template-columns:94px minmax(0,1fr) 304px;gap:8px;max-width:1460px;margin:0 auto;background:#fff;border-radius:38px;box-shadow:var(--shadow);padding:18px;min-height:calc(100vh - 44px)}
-aside{position:sticky;top:18px;height:calc(100vh - 80px);padding:22px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:30px;background:linear-gradient(180deg,var(--purple2),var(--purple) 55%,#6657ad);color:#fff}
-aside .brand{display:grid;place-items:center;padding:2px 0 18px}
-aside .brand img{height:22px}
-aside .brand b,aside .brand span{display:none}
-#nav{display:flex;flex-direction:column;gap:6px;align-items:center}
-.navitem{display:grid;place-items:center;width:52px;height:52px;border-radius:17px;color:rgba(255,255,255,.82);font-size:0}
+/* ===== App Cloudo: contenedor blanco, izquierda / centro / Storage ===== */
+#app{display:none;height:100dvh;width:100vw}
+.layout{display:grid;grid-template-columns:238px minmax(0,1fr) 330px;width:100vw;height:100dvh;background:#fff;overflow:hidden}
+aside{height:100dvh;overflow-y:auto;padding:34px 0 24px;display:flex;flex-direction:column;border-right:1px solid var(--stroke);background:#fff}
+aside .brand{padding:0 34px 30px}
+aside .brand .word{font-size:23px;font-weight:800;color:var(--accent);letter-spacing:-.02em}
+aside .brand span{display:block;color:var(--faint);font-size:12px;font-weight:700;margin-top:2px}
+aside .brand img{display:none}
+#nav{display:flex;flex-direction:column;gap:4px}
+.navitem{position:relative;display:flex;align-items:center;gap:14px;padding:12px 34px;color:var(--mut);font-size:15px;font-weight:600;text-align:left;width:100%}
 .navitem svg{flex:none}
-.navitem:hover{background:rgba(255,255,255,.16);color:#fff}
-.navitem.on{background:var(--purple-deep);color:#fff;box-shadow:0 10px 20px rgba(58,47,110,.4)}
-.storage{margin-top:auto;width:100%;padding:12px 8px;border-radius:18px;background:rgba(255,255,255,.14);text-align:center;color:#fff}
-.storage .t{font-size:8.5px;word-break:break-all;color:rgba(255,255,255,.75);font-weight:800;letter-spacing:.05em;text-transform:uppercase}
-.storage .nums{font-size:12px;font-weight:800;margin:6px 0 8px;line-height:1.35}
-.storage .nums span{color:rgba(255,255,255,.75);font-weight:600}
-.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px;background:#fff;transition:width .5s ease}
-.storage .s{display:none}
-main{padding:14px clamp(14px,2.6vw,34px) 60px;min-width:0}
-.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
-.topbar h2{font-size:clamp(22px,3vw,29px);letter-spacing:-.02em;font-weight:800}
-.topbar .sub{color:var(--faint);font-size:13.5px;margin-top:2px}
-.search{flex:1;min-width:190px;max-width:360px;margin-left:auto;position:relative}
-.search input{border-radius:999px;padding:11px 16px 11px 42px;background:var(--surface2)}
-.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--faint)}
-.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#fb8cad,var(--pink));flex:none;box-shadow:0 8px 18px rgba(240,101,149,.35)}
-.hero{padding:clamp(24px,3.4vw,38px);margin-bottom:22px;border:0;border-radius:28px;color:#fff;background:linear-gradient(135deg,#7a6cc4,#6c5eb3 45%,#5d4fa3);box-shadow:0 20px 40px rgba(108,92,231,.35)}
-.hero h3{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.02em;max-width:560px;line-height:1.14;font-weight:800}
-.hero p{color:rgba(255,255,255,.82);margin:11px 0 20px;max-width:540px;line-height:1.6}
-.hero .row{display:flex;gap:10px;flex-wrap:wrap}
-.hero .btn{background:#fff;color:var(--accent-dark);box-shadow:none}
-.hero .btn.ghost{background:rgba(255,255,255,.18);color:#fff}
+.navitem:hover{color:var(--text)}
+.navitem.on{color:var(--text);font-weight:800}
+.navitem.on::after{content:"";position:absolute;right:0;top:18%;height:64%;width:4px;border-radius:4px 0 0 4px;background:var(--accent)}
+.connbox{margin:auto 20px 0;padding:20px 18px;border-radius:20px;background:var(--surface2);text-align:center}
+.connbox .ric{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.connbox b{display:block;font-size:14px;line-height:1.4}
+.connbox p{color:var(--mut);font-size:12.5px;line-height:1.5;margin:5px 0 12px}
+main{padding:30px clamp(20px,3vw,42px) 60px;min-width:0;height:100dvh;overflow-y:auto}
+.topbar{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.topbar .titles{display:none}
+.search{flex:1;min-width:180px;position:relative}
+.search input{border-radius:16px;padding:15px 18px 15px 48px;background:#fff;font-size:15px}
+.search svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:var(--faint)}
+#connChip{display:none}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#5b9bff,var(--accent));flex:none}
+.bell{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--mut);flex:none}
+.bell:hover{background:var(--surface2)}
+.bell i{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--pink);border:2px solid #fff}
+.createwrap{position:relative;flex:none}
+.createmenu{position:absolute;right:0;top:calc(100% + 10px);z-index:45;width:240px;padding:8px;border-radius:18px;background:#fff;box-shadow:var(--shadow);border:1px solid var(--stroke);display:none}
+.createmenu.open{display:grid}
+.createmenu button{display:flex;gap:11px;align-items:center;padding:12px 13px;border-radius:12px;font-weight:700;text-align:left}
+.createmenu button:hover{background:var(--surface2)}
+.countpills{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.countpill{display:flex;align-items:center;gap:9px;background:var(--surface2);border-radius:12px;padding:10px 16px 10px 10px;font-weight:700;font-size:13.5px;color:var(--text)}
+.countpill .tic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 16px}
+.sec-head h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.sec-head button{color:var(--accent);font-weight:700;font-size:13.5px}
+.foldergrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:18px}
+.foldercard{position:relative;background:var(--surface2);border:1px solid transparent;border-radius:20px;padding:22px 20px 18px;cursor:pointer;text-align:left}
+.foldercard:hover{background:#eef4ff;transform:translateY(-2px)}
+.foldercard.sel{border-color:var(--accent);background:var(--accent-soft)}
+.foldercard .fic{color:#7db1ff;margin-bottom:26px}
+.foldercard .dots{position:absolute;top:16px;right:14px;color:var(--faint);font-weight:800}
+.foldercard .name{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foldercard .meta{color:var(--mut);font-size:12.5px;margin-top:3px}
+.foldercard .check{position:absolute;top:14px;left:14px;opacity:0;width:23px;height:23px;border-radius:50%;border:2px solid var(--stroke2);display:grid;place-items:center;color:transparent;background:#fff;z-index:1}
+.foldercard.sel .check{background:var(--accent);border-color:var(--accent);color:#fff}
+.ftable{width:100%}
+.ftable .thead,.ftable .trow{display:grid;grid-template-columns:minmax(0,1fr) 96px 150px 110px 36px;gap:14px;align-items:center}
+.ftable .thead{color:var(--mut);font-size:13.5px;font-weight:700;padding:6px 8px 12px}
+.ftable .trow{padding:13px 8px;border-top:1px solid var(--stroke);cursor:pointer;border-radius:12px}
+.ftable .trow:hover{background:var(--surface2)}
+.ftable .trow.sel{background:var(--accent-soft)}
+.ftable .fname{display:flex;align-items:center;gap:13px;min-width:0;font-weight:700;font-size:14.5px}
+.ftable .fname span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ftable .tic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;overflow:hidden}
+.ftable .tic img{width:36px;height:36px;object-fit:cover}
+.ftable .cell{color:var(--mut);font-size:13.5px}
+.members{display:flex;align-items:center}
+.members .mava{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800;background:linear-gradient(135deg,#5b9bff,var(--accent));border:2px solid #fff}
+.members small{color:var(--faint);font-weight:700;margin-left:7px}
 .toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:16px}
 .crumbs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-weight:800}
 .crumbs button{padding:6px 10px;border-radius:10px;color:var(--mut)}
@@ -99,99 +133,112 @@ main{padding:14px clamp(14px,2.6vw,34px) 60px;min-width:0}
 .seg{display:flex;background:var(--surface2);border-radius:999px;padding:3px}
 .seg button{padding:7px 14px;border-radius:999px;color:var(--mut);font-weight:700;font-size:13px}
 .seg button.on{background:var(--accent);color:#fff}
-select.sort{width:auto;border-radius:999px;padding:9px 14px;font-weight:700;font-size:13.5px;background:var(--surface2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:16px}
-.file{padding:20px 14px 16px;text-align:center;cursor:pointer;position:relative;user-select:none;border-radius:24px}
-.file:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+select.sort{width:auto;border-radius:999px;padding:9px 14px;font-weight:700;font-size:13.5px;background:var(--surface2);border:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:18px}
+.file{position:relative;background:var(--surface2);border:1px solid transparent;border-radius:20px;padding:22px 18px 18px;cursor:pointer;text-align:left}
+.file:hover{background:#eef4ff;transform:translateY(-2px)}
 .file.sel{border-color:var(--accent);background:var(--accent-soft)}
-.file .thumb{height:76px;display:grid;place-items:center;margin:0 auto 12px;color:var(--accent)}
-.file .thumb svg{background:var(--accent-soft);border-radius:18px;padding:14px;width:64px;height:64px}
-.file .thumb img{max-width:100%;max-height:76px;border-radius:14px;object-fit:cover}
-.file .name{font-weight:800;font-size:13.5px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
-.file .meta{color:var(--faint);font-size:12px;margin-top:5px}
-.file .check{position:absolute;top:12px;left:12px;width:23px;height:23px;border-radius:50%;border:2px solid var(--stroke2);display:grid;place-items:center;color:transparent;background:#fff;z-index:1}
-.file.sel .check{background:var(--accent);border-color:var(--accent);color:#fff}
-.list{display:grid;gap:10px}
-.lrow{display:flex;align-items:center;gap:13px;padding:13px 16px;cursor:pointer;border-radius:20px}
-.lrow:hover{box-shadow:var(--shadow)}
-.lrow.sel{border-color:var(--accent);background:var(--accent-soft)}
-.lrow .check{width:23px;height:23px;border-radius:50%;border:2px solid var(--stroke2);display:grid;place-items:center;color:transparent;background:#fff;flex:none}
-.lrow.sel .check{background:var(--accent);border-color:var(--accent);color:#fff}
-.lrow .thumb{width:46px;height:46px;display:grid;place-items:center;color:var(--accent);flex:none;background:var(--accent-soft);border-radius:14px}
-.lrow .thumb img{max-width:46px;max-height:46px;border-radius:12px;object-fit:cover}
+.file .thumb{height:64px;display:grid;place-items:center;margin-bottom:14px;color:var(--accent)}
+.file .thumb img{max-width:100%;max-height:64px;border-radius:12px;object-fit:cover}
+.file .name{font-weight:800;font-size:14px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.file .meta{color:var(--mut);font-size:12px;margin-top:4px}
+.file .check,.lrow .check{width:23px;height:23px;border-radius:50%;border:2px solid var(--stroke2);display:grid;place-items:center;color:transparent;background:#fff;flex:none}
+.file .check{position:absolute;top:14px;left:14px;z-index:1;opacity:0}
+.foldercard:hover .check,.file:hover .check,.foldercard.sel .check,.file.sel .check{opacity:1}
+@media(hover:none){.foldercard .check,.file .check{opacity:.55}}
+.file.sel .check,.lrow.sel .check{background:var(--accent);border-color:var(--accent);color:#fff}
+.list{display:grid;gap:6px}
+.lrow{display:flex;align-items:center;gap:13px;padding:12px 14px;cursor:pointer;border-radius:16px}
+.lrow:hover{background:var(--surface2)}
+.lrow.sel{background:var(--accent-soft)}
+.lrow .thumb{width:42px;height:42px;display:grid;place-items:center;color:var(--accent);flex:none;background:var(--accent-soft);border-radius:12px;overflow:hidden}
+.lrow .thumb img{width:42px;height:42px;object-fit:cover}
 .lrow .grow{flex:1;min-width:0}
 .lrow .name{font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lrow .meta{color:var(--faint);font-size:12.5px;margin-top:2px}
-.empty{padding:48px 24px;text-align:center;color:var(--mut);border-radius:26px}
+.empty{padding:48px 24px;text-align:center;color:var(--mut);border-radius:22px;background:var(--surface2)}
 .empty b{display:block;font-size:17px;color:var(--text);margin-bottom:7px}
-.sec-title{font-size:17.5px;margin:28px 0 14px;letter-spacing:-.01em;font-weight:800}
-.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
-.quick button{padding:22px 16px 18px;text-align:center;border-radius:24px}
-.quick button:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.quick svg{color:#fff;background:linear-gradient(135deg,var(--purple2),var(--accent));border-radius:16px;padding:12px;width:52px;height:52px;margin-bottom:11px}
-.quick b{display:block;font-size:15px}
-.quick span{color:var(--faint);font-size:12.5px}
-/* Panel derecho, como el de la referencia */
-.rightpanel{border-left:1px solid var(--stroke);padding:14px 6px 20px 22px;min-width:0}
-.rightpanel h3{font-size:16px;font-weight:800;margin-bottom:14px}
-.rightpanel .pinkcard{border-radius:26px;padding:22px;color:#fff;background:linear-gradient(160deg,#fb8cad,var(--pink) 60%,#e7548a);box-shadow:0 18px 36px rgba(240,101,149,.35);margin-bottom:22px}
-.rightpanel .pinkcard .t{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.85)}
-.rightpanel .pinkcard .big{font-size:30px;font-weight:800;margin:7px 0 3px}
-.rightpanel .pinkcard .s{font-size:13px;color:rgba(255,255,255,.88);line-height:1.5}
-.rightpanel .pinkcard .bar{background:rgba(255,255,255,.35);margin-top:14px}
-.rightpanel .pinkcard .bar i{background:#fff}
+.sec-title{font-size:19px;margin:28px 0 14px;font-weight:800}
+.skel{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:18px}
+.skel i{display:block;height:150px;border-radius:20px;background:linear-gradient(100deg,var(--surface2) 40%,#fff 50%,var(--surface2) 60%);background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+/* Panel derecho Storage, como la referencia */
+.rightpanel{border-left:1px solid var(--stroke);padding:30px 30px 26px;min-width:0;background:#fff;height:100dvh;overflow-y:auto}
+.rightpanel .rhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.rightpanel h3{font-size:19px;font-weight:800;margin:14px 0 6px}
+.arcwrap{text-align:center;padding:8px 0 4px}
+.arcwrap .big{font-size:32px;font-weight:800;color:var(--accent);margin-top:-66px;position:relative}
+.arcwrap .s{color:var(--mut);font-size:13px;margin-bottom:16px}
+.breakrow{display:flex;align-items:center;gap:14px;padding:13px 2px;width:100%;text-align:left;border-radius:14px}
+.breakrow:hover{background:var(--surface2)}
+.breakrow .tic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.breakrow .grow{flex:1;min-width:0}
+.breakrow .name{font-weight:800;font-size:14.5px}
+.breakrow .meta{color:var(--faint);font-size:12.5px}
+.breakrow .gb{color:var(--accent);font-weight:800;font-size:14.5px}
+.importzone{margin-top:24px;border:2px dashed var(--stroke2);border-radius:20px;padding:30px 18px;text-align:center;color:var(--text);font-weight:800;cursor:pointer;width:100%;background:#fff}
+.importzone:hover{border-color:var(--accent);background:var(--accent-soft)}
+.importzone svg{color:var(--accent);margin-bottom:8px}
+.importzone small{display:block;color:var(--faint);font-weight:600;margin-top:4px}
 .rrow{display:flex;align-items:center;gap:11px;padding:10px 4px;border-radius:14px;cursor:pointer;width:100%;text-align:left}
 .rrow:hover{background:var(--surface2)}
-.rrow .ric{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}
+.rrow .ric{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}
 .rrow .grow{flex:1;min-width:0}
 .rrow .name{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rrow .meta{color:var(--faint);font-size:12px}
-.selbar{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(90px);z-index:40;display:flex;align-items:center;gap:8px;padding:11px 13px;border-radius:999px;transition:transform .22s ease;max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center;background:#fff;box-shadow:var(--shadow)}
+.selbar{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(110px);z-index:40;display:flex;align-items:center;gap:8px;padding:11px 13px;border-radius:999px;transition:transform .22s ease;max-width:calc(100vw - 24px);overflow-x:auto;background:#fff;box-shadow:var(--shadow)}
 .selbar.show{transform:translateX(-50%)}
-.selbar b{padding:0 6px;font-size:13.5px}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);z-index:80;background:var(--purple-deep);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.22s;max-width:calc(100vw - 32px);text-align:center;box-shadow:var(--shadow)}
+.selbar b{padding:0 6px;font-size:13.5px;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);z-index:80;background:#23232e;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.22s;max-width:calc(100vw - 32px);text-align:center;box-shadow:var(--shadow)}
 #toast.show{opacity:1;transform:translateX(-50%)}
-.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:18px;background:rgba(74,63,125,.45)}
+.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:18px;background:rgba(35,35,60,.42)}
 .modal.open{display:grid}
-.modal .box{width:min(480px,100%);padding:28px;max-height:88vh;overflow:auto;border-radius:30px;box-shadow:var(--shadow)}
+.modal .box{width:min(500px,100%);padding:28px;max-height:88vh;overflow:auto;border-radius:26px;box-shadow:var(--shadow)}
 .modal h3{font-size:19px;margin-bottom:6px;font-weight:800}
 .modal .hint{color:var(--mut);font-size:13.5px;line-height:1.55;margin-bottom:16px}
 .modal form{display:grid;gap:12px}
 .modal label{font-size:13px;color:var(--mut);font-weight:700;display:grid;gap:6px}
 .modal .actions{display:flex;gap:9px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
-#previewBox{width:min(880px,100%);padding:20px;border-radius:30px;box-shadow:var(--shadow)}
+.folderpick{display:grid;gap:4px;max-height:280px;overflow:auto;border:1px solid var(--stroke);border-radius:16px;padding:8px}
+.folderpick button{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:12px;font-weight:700;text-align:left;color:var(--accent)}
+.folderpick button span{color:var(--text)}
+.folderpick button:hover{background:var(--surface2)}
+#previewBox{width:min(880px,100%);padding:20px;border-radius:26px;box-shadow:var(--shadow)}
 #previewBody{display:grid;place-items:center;min-height:200px}
-#previewBody img,#previewBody video{max-width:100%;max-height:68vh;border-radius:18px}
-#previewBody iframe{width:100%;height:68vh;border:0;border-radius:18px;background:#fff}
+#previewBody img,#previewBody video{max-width:100%;max-height:68vh;border-radius:16px}
+#previewBody img.zoom{max-height:none;cursor:zoom-out}
+#previewBody iframe{width:100%;height:68vh;border:0;border-radius:16px;background:#fff}
 #previewBody audio{width:min(520px,100%)}
+#previewBody pre{width:100%;max-height:68vh;overflow:auto;background:var(--surface2);border-radius:16px;padding:18px;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word;text-align:left}
 .transfers{display:grid;gap:10px;margin-bottom:18px}
-.transfer{padding:14px 16px;display:flex;align-items:center;gap:14px;border-radius:20px}
+.transfer{padding:14px 16px;display:flex;align-items:center;gap:14px;border-radius:18px}
 .transfer .grow{flex:1;min-width:0}
 .transfer .name{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .transfer .meta{color:var(--faint);font-size:12.5px;margin:3px 0 8px}
-.transfer .bar{background:var(--surface3)}
-.transfer .bar i{background:linear-gradient(90deg,var(--purple2),var(--pink))}
-#dropveil{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:rgba(195,203,222,.85);pointer-events:none}
+.bar{height:7px;border-radius:99px;background:var(--surface3);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .3s ease}
+#dropveil{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:rgba(236,234,245,.88);pointer-events:none}
 #dropveil.show{display:grid}
-#dropveil div{border:3px dashed var(--accent);border-radius:32px;padding:52px 64px;font-size:23px;font-weight:800;color:var(--accent-dark);text-align:center;background:#fff}
+#dropveil div{border:3px dashed var(--accent);border-radius:28px;padding:52px 64px;font-size:23px;font-weight:800;color:var(--accent-dark);text-align:center;background:#fff}
 #mobilebar{display:none}
 .spin{width:18px;height:18px;border-radius:50%;border:3px solid var(--stroke2);border-top-color:var(--accent);animation:sp .7s linear infinite;display:inline-block;vertical-align:-3px}
 @keyframes sp{to{transform:rotate(360deg)}}
-@media(max-width:1180px){.layout{grid-template-columns:94px minmax(0,1fr)}.rightpanel{display:none}}
+@media(max-width:1240px){.layout{grid-template-columns:220px minmax(0,1fr)}.rightpanel{display:none}}
 @media(max-width:860px){
   #app{padding:0}
-  .layout{grid-template-columns:1fr;border-radius:0;min-height:100vh;padding:14px}
+  .layout{grid-template-columns:1fr;height:100dvh}
   aside{display:none}
-  main{padding:8px 4px 128px}
-  #mobilebar{display:flex;position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;padding:9px;border-radius:26px;justify-content:space-around;background:linear-gradient(135deg,var(--purple2),var(--purple));box-shadow:0 18px 38px rgba(108,92,231,.4)}
-  #mobilebar button{display:grid;place-items:center;gap:2px;padding:8px 11px;border-radius:17px;color:rgba(255,255,255,.8);font-size:10.5px;font-weight:800}
-  #mobilebar button.on{color:#fff;background:var(--purple-deep)}
+  main{padding:18px 16px 128px;height:100dvh}
+  #mobilebar{display:flex;position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;padding:9px;border-radius:24px;justify-content:space-around;background:#fff;box-shadow:var(--shadow);border:1px solid var(--stroke)}
+  #mobilebar button{display:grid;place-items:center;gap:2px;padding:8px 10px;border-radius:16px;color:var(--mut);font-size:10.5px;font-weight:800}
+  #mobilebar button.on{color:var(--accent);background:var(--accent-soft)}
   .selbar{bottom:calc(102px + env(safe-area-inset-bottom))}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
-  .search{order:3;max-width:none;flex-basis:100%}
-  .topbar{position:relative;padding-right:54px}
-  #connChip{display:none}
-  .avatar{position:absolute;top:0;right:0}
+  .grid,.foldergrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .ftable .thead,.ftable .trow{grid-template-columns:minmax(0,1fr) 76px 34px}
+  .ftable .hide-m{display:none}
+  .topbar{flex-wrap:wrap}
+  .search{order:3;flex-basis:100%}
+  .countpills{gap:8px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -207,27 +254,44 @@ select.sort{width:auto;border-radius:999px;padding:9px 14px;font-weight:700;font
 <div id="app">
   <div class="layout">
     <aside>
-      <div class="brand"><img src="/assets/logo.png" alt="VOREK"><div><b>VOREK Cloud</b><span>Tu nube personal</span></div></div>
+      <div class="brand"><div class="word">VOREK Cloud</div><span>Tu nube personal</span></div>
       <nav id="nav"></nav>
-      <div class="storage" id="storageBox"></div>
+      <div class="connbox" id="connBox"></div>
     </aside>
     <main>
       <div class="topbar">
-        <div><h2 id="pageTitle">Inicio</h2><div class="sub" id="pageSub">Tus archivos, siempre a mano</div></div>
+        <div class="titles"><h2 id="pageTitle">Inicio</h2><div class="sub" id="pageSub">Tus archivos, siempre a mano</div></div>
         <div class="search">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
           <input id="searchInput" type="search" placeholder="Buscar en tu nube…" autocomplete="off">
         </div>
+        <div class="createwrap">
+          <button class="btn" id="createBtn" onclick="toggleCreate(event)">＋ Crear nuevo</button>
+          <div class="createmenu" id="createMenu">
+            <button onclick="closeCreate();document.querySelector('#filePicker').click()">Subir archivos</button>
+            <button onclick="closeCreate();document.querySelector('#folderPicker').click()">Subir carpeta</button>
+            <button onclick="closeCreate();mkdirModal()">Nueva carpeta</button>
+            <button onclick="closeCreate();remoteModal()">Subir desde enlace</button>
+          </div>
+        </div>
         <span class="chip" id="connChip">Sin conectar</span>
-        <div class="avatar" id="avatarBox" title="Tu cuenta">F</div>
       </div>
       <div id="transfers" class="transfers"></div>
       <div id="view"></div>
     </main>
     <section class="rightpanel">
-      <h3>Resumen</h3>
+      <div class="rhead"><span class="spacer"></span>
+        <button class="bell" title="Estado de tu nube" onclick="toast(demo?'Modo demo: conecta tu TeraBox':'Tu nube está conectada')"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i></i></button>
+        <div class="avatar" id="avatarBox" title="Tu cuenta">F</div>
+      </div>
+      <h3>Storage</h3>
       <div id="rightStorage"></div>
-      <h3 style="margin-top:6px">Recientes</h3>
+      <div id="rightBreak"></div>
+      <button class="importzone" onclick="document.querySelector('#filePicker').click()">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98 6 6 0 0 0-11.6 1.4A4 4 0 0 0 7 19z"/><path d="M12 12v7m0-7-2.5 2.5M12 12l2.5 2.5"/></svg>
+        <div>Import Files</div><small>o arrastra tus archivos aquí</small>
+      </button>
+      <h3 style="margin-top:26px">Recientes</h3>
       <div id="rightRecent"><p style="color:var(--faint);font-size:13px">Aquí verás tus archivos recientes.</p></div>
     </section>
   </div>
@@ -241,7 +305,7 @@ select.sort{width:auto;border-radius:999px;padding:9px 14px;font-weight:700;font
 <div class="modal" id="modal"><div class="glass box" id="modalBox"></div></div>
 <div class="modal" id="previewModal"><div class="glass" id="previewBox">
   <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
-    <b id="previewName" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b>
+    <b id="previewName" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b><span class="chip" id="previewCount"></span>
     <button class="btn ghost small" id="previewPrev" onclick="previewStep(-1)" title="Anterior">‹</button>
     <button class="btn ghost small" id="previewNext" onclick="previewStep(1)" title="Siguiente">›</button>
     <button class="btn ghost small" id="previewDownload">Descargar</button>
@@ -251,6 +315,7 @@ select.sort{width:auto;border-radius:999px;padding:9px 14px;font-weight:700;font
 </div></div>
 
 <input type="file" id="filePicker" multiple hidden>
+<input type="file" id="folderPicker" webkitdirectory hidden>
 <script src="/assets/supabase.js"></script>
 <script>
 "use strict";
@@ -314,49 +379,96 @@ const CATS={videos:1,fotos:3,documentos:4};
 let me=null, ndus="", tbUser=null, quota=null, demo=false;
 let view="inicio", dir="/", files=[], shares=[], selected=new Set(), layout="grid", sortBy="name";
 let transfers=[];
+let savedConn=false, stats=null, visibleCount=120, lastSelIdx=-1, loadSeq=0, searchSeq=0;
+let returnCtx=null, downloading=false;
+try{layout=localStorage.getItem("vorek-cloud-layout")||layout;sortBy=localStorage.getItem("vorek-cloud-sort")||sortBy}catch{}
+const TYPE_META={
+ documentos:{label:"Documents",icon:"doc",bg:"#fff4e0",fg:"#f59e0b",view:"documentos"},
+ fotos:{label:"Photos",icon:"image",bg:"#e3f2ff",fg:"#2f7bff",view:"fotos"},
+ videos:{label:"Videos",icon:"video",bg:"#ffe9e9",fg:"#ef4444",view:"videos"},
+ musica:{label:"Musics",icon:"music",bg:"#f3e8ff",fg:"#9333ea",view:"recientes"},
+ otros:{label:"Other Files",icon:"file",bg:"#ffe3ee",fg:"#ec4899",view:"archivos"}};
+function typeOf(f){
+  const ext=(f.server_filename.split(".").pop()||"").toLowerCase();
+  if(f.category===3||["jpg","jpeg","png","gif","webp","bmp","svg","heic","avif"].includes(ext))return"fotos";
+  if(f.category===1||["mp4","mkv","mov","avi","webm","m4v"].includes(ext))return"videos";
+  if(f.category===2||["mp3","wav","flac","ogg","m4a","aac","opus"].includes(ext))return"musica";
+  if(f.category===4||["pdf","doc","docx","txt","md","xls","xlsx","ppt","pptx","csv"].includes(ext))return"documentos";
+  return"otros";
+}
+const typeIcon=(f,size=19)=>{const m=TYPE_META[typeOf(f)];return `<span class="tic" style="background:${m.bg};color:${m.fg}">${ico(m.icon,size)}</span>`};
+function toggleCreate(e){e.stopPropagation();$("#createMenu").classList.toggle("open")}
+function closeCreate(){$("#createMenu").classList.remove("open")}
+document.addEventListener("click",e=>{if(!e.target.closest(".createwrap"))closeCreate()});
+const extractNdus=v=>{const t=String(v||"").trim();const m=t.match(/ndus=([^;\s]+)/);return m?m[1]:t};
 const nowS=()=>Math.floor(Date.now()/1000);
 const demoFiles=[
- {fs_id:1,server_filename:"VorekCloud",path:"/VorekCloud",isdir:1,size:0,server_mtime:nowS()-86400},
- {fs_id:2,server_filename:"Fotos",path:"/Fotos",isdir:1,size:0,server_mtime:nowS()-172800},
- {fs_id:3,server_filename:"Bienvenido a VOREK Cloud.txt",path:"/Bienvenido a VOREK Cloud.txt",isdir:0,size:2048,server_mtime:nowS()-3600,category:4},
- {fs_id:4,server_filename:"Portada VOREK.png",path:"/Portada VOREK.png",isdir:0,size:2840000,server_mtime:nowS()-7200,category:3},
- {fs_id:5,server_filename:"Vídeo de prueba.mp4",path:"/Vídeo de prueba.mp4",isdir:0,size:52428800,server_mtime:nowS()-10800,category:1},
- {fs_id:6,server_filename:"Canción de prueba.mp3",path:"/Canción de prueba.mp3",isdir:0,size:5242880,server_mtime:nowS()-14400,category:2}
+ {fs_id:1,server_filename:"Behance Posts",path:"/Behance Posts",isdir:1,size:0,server_mtime:nowS()-86400},
+ {fs_id:2,server_filename:"Dribbble Shots",path:"/Dribbble Shots",isdir:1,size:0,server_mtime:nowS()-172800},
+ {fs_id:3,server_filename:"Illustrations",path:"/Illustrations",isdir:1,size:0,server_mtime:nowS()-259200},
+ {fs_id:4,server_filename:"Icons",path:"/Icons",isdir:1,size:0,server_mtime:nowS()-345600},
+ {fs_id:5,server_filename:"Proposal.docx",path:"/Proposal.docx",isdir:0,size:3040870,server_mtime:nowS()-3600,category:4},
+ {fs_id:6,server_filename:"Background.jpg",path:"/Background.jpg",isdir:0,size:3670016,server_mtime:nowS()-7200,category:3},
+ {fs_id:7,server_filename:"E-Wallet App.fig",path:"/E-Wallet App.fig",isdir:0,size:24326963,server_mtime:nowS()-10800,category:6},
+ {fs_id:8,server_filename:"Illustration.ai",path:"/Illustration.ai",isdir:0,size:12582912,server_mtime:nowS()-14400,category:6},
+ {fs_id:9,server_filename:"Animation.mkv",path:"/Animation.mkv",isdir:0,size:52428800,server_mtime:nowS()-18000,category:1},
+ {fs_id:10,server_filename:"Canción de prueba.mp3",path:"/Canción de prueba.mp3",isdir:0,size:5242880,server_mtime:nowS()-21600,category:2},
+ {fs_id:11,server_filename:"Bienvenido a VOREK Cloud.txt",path:"/Bienvenido a VOREK Cloud.txt",isdir:0,size:2048,server_mtime:nowS()-25200,category:4}
 ];
 
 /* ===== Puente seguro ===== */
 let reconnecting=false;
-async function api(action,extra={}){
+const IDEMPOTENT=new Set(["list","search","category","recent","trash","shares","quota","connect","connection-status","stats"]);
+async function api(action,extra={},attempt=0){
   if(demo) throw new Error("Estás en modo demo: conecta tu TeraBox para hacerlo de verdad");
   let timer;
-  const timeout=new Promise((_,rej)=>{timer=setTimeout(()=>rej(new Error("El servidor tardó demasiado. Revisa tu conexión e inténtalo otra vez.")),60000)});
+  const timeout=new Promise((_,rej)=>{timer=setTimeout(()=>rej(new Error("El servidor tardó demasiado. Revisa tu conexión e inténtalo otra vez.")),35000)});
   let data,error;
   try{
     ({data,error}=await Promise.race([sb.functions.invoke("vorek-cloud",{body:{action,ndus,...extra}}),timeout]));
-  }finally{clearTimeout(timer)}
+  }catch(netErr){
+    clearTimeout(timer);
+    if(IDEMPOTENT.has(action)&&attempt<1){await new Promise(r=>setTimeout(r,900));return api(action,extra,attempt+1)}
+    throw netErr;
+  }
+  clearTimeout(timer);
   if(error){
     let msg=cleanMsg(error.message)||"Error de conexión",code="";
     try{const j=await error.context.json();if(j?.error)msg=cleanMsg(j.error);code=j?.code||""}catch{}
     const e=new Error(msg);e.code=code;
-    if(code==="session_expired"&&action!=="connect"&&!reconnecting){
+    if(code==="session_expired"&&action!=="connect"&&action!=="connection-status"&&!reconnecting){
       reconnecting=true;ndus="";
-      setTimeout(()=>{reconnecting=false;gateConnect(msg)},300);
+      returnCtx={view,dir,q:$("#searchInput")?.value||""};
+      setTimeout(()=>{reconnecting=false;gateConnect("Tu sesión de TeraBox caducó. Pega una nueva y reemplaza la guardada; volverás a donde estabas.")},300);
+    }
+    if(IDEMPOTENT.has(action)&&attempt<1&&code!=="session_expired"&&/tardó|fetch|network|502|503|504/i.test(msg)){
+      await new Promise(r=>setTimeout(r,900));return api(action,extra,attempt+1);
     }
     throw e;
   }
   if(data?.error) throw new Error(cleanMsg(data.error));
   return data;
 }
-async function apiChunk(form){
+async function apiChunk(form,onProgress,signal){
   const {data:{session}}=await sb.auth.getSession();
-  const r=await fetch(SUPABASE_URL+"/functions/v1/vorek-cloud",{
-    method:"POST",
-    headers:{Authorization:"Bearer "+session.access_token,apikey:SUPABASE_KEY},
-    body:form
+  return await new Promise((resolve,reject)=>{
+    const xhr=new XMLHttpRequest();
+    xhr.open("POST",SUPABASE_URL+"/functions/v1/vorek-cloud");
+    xhr.setRequestHeader("Authorization","Bearer "+session.access_token);
+    xhr.setRequestHeader("apikey",SUPABASE_KEY);
+    xhr.timeout=180000;
+    if(signal)signal.addEventListener("abort",()=>xhr.abort(),{once:true});
+    xhr.upload.onprogress=e=>{if(e.lengthComputable&&onProgress)onProgress(e.loaded/e.total)};
+    xhr.onload=()=>{
+      let j={};try{j=JSON.parse(xhr.responseText)}catch{j={error:"Respuesta no válida"}}
+      if(xhr.status>=200&&xhr.status<300&&!j.error)resolve(j);
+      else{const e=new Error(cleanMsg(j.error)||"Error "+xhr.status);e.code=j.code||"";reject(e)}
+    };
+    xhr.onerror=()=>reject(new Error("Se cortó la conexión subiendo. Reintenta la subida."));
+    xhr.ontimeout=()=>reject(new Error("La subida tardó demasiado. Reintenta."));
+    xhr.onabort=()=>{const e=new Error("Subida cancelada");e.cancelled=true;reject(e)};
+    xhr.send(form);
   });
-  const j=await r.json().catch(()=>({error:"Respuesta no válida"}));
-  if(!r.ok||j.error) throw new Error(j.error||"Error "+r.status);
-  return j;
 }
 
 /* ===== Puerta ===== */
@@ -368,7 +480,7 @@ function gateLogin(err=""){
    <p class="sub">Tu nube personal. Entra con tu cuenta de VREK para abrirla.</p>
    <form id="loginForm">
      ${err?`<div class="gate-err" style="display:block">${esc(err)}</div>`:""}
-     <label>Correo<input id="loginEmail" type="email" autocomplete="username" placeholder="tu@correo.com" required></label>
+     <label>Correo<input id="loginEmail" type="email" autocomplete="username" placeholder="tu@correo.com" required value="${esc(localStorage.getItem('vorek-cloud-email')||'')}"></label>
      <label>Contraseña<input id="loginPass" type="password" autocomplete="current-password" placeholder="Tu contraseña de VREK" required></label>
      <button class="btn" style="justify-content:center" id="loginBtn">Entrar a mi nube</button>
    </form>
@@ -376,76 +488,135 @@ function gateLogin(err=""){
   $("#loginForm").onsubmit=async e=>{
     e.preventDefault();
     const btn=$("#loginBtn");btn.disabled=true;btn.innerHTML='<span class="spin"></span> Entrando…';
-    const {data,error}=await sb.auth.signInWithPassword({email:$("#loginEmail").value.trim(),password:$("#loginPass").value});
-    if(error){gateLogin("No se pudo entrar: "+error.message);return}
+    const email=$("#loginEmail").value.trim();
+    const {data,error}=await sb.auth.signInWithPassword({email,password:$("#loginPass").value});
+    if(error){gateLogin(/invalid|credentials/i.test(error.message)
+      ?"Correo o contraseña incorrectos. Revisa tu cuenta de VREK e inténtalo otra vez."
+      :"No se pudo entrar: "+error.message);return}
+    try{localStorage.setItem("vorek-cloud-email",email)}catch{}
     me=data.user;gateConnect();
   };
 }
-function gateConnect(err=""){
+async function gateConnect(err=""){
   $("#gate").style.display="grid";$("#app").style.display="none";
+  if(!err&&!demo){
+    $("#gateCard").innerHTML=`<img class="logo" src="/assets/logo.png" alt="VOREK">
+      <h1>VOREK Cloud</h1><p class="sub"><span class="spin"></span><br><br>Buscando tu conexión guardada…</p>`;
+    try{
+      const r=await api("connection-status");
+      if(r.saved&&r.valid){
+        savedConn=true;ndus="";tbUser=r.user;quota=r.quota;
+        enterApp();toast("Conectado como "+(tbUser?.name||"tu cuenta")+" · sin pegar nada");
+        return;
+      }
+      if(r.saved&&!r.valid)err="Tu conexión guardada de TeraBox caducó. Pega una sesión nueva y la reemplazo en tu cuenta.";
+    }catch{/* sin guardada o puente caído: se pide pegar */ }
+  }
   $("#gateCard").innerHTML=`
    <img class="logo" src="/assets/logo.png" alt="VOREK">
    <h1>Conecta tu TeraBox</h1>
-   <p class="sub">Tus archivos viven en tu cuenta de TeraBox de 1 TB.<br>Conéctala una vez por visita, sin guardar tu sesión en ningún lado.</p>
+   <p class="sub">Tus archivos viven en tu cuenta de TeraBox de 1 TB.<br>Conéctala una vez y queda guardada en tu cuenta.</p>
    <div class="steps">
      <div><b>1.</b> Abre <b>terabox.com</b> con tu sesión iniciada.</div>
      <div><b>2.</b> Pulsa <code>F12</code> → <b>Aplicación</b> → <b>Cookies</b> → terabox.com.</div>
-     <div><b>3.</b> Copia el valor de <code>ndus</code> y pégalo aquí.</div>
+     <div><b>3.</b> Copia el valor de <code>ndus</code> y pégalo aquí. Si pegas la cookie completa, yo saco el ndus solo.</div>
    </div>
    <form id="connectForm">
      ${err?`<div class="gate-err" style="display:block">${esc(err)}</div>`:""}
      <label>Sesión de TeraBox (ndus)<input id="ndusInput" type="password" autocomplete="off" placeholder="Pega tu ndus aquí" required></label>
+     <label class="savecheck"><input type="checkbox" id="saveConn" checked>
+       <span>Guardar en mi cuenta<small>Queda cifrada en el servidor, asociada a tu cuenta VREK. La próxima vez entras directo sin pegar nada. Nunca se muestra ni vuelve a tu navegador.</small></span></label>
      <button class="btn" style="justify-content:center" id="connectBtn">Conectar mi nube</button>
      <button type="button" class="btn ghost" style="justify-content:center" id="demoBtn">Ver demo sin conectar</button>
    </form>
-   <p class="gate-note">Tu ndus viaja cifrado al puente seguro, se usa para hablar con TeraBox y se descarta: no se guarda en la página, ni en la base de datos, ni en ningún archivo. Al cerrar la pestaña, se olvida.<br><br>
+   <p class="gate-note">Tu sesión se guarda cifrada y solo el puente seguro la descifra tras comprobar que eres la cuenta propietaria. Puedes borrarla cuando quieras en Configuración. Igual caducará algún día: ese día pegas una nueva una sola vez.<br><br>
    <button id="signOutBtn" style="color:var(--mut);font-weight:700;text-decoration:underline">Cerrar sesión de VREK</button></p>`;
   $("#connectForm").onsubmit=async e=>{
     e.preventDefault();
     const btn=$("#connectBtn");btn.disabled=true;btn.innerHTML='<span class="spin"></span> Conectando…';
-    ndus=$("#ndusInput").value.trim();demo=false;
+    ndus=extractNdus($("#ndusInput").value);demo=false;
+    const save=$("#saveConn").checked;
     try{
-      const r=await api("connect");
-      tbUser=r.user;quota=r.quota;
+      const r=await api("connect",{save});
+      tbUser=r.user;quota=r.quota;savedConn=!!r.saved;
+      if(savedConn)ndus=""; /* ya vive cifrada en el servidor */
       enterApp();
-      toast("Nube conectada. Hola, "+(tbUser?.name||"Frailin"));
+      toast(savedConn?"Guardada en tu cuenta. La próxima entras directo":"Nube conectada. Hola, "+(tbUser?.name||"Frailin"));
     }catch(ex){ndus="";gateConnect(ex.message)}
   };
   $("#demoBtn").onclick=()=>{
-    demo=true;ndus="";tbUser={name:"Demo"};quota={total:1099511627776,used:256901120};
-    enterApp();toast("Modo demo: conecta tu TeraBox para ver tus archivos reales");
+    demo=true;ndus="";savedConn=false;tbUser={name:"Demo"};quota={total:1099511627776,used:256901120};
+    stats=null;enterApp();toast("Modo demo: conecta tu TeraBox para ver tus archivos reales");
   };
   $("#signOutBtn").onclick=async()=>{await sb.auth.signOut();me=null;gateLogin()};
+}
+async function disconnectSaved(){
+  if(!confirm("¿Borrar tu conexión de TeraBox guardada? Tendrás que pegar tu ndus otra vez para entrar."))return;
+  try{
+    if(!demo)await api("disconnect");
+    savedConn=false;ndus="";tbUser=null;stats=null;
+    toast("Conexión guardada borrada");
+    gateConnect();
+  }catch(e){toast(e.message)}
 }
 function enterApp(){
   $("#gate").style.display="none";$("#app").style.display="block";
   $("#avatarBox").textContent=(me?.email||"F")[0].toUpperCase();
-  renderNav();renderStorage();go("inicio");
+  renderNav();renderStorage();refreshQuota();loadStats();
+  if(returnCtx){
+    const ctx=returnCtx;returnCtx=null;dir=ctx.dir||"/";
+    if(ctx.q){$("#searchInput").value=ctx.q;$("#searchInput").dispatchEvent(new Event("input"))}
+    else go(ctx.view&&ctx.view!=="buscar"?ctx.view:"archivos");
+  }else go("inicio");
+}
+async function loadStats(){
+  if(demo){
+    stats={};for(const k of Object.keys(TYPE_META))stats[k]={count:0,size:0};
+    for(const f of demoFiles)if(!f.isdir){const t=typeOf(f);stats[t].count++;stats[t].size+=f.size||0}
+    renderStorage();if(view==="inicio")renderHome();return;
+  }
+  try{const r=await api("stats");stats=r.stats||null;renderStorage();if(view==="inicio")renderHome()}catch{}
 }
 
 /* ===== Navegación ===== */
 function renderNav(){
   $("#nav").innerHTML=NAV.map(([id,ic,label])=>
-    `<button class="navitem ${view===id?"on":""}" title="${label}" aria-label="${label}" onclick="go('${id}')">${ico(ic,21)}${label}</button>`).join("");
+    `<button class="navitem ${view===id?"on":""}" onclick="go('${id}')">${ico(ic,20)}${label}</button>`).join("");
   $("#mobilebar").innerHTML=[["inicio","home","Inicio"],["archivos","folder","Archivos"],["fotos","image","Fotos"],["recientes","clock","Recientes"],["config","gear","Ajustes"]]
     .map(([id,ic,label])=>`<button class="${view===id?"on":""}" onclick="go('${id}')">${ico(ic,21)}${label}</button>`).join("");
   const chip=$("#connChip");
   if(demo){chip.textContent="Demo · sin conectar";chip.className="chip amber"}
   else{chip.textContent="● "+(tbUser?.name||"TeraBox conectado");chip.className="chip green"}
+  const box=$("#connBox");
+  if(box)box.innerHTML=demo
+    ? `<div class="ric">${ico("cloud",26)}</div><b>Modo demo</b><p>Conecta tu TeraBox y queda guardado en tu cuenta.</p><button class="btn small" onclick="gateConnect()">Conectar</button>`
+    : `<div class="ric">${ico("cloud",26)}</div><b>Conectado como ${esc(tbUser?.name||"tu cuenta")}</b>
+       <p>${savedConn?"Conexión guardada cifrada en tu cuenta. Entras directo, sin pegar nada.":"Sesión solo de esta visita, sin guardar."}</p>
+       <button class="btn ghost small" onclick="disconnectSaved()">Desconectar</button>`;
 }
 function renderStorage(){
   const total=quota?.total||1099511627776, used=quota?.used||0;
   const pct=Math.min(100,total?used/total*100:0);
-  $("#storageBox").innerHTML=`
-   <div class="t">Almacenamiento</div>
-   <div class="nums">${fmtBytes(used)} <span>de ${fmtBytes(total)}</span></div>
-   <div class="bar"><i style="width:${pct.toFixed(2)}%"></i></div>
-   <div class="s">${fmtBytes(Math.max(total-used,0))} disponibles<br>En tu cuenta de TeraBox${demo?" · datos de demo":""}</div>`;
+  const R=84,C=Math.PI*R,fill=C*Math.min(1,total?used/total:0);
   const rs=$("#rightStorage");
-  if(rs)rs.innerHTML=`<div class="pinkcard"><div class="t">Almacenamiento</div>
+  if(rs)rs.innerHTML=`<div class="arcwrap">
+    <svg width="220" height="128" viewBox="0 0 220 128" role="img" aria-label="Almacenamiento usado">
+      <path d="M 26 118 A 84 84 0 0 1 194 118" fill="none" stroke="#eef0f6" stroke-width="20" stroke-linecap="round"/>
+      <path d="M 26 118 A 84 84 0 0 1 194 118" fill="none" stroke="#2f7bff" stroke-width="20" stroke-linecap="round"
+        stroke-dasharray="${fill.toFixed(1)} ${C.toFixed(1)}"/>
+    </svg>
     <div class="big">${fmtBytes(used)}</div>
-    <div class="s">de ${fmtBytes(total)} · ${fmtBytes(Math.max(total-used,0))} disponibles${demo?" · datos de demo":""}</div>
-    <div class="bar"><i style="width:${pct.toFixed(2)}%"></i></div></div>`;
+    <div class="s">Usados de ${fmtBytes(total)} · ${fmtBytes(Math.max(total-used,0))} disponibles${demo?" · datos de demo":""}</div>
+  </div>`;
+  const rb=$("#rightBreak");
+  if(rb)rb.innerHTML=Object.entries(TYPE_META).map(([k,m])=>{
+    const st=stats?.[k];
+    return `<button class="breakrow" onclick="go('${m.view}')">
+      <span class="tic" style="background:${m.bg};color:${m.fg}">${ico(m.icon,20)}</span>
+      <span class="grow"><span class="name">${m.label}</span>
+      <span class="meta" style="display:block">${st?st.count.toLocaleString("es")+" archivos":"Calculando…"}</span></span>
+      <span class="gb">${st?fmtBytes(st.size):"—"}</span></button>`;
+  }).join("");
 }
 async function refreshQuota(){
   if(demo)return;
@@ -458,6 +629,7 @@ function go(id){
   loadView();
 }
 async function loadView(){
+  const seq=++loadSeq;visibleCount=120;lastSelIdx=-1;
   const v=$("#view");
   try{
     if(view==="inicio")return renderHome();
@@ -482,12 +654,14 @@ async function loadView(){
     }else if(CATS[view]){
       files=(await api("category",{id:CATS[view]})).list||[];
     }
+    if(seq!==loadSeq)return;
     renderFiles();
   }catch(e){
-    v.innerHTML=`<div class="glass empty"><b>No se pudo cargar</b>${esc(e.message)}<br><br><button class="btn ghost small" onclick="loadView()">Reintentar</button></div>`;
+    if(seq!==loadSeq)return;
+    v.innerHTML=`<div class="empty"><b>No se pudo cargar</b>${esc(e.message)}<br><br><button class="btn ghost small" onclick="loadView()">Reintentar</button></div>`;
   }
 }
-const loadingHtml=()=>`<div class="glass empty"><span class="spin"></span><br><br>Cargando tu nube…</div>`;
+const loadingHtml=()=>`<div class="skel" aria-label="Cargando tu nube"><i></i><i></i><i></i><i></i></div><p style="color:var(--mut);text-align:center;margin-top:16px"><span class="spin"></span> Cargando tu nube…</p>`;
 
 /* ===== Archivos ===== */
 function fileIcon(f){
@@ -509,11 +683,21 @@ function thumbHtml(f,big=true){
   }
   return fileIcon(f);
 }
-async function hydrateThumbs(){
+let thumbObserver=null,thumbQueue=new Set(),thumbTimer=null;
+function hydrateThumbs(){
   if(demo)return;
-  const imgs=[...document.querySelectorAll("img[data-thumb]")].filter(i=>!i.src);
+  if(!thumbObserver){
+    thumbObserver=new IntersectionObserver(entries=>{
+      for(const en of entries)if(en.isIntersecting){thumbQueue.add(en.target);thumbObserver.unobserve(en.target)}
+      clearTimeout(thumbTimer);thumbTimer=setTimeout(flushThumbs,60);
+    },{rootMargin:"300px"});
+  }
+  document.querySelectorAll("img[data-thumb]").forEach(i=>{if(!i.src)thumbObserver.observe(i)});
+}
+async function flushThumbs(){
+  const imgs=[...thumbQueue].filter(i=>i.isConnected&&!i.src);thumbQueue.clear();
   if(!imgs.length)return;
-  const urls=[...new Set(imgs.map(i=>i.dataset.thumb))].filter(u=>!thumbCache.has(u));
+  const urls=[...new Set(imgs.map(i=>i.dataset.thumb))].filter(u=>!thumbCache.has(u)).slice(0,80);
   try{
     if(urls.length){
       const r=await api("thumbs",{urls});
@@ -524,6 +708,7 @@ async function hydrateThumbs(){
     const proxy=urlString(thumbCache.get(img.dataset.thumb));
     if(proxy)img.src=proxy;else img.remove();
   }
+  if(imgs.length>80)hydrateThumbs();
 }
 function sortedFiles(){
   const arr=[...files];
@@ -547,45 +732,78 @@ function toolbarHtml(){
     ${view!=="papelera"?`<button class="btn ghost small" onclick="mkdirModal()">Nueva carpeta</button>
     <button class="btn ghost small" onclick="remoteModal()">Subir desde enlace</button>
     <button class="btn small" onclick="document.querySelector('#filePicker').click()">${ico("up",16)} Subir</button>`:""}
-    <select class="sort" onchange="sortBy=this.value;renderFiles()" aria-label="Ordenar">
+    ${files.length?`<button class="btn ghost small" onclick="selectAll()">Seleccionar todo</button>`:""}
+    <select class="sort" onchange="sortBy=this.value;try{localStorage.setItem('vorek-cloud-sort',sortBy)}catch{}renderFiles()" aria-label="Ordenar">
       <option value="name" ${sortBy==="name"?"selected":""}>Nombre</option>
       <option value="date" ${sortBy==="date"?"selected":""}>Fecha</option>
       <option value="size" ${sortBy==="size"?"selected":""}>Tamaño</option>
     </select>
     <div class="seg">
-      <button class="${layout==="grid"?"on":""}" onclick="layout='grid';renderFiles()">Cuadrícula</button>
-      <button class="${layout==="list"?"on":""}" onclick="layout='list';renderFiles()">Lista</button>
+      <button class="${layout==="grid"?"on":""}" onclick="layout='grid';try{localStorage.setItem('vorek-cloud-layout',layout)}catch{}renderFiles()">Cuadrícula</button>
+      <button class="${layout==="list"?"on":""}" onclick="layout='list';try{localStorage.setItem('vorek-cloud-layout',layout)}catch{}renderFiles()">Lista</button>
     </div>
   </div>`;
 }
+const EMPTY_MSG={
+ papelera:["Papelera vacía","Lo que elimines aparecerá aquí antes de borrarse del todo."],
+ fotos:["Sin fotos todavía","Sube tu primera foto y aparecerá aquí."],
+ videos:["Sin vídeos todavía","Sube tu primer vídeo y aparecerá aquí."],
+ documentos:["Sin documentos todavía","Sube tu primer documento y aparecerá aquí."],
+ recientes:["Sin recientes todavía","Sube tu primer archivo y aparecerá aquí."],
+ buscar:["Sin resultados","Prueba con otra palabra o revisa la ortografía."]};
+function fileCard(f){
+  if(f.isdir)return `<div class="foldercard ${selected.has(f.fs_id)?"sel":""}" onclick="fileOpen(${f.fs_id})">
+    <span class="check" title="Seleccionar" onclick="event.stopPropagation();fileClick(event,${f.fs_id})">${ico("check",13)}</span>
+    <span class="dots">⋮</span>
+    <div class="fic"><svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></div>
+    <div class="name">${esc(f.server_filename)}</div>
+    <div class="meta">Carpeta · ${fmtDate(f.server_mtime)}</div></div>`;
+  return `<div class="file ${selected.has(f.fs_id)?"sel":""}" onclick="fileOpen(${f.fs_id})">
+    <span class="check" title="Seleccionar" onclick="event.stopPropagation();fileClick(event,${f.fs_id})">${ico("check",13)}</span>
+    <div class="thumb">${thumbHtml(f)}</div>
+    <div class="name">${esc(f.server_filename)}</div>
+    <div class="meta">${fmtBytes(f.size)} · ${fmtDate(f.server_mtime)}</div></div>`;
+}
+function fileRow(f){
+  const t=urlString(f.thumbs?.url1)||urlString(f.thumb);
+  const icon=f.isdir
+    ? `<span class="tic" style="background:#e3f2ff;color:#7db1ff">${ico("folder",19)}</span>`
+    : (t&&!demo?`<span class="tic"><img ${thumbCache.get(t)?`src="${esc(thumbCache.get(t))}"`:""} data-thumb="${esc(t)}" alt="" loading="lazy" onerror="this.parentNode.outerHTML=typeIconById(${f.fs_id})"></span>`:typeIcon(f));
+  return `<div class="trow ${selected.has(f.fs_id)?"sel":""}" onclick="fileOpen(${f.fs_id})">
+    <div class="fname"><span class="check" style="width:23px;height:23px;border-radius:50%;border:2px solid var(--stroke2);display:grid;place-items:center;color:transparent;background:#fff;flex:none;${selected.has(f.fs_id)?"background:var(--accent);border-color:var(--accent);color:#fff":""}" title="Seleccionar" onclick="event.stopPropagation();fileClick(event,${f.fs_id})">${ico("check",13)}</span>
+    ${icon}<span>${esc(f.server_filename)}</span></div>
+    <div class="cell">${f.isdir?"—":fmtBytes(f.size)}</div>
+    <div class="cell hide-m">${fmtDate(f.server_mtime)}</div>
+    <div class="members hide-m"><span class="mava">${esc((me?.email||"F")[0].toUpperCase())}</span><small>Solo tú</small></div>
+    <button class="btn ghost small" title="Abrir" onclick="event.stopPropagation();fileOpen(${f.fs_id})">⋮</button></div>`;
+}
+function typeIconById(id){const f=findFile(id);return f?typeIcon(f):""}
 function renderFiles(){
   const arr=sortedFiles();
+  const shown=arr.slice(0,visibleCount);
+  const em=EMPTY_MSG[view]||["Nada por aquí todavía","Sube tu primer archivo o crea una carpeta para empezar."];
   const body=!arr.length
-    ? `<div class="glass empty"><b>${view==="papelera"?"Papelera vacía":"Nada por aquí todavía"}</b>${view==="papelera"?"Lo que elimines aparecerá aquí antes de borrarse del todo.":"Sube tu primer archivo o crea una carpeta para empezar."}</div>`
+    ? `<div class="empty"><b>${em[0]}</b>${em[1]}${view!=="papelera"&&view!=="buscar"?`<br><br><button class="btn small" onclick="document.querySelector('#filePicker').click()">Subir archivos</button>`:""}</div>`
     : layout==="grid"
-      ? `<div class="grid">${arr.map(f=>`
-        <div class="glass file ${selected.has(f.fs_id)?"sel":""}" onclick="fileOpen(${f.fs_id})">
-          <span class="check" title="Seleccionar" onclick="event.stopPropagation();fileClick(event,${f.fs_id})">${ico("check",13)}</span>
-          <div class="thumb">${thumbHtml(f)}</div>
-          <div class="name">${esc(f.server_filename)}</div>
-          <div class="meta">${f.isdir?"Carpeta":fmtBytes(f.size)} · ${fmtDate(f.server_mtime)}</div>
-        </div>`).join("")}</div>`
-      : `<div class="list">${arr.map(f=>`
-        <div class="glass lrow ${selected.has(f.fs_id)?"sel":""}" onclick="fileOpen(${f.fs_id})">
-          <span class="check" title="Seleccionar" onclick="event.stopPropagation();fileClick(event,${f.fs_id})">${ico("check",13)}</span>
-          <div class="thumb">${thumbHtml(f,false)}</div>
-          <div class="grow"><div class="name">${esc(f.server_filename)}</div>
-          <div class="meta">${f.isdir?"Carpeta":fmtBytes(f.size)} · ${fmtDate(f.server_mtime)}${view!=="archivos"&&f.path?" · "+esc(f.path):""}</div></div>
-          <button class="btn ghost small" onclick="event.stopPropagation();fileOpen(${f.fs_id})">Abrir</button>
-        </div>`).join("")}</div>`;
+      ? `<div class="foldergrid">${shown.map(fileCard).join("")}</div>`
+      : `<div class="ftable"><div class="thead"><span>Nombre ↑</span><span>Tamaño</span><span class="hide-m">Modificado</span><span class="hide-m">Miembros</span><span></span></div>${shown.map(fileRow).join("")}</div>`;
   $("#view").innerHTML=toolbarHtml()+body+
-    (arr.length?`<p style="color:var(--faint);font-size:12.5px;margin-top:16px">${arr.length} elemento(s) · toca un archivo para abrirlo y el círculo para seleccionar${demo?" · DEMO":""}</p>`:"");
+    (arr.length?`<p style="color:var(--faint);font-size:12.5px;margin-top:16px">Mostrando ${shown.length} de ${arr.length} elemento(s) · toca para abrir, el círculo para seleccionar, Mayús+clic para rango${demo?" · DEMO":""}</p>
+    ${arr.length>shown.length?`<div style="text-align:center;margin-top:14px"><button class="btn ghost" onclick="visibleCount+=240;renderFiles()">Mostrar más (${arr.length-shown.length} restantes)</button></div>`:""}`:"");
   renderSelbar();
   hydrateThumbs();
 }
+function selectAll(){sortedFiles().forEach(f=>selected.add(f.fs_id));renderFiles()}
 function findFile(id){return files.find(f=>f.fs_id===id)}
 function fileClick(e,id){
-  selected.has(id)?selected.delete(id):selected.add(id);
+  const arr=sortedFiles(),idx=arr.findIndex(f=>f.fs_id===id);
+  if(e.shiftKey&&lastSelIdx>=0&&idx>=0){
+    const [a,b]=[Math.min(lastSelIdx,idx),Math.max(lastSelIdx,idx)];
+    for(let i=a;i<=b;i++)selected.add(arr[i].fs_id);
+  }else{
+    selected.has(id)?selected.delete(id):selected.add(id);
+  }
+  lastSelIdx=idx;
   renderFiles();
 }
 function fileOpen(id){
@@ -600,7 +818,7 @@ function renderSelbar(){
   bar.classList.toggle("show",n>0&&view!=="compartidos"&&view!=="config"&&view!=="inicio");
   if(!n){bar.innerHTML="";return}
   const one=n===1;
-  bar.innerHTML=`<b>${n} seleccionado(s)</b>
+  bar.innerHTML=`<b>${n} seleccionado(s) · ${fmtBytes(selFiles().reduce((a,f)=>a+(f.size||0),0))}</b>
     ${one?`<button class="btn ghost small" onclick="fileOpen([...selected][0])">Abrir</button>`:""}
     <button class="btn ghost small" onclick="downloadSelected()">Descargar</button>
     <button class="btn ghost small" onclick="shareModal()">Compartir</button>
@@ -613,8 +831,10 @@ function renderSelbar(){
 const selFiles=()=>files.filter(f=>selected.has(f.fs_id));
 
 async function downloadSelected(){
+  if(downloading)return toast("Ya hay una descarga preparándose…");
   const items=selFiles().filter(f=>!f.isdir);
   if(!items.length)return toast("Selecciona un archivo para descargar");
+  downloading=true;
   try{
     toast(items.length>1?"Preparando "+items.length+" descargas…":"Preparando descarga…");
     const r=await api("download",{items:items.map(f=>({fs_id:f.fs_id,name:f.server_filename}))});
@@ -630,6 +850,7 @@ async function downloadSelected(){
       ? "Descargas en marcha Si el navegador pide permiso para varias, acéptalo"
       : "Descarga en marcha");
   }catch(e){toast(e.message)}
+  finally{downloading=false}
 }
 async function deleteSelected(){
   const items=selFiles();
@@ -663,6 +884,8 @@ function renameModal(){
    <form id="mForm"><label>Nuevo nombre<input id="mName" required value="${esc(f.server_filename)}" autofocus></label>
    <div class="actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button>
    <button class="btn">Renombrar</button></div></form>`);
+  const inp=$("#mName");const dot=f.server_filename.lastIndexOf(".");
+  if(dot>0)inp.setSelectionRange(0,dot);
   $("#mForm").onsubmit=async e=>{e.preventDefault();
     try{await api("op",{op:"rename",items:[{...f,newname:$("#mName").value.trim()}]});
       closeModal();selected.clear();toast("Renombrado");loadView()}
@@ -670,15 +893,34 @@ function renameModal(){
 }
 function moveModal(op){
   const items=selFiles();
+  let dest="/";
   openModal(`<h3>${op==="move"?"Mover":"Copiar"} ${items.length} elemento(s)</h3>
-   <p class="hint">Escribe la carpeta destino, por ejemplo <b>/Fotos</b> o <b>/</b> para la raíz.</p>
-   <form id="mForm"><label>Carpeta destino<input id="mDest" required value="/" autofocus></label>
+   <p class="hint">Elige la carpeta destino tocándola. Estás en <b id="pickPath">/</b></p>
+   <div class="folderpick" id="pickList"><p style="color:var(--mut);padding:10px"><span class="spin"></span> Cargando carpetas…</p></div>
    <div class="actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button>
-   <button class="btn">${op==="move"?"Mover":"Copiar"}</button></div></form>`);
-  $("#mForm").onsubmit=async e=>{e.preventDefault();
-    try{await api("op",{op,items,dest:$("#mDest").value.trim()||"/"});
-      closeModal();selected.clear();toast(op==="move"?"Movido ↪":"Copiado ⧉");loadView()}
-    catch(ex){toast(ex.message)}};
+   <button class="btn" id="pickGo">${op==="move"?"Mover aquí":"Copiar aquí"}</button></div>`);
+  async function browse(d){
+    dest=d;$("#pickPath").textContent=d;
+    const list=$("#pickList");
+    list.innerHTML=`<p style="color:var(--mut);padding:10px"><span class="spin"></span> Cargando…</p>`;
+    try{
+      const all=demo?(d==="/"?demoFiles:[]):((await api("list",{dir:d})).list||[]);
+      const folders=all.filter(f=>f.isdir&&!items.some(i=>i.path===f.path));
+      const up=d!=="/"?`<button onclick="void(0)" data-up="1">${ico("folder",19)}<span>.. (subir)</span></button>`:"";
+      list.innerHTML=up+(folders.length
+        ? folders.map(f=>`<button data-dir="${esc(f.path)}">${ico("folder",19)}<span>${esc(f.server_filename)}</span></button>`).join("")
+        : `<p style="color:var(--mut);padding:10px">Sin subcarpetas aquí. Puedes dejarlo en esta carpeta.</p>`);
+      list.querySelectorAll("button[data-dir]").forEach(b=>b.onclick=()=>browse(b.dataset.dir));
+      const upBtn=list.querySelector("button[data-up]");
+      if(upBtn)upBtn.onclick=()=>browse(d.split("/").slice(0,-1).join("/")||"/");
+    }catch(e){list.innerHTML=`<p style="color:var(--red);padding:10px">${esc(e.message)}</p>`}
+  }
+  browse("/");
+  $("#pickGo").onclick=async()=>{
+    try{await api("op",{op,items,dest});
+      closeModal();selected.clear();toast(op==="move"?"Movido a "+dest:"Copiado a "+dest);loadView();loadStats()}
+    catch(ex){toast(ex.message)}
+  };
 }
 function shareModal(){
   const items=selFiles().filter(f=>!f.isdir);
@@ -719,6 +961,7 @@ function remoteModal(){
 
 /* ===== Vista previa ===== */
 let previewLink="",previewFileNow=null,previewList=[],previewIdx=-1;
+const previewCache=new Map();
 const PREVIEW_IMG=["jpg","jpeg","png","gif","webp","bmp","svg","avif"];
 const PREVIEW_VIDEO=["mp4","webm","mov","m4v","mkv"];
 const PREVIEW_AUDIO=["mp3","wav","ogg","m4a","flac","aac","opus"];
@@ -737,22 +980,32 @@ async function previewFile(f,keepList=false){
     previewIdx=previewList.findIndex(x=>x.fs_id===f.fs_id);
   }
   $("#previewName").textContent=f.server_filename;
+  $("#previewCount").textContent=previewIdx>=0?(previewIdx+1)+" de "+previewList.length:"";
   $("#previewBody").innerHTML=`<div style="text-align:center;color:var(--mut)"><span class="spin"></span><br><br>Preparando vista previa…</div>`;
   $("#previewModal").classList.add("open");
   previewLink="";
   updatePreviewNav();
   try{
-    const r=await api("download",{items:[{fs_id:f.fs_id,name:f.server_filename}]});
-    const raw=(Array.isArray(r.links)?r.links:[])[0]||{};
-    const link={url:urlString(raw.url),download_url:urlString(raw.download_url)||urlString(raw.url)};
+    let link=previewCache.get(f.fs_id);
+    if(!link){
+      const r=await api("download",{items:[{fs_id:f.fs_id,name:f.server_filename}]});
+      const raw=(Array.isArray(r.links)?r.links:[])[0]||{};
+      link={url:urlString(raw.url),download_url:urlString(raw.download_url)||urlString(raw.url)};
+      if(link.url)previewCache.set(f.fs_id,link);
+    }
     if(!link.url)throw new Error("El puente no devolvió un enlace válido para ver este archivo. Pulsa Reintentar.");
     previewLink=link.download_url;
     const ext=(f.server_filename.split(".").pop()||"").toLowerCase();
     const body=$("#previewBody");
     const fail=()=>previewError(f,"No se pudo mostrar aquí. Puede ser el formato o que la sesión de TeraBox caducó.");
     if(PREVIEW_IMG.includes(ext)){
-      body.innerHTML=`<img src="${esc(link.url)}" alt="${esc(f.server_filename)}">`;
-      body.querySelector("img").onerror=fail;
+      body.innerHTML=`<img src="${esc(link.url)}" alt="${esc(f.server_filename)}" title="Toca para ampliar" style="cursor:zoom-in">`;
+      const im=body.querySelector("img");im.onerror=fail;
+      im.onclick=()=>{im.classList.toggle("zoom");im.style.cursor=im.classList.contains("zoom")?"zoom-out":"zoom-in"};
+      const nx=previewList[previewIdx+1];
+      if(nx&&PREVIEW_IMG.includes((nx.server_filename.split(".").pop()||"").toLowerCase())&&previewCache.has(nx.fs_id)){
+        const pre=new Image();pre.src=previewCache.get(nx.fs_id).url;
+      }
     }else if(PREVIEW_VIDEO.includes(ext)){
       body.innerHTML=`<div style="text-align:center;width:100%">
         <video src="${esc(link.url)}" controls autoplay playsinline style="max-width:100%;max-height:68vh;border-radius:14px"></video>
@@ -766,14 +1019,22 @@ async function previewFile(f,keepList=false){
       body.innerHTML=`<div style="text-align:center;color:var(--mut)">${ico("music",54)}<br><br>
         <audio src="${esc(link.url)}" controls autoplay></audio></div>`;
       body.querySelector("audio").onerror=fail;
-    }else if(ext==="pdf"||PREVIEW_TEXT.includes(ext)){
-      body.innerHTML=`<iframe src="${esc(link.url)}" title="${esc(f.server_filename)}"></iframe>`;
+    }else if(ext==="pdf"){
+      body.innerHTML=`<iframe src="${esc(link.url)}" title="${esc(f.server_filename)}"></iframe>
+        <p style="color:var(--mut);font-size:13px;margin-top:10px">Si el PDF no se ve, <button style="color:var(--accent);font-weight:800" onclick="downloadPreview()">descárgalo</button>.</p>`;
+    }else if(PREVIEW_TEXT.includes(ext)){
+      body.innerHTML=`<div style="text-align:center;color:var(--mut)"><span class="spin"></span><br><br>Leyendo archivo…</div>`;
+      const resp=await fetch(link.url);
+      if(!resp.ok)throw new Error("No se pudo leer el archivo ("+resp.status+")");
+      const txt=(await resp.text()).slice(0,200000);
+      body.innerHTML=`<pre>${esc(txt)||"(archivo vacío)"}</pre>`;
     }else{
       body.innerHTML=`<div style="text-align:center;color:var(--mut);line-height:1.6">${fileIcon(f)}<br><br>
         Sin vista previa para este tipo de archivo (${esc(ext||"sin extensión")}).<br>
         Puedes descargarlo con el botón de arriba.</div>`;
     }
   }catch(e){
+    previewCache.delete(f.fs_id);
     previewError(f,cleanMsg(e.message));
   }
 }
@@ -810,52 +1071,54 @@ document.addEventListener("keydown",e=>{
     if(e.key==="ArrowRight")previewStep(1);
   }
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#searchInput").focus()}
+  const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"");
+  if(!typing&&$("#app").style.display==="block"){
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="a"&&files.length){e.preventDefault();selectAll()}
+    if(e.key==="Delete"&&selected.size)deleteSelected();
+    if(e.key==="Enter"&&selected.size===1)fileOpen([...selected][0]);
+  }
 });
 
 /* ===== Inicio / Compartidos / Configuración ===== */
 async function renderHome(){
   const v=$("#view");
-  v.innerHTML=`
-   <section class="glass hero">
-     <h3>Tus archivos, siempre a mano</h3>
-     <p>${demo?"Estás viendo la demo. Conecta tu TeraBox y aquí aparecerán tus archivos reales de 1 TB."
-       :"Tus archivos de TeraBox, con la cara de VOREK y desde cualquier navegador. Privado, sin planes ni pagos."}</p>
-     <div class="row">
-       <button class="btn" onclick="document.querySelector('#filePicker').click()">${ico("up",17)} Subir archivos</button>
-       <button class="btn ghost" onclick="go('archivos')">Explorar mi nube</button>
-       ${demo?`<button class="btn ghost" onclick="gateConnect()">Conectar TeraBox</button>`:""}
-     </div>
-   </section>
-   <div class="quick">
-     ${[["archivos","folder","Mis archivos","Explorar todo"],["fotos","image","Fotos","Tus imágenes"],
-        ["videos","video","Vídeos","Tus vídeos"],["documentos","doc","Documentos","Tus documentos"],
-        ["compartidos","share","Compartidos","Tus enlaces"],["papelera","trash","Papelera","Lo eliminado"]]
-       .map(([id,ic,t,s])=>`<button class="glass" onclick="go('${id}')">${ico(ic,26)}<b>${t}</b><span>${s}</span></button>`).join("")}
-   </div>
-   <h3 class="sec-title">Recientes</h3>
+  const pills=Object.entries(TYPE_META).map(([k,m])=>{
+    const st=stats?.[k];
+    return `<button class="countpill" onclick="go('${m.view}')">
+      <span class="tic" style="background:${m.bg};color:${m.fg}">${ico(m.icon,17)}</span>
+      ${st?st.count.toLocaleString("es")+" archivos":"…"}</button>`;
+  }).join("");
+  v.innerHTML=`<div class="countpills">${pills}</div>
+   <div class="sec-head" style="margin-top:0"><h3>Folders</h3><button onclick="go('archivos')">Ver todo</button></div>
+   <div id="homeFolders">${loadingHtml()}</div>
+   <div class="sec-head"><h3>Files</h3><button onclick="go('recientes')">Ver todo</button></div>
    <div id="homeRecent">${loadingHtml()}</div>`;
   try{
-    const list=demo?[...demoFiles].sort((a,b)=>b.server_mtime-a.server_mtime)
-      :((await api("recent")).list||[]);
-    files=list;
+    const [rootList,recentList]=demo
+      ? [demoFiles,[...demoFiles].sort((a,b)=>b.server_mtime-a.server_mtime)]
+      : await Promise.all([
+          api("list",{dir:"/"}).then(r=>r.list||[]).catch(()=>[]),
+          api("recent").then(r=>r.list||[])]).then(([a,b])=>[a,b]);
+    const folders=rootList.filter(f=>f.isdir);
+    files=[...folders,...recentList.filter(f=>!folders.some(x=>x.fs_id===f.fs_id))];
+    const hf=$("#homeFolders");if(!hf)return;
+    hf.innerHTML=folders.length
+      ? `<div class="foldergrid">${folders.slice(0,8).map(fileCard).join("")}</div>`
+      : `<div class="empty"><b>Sin carpetas todavía</b>Crea la primera con «Crear nuevo».</div>`;
     const rr=$("#rightRecent");
-    if(rr)rr.innerHTML=list.length?list.slice(0,6).map(f=>`
+    if(rr)rr.innerHTML=recentList.length?recentList.slice(0,6).map(f=>`
       <button class="rrow" onclick="fileOpen(${f.fs_id})">
-        <span class="ric">${ico(f.isdir?"folder":"doc",18)}</span>
+        ${f.isdir?`<span class="ric">${ico("folder",18)}</span>`:typeIcon(f,18)}
         <span class="grow"><span class="name">${esc(f.server_filename)}</span>
         <span class="meta" style="display:block">${f.isdir?"Carpeta":fmtBytes(f.size)} · ${fmtDate(f.server_mtime)}</span></span>
       </button>`).join(""):`<p style="color:var(--faint);font-size:13px">Sin recientes todavía.</p>`;
-    $("#homeRecent").innerHTML=list.length
-      ? `<div class="grid">${list.slice(0,10).map(f=>`
-          <div class="glass file" onclick="fileOpen(${f.fs_id})">
-            <div class="thumb">${thumbHtml(f)}</div>
-            <div class="name">${esc(f.server_filename)}</div>
-            <div class="meta">${f.isdir?"Carpeta":fmtBytes(f.size)} · ${fmtDate(f.server_mtime)}</div>
-          </div>`).join("")}</div>`
-      : `<div class="glass empty"><b>Sin recientes todavía</b>Sube tu primer archivo y aparecerá aquí.</div>`;
+    $("#homeRecent").innerHTML=recentList.length
+      ? `<div class="ftable"><div class="thead"><span>Nombre ↑</span><span>Tamaño</span><span class="hide-m">Modificado</span><span class="hide-m">Miembros</span><span></span></div>${recentList.slice(0,10).map(fileRow).join("")}</div>`
+      : `<div class="empty"><b>Sin archivos todavía</b>Sube tu primer archivo y aparecerá aquí.<br><br><button class="btn small" onclick="document.querySelector('#filePicker').click()">Subir archivos</button></div>`;
     hydrateThumbs();
   }catch(e){
-    $("#homeRecent").innerHTML=`<div class="glass empty"><b>No se pudieron cargar los recientes</b>${esc(e.message)}</div>`;
+    const hr=$("#homeRecent");
+    if(hr)hr.innerHTML=`<div class="empty"><b>No se pudo cargar tu nube</b>${esc(e.message)}<br><br><button class="btn ghost small" onclick="renderHome()">Reintentar</button></div>`;
   }
 }
 function renderShares(){
@@ -879,38 +1142,36 @@ async function cancelShare(id){
   catch(e){toast(e.message)}
 }
 function renderConfig(){
-  const light=document.body.classList.contains("light");
   $("#view").innerHTML=`
-   <div class="glass" style="padding:26px;max-width:680px">
-     <h3 style="font-size:19px;margin-bottom:6px">Tu nube personal</h3>
+   <div class="glass" style="padding:28px;max-width:700px">
+     <h3 style="font-size:20px;margin-bottom:6px">Tu nube personal</h3>
      <p style="color:var(--mut);line-height:1.6;font-size:14.5px">
        VOREK Cloud es tu herramienta privada: sin planes, sin suscripciones y sin pagos.
-       Los archivos viven en tu cuenta de TeraBox y esta página solo es la puerta.</p>
-     <div style="display:grid;gap:14px;margin-top:22px">
+       Los archivos viven en tu cuenta de TeraBox y esta página es tu puerta con tu cara.</p>
+     <div style="display:grid;gap:16px;margin-top:24px">
        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-         <div style="flex:1;min-width:200px"><b>Tema</b><div style="color:var(--faint);font-size:13px">Morado y rosa, como tu referencia</div></div>
-         <div class="seg">
-           <button class="${light?"":"on"}" onclick="setTheme('dark')">Oscuro</button>
-           <button class="${light?"on":""}" onclick="setTheme('light')">Claro</button>
-         </div>
-       </div>
-       <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-         <div style="flex:1;min-width:200px"><b>Cuenta VREK</b><div style="color:var(--faint);font-size:13px">${esc(me?.email||"")}</div></div>
+         <div style="flex:1;min-width:220px"><b>Cuenta VREK</b><div style="color:var(--faint);font-size:13px">${esc(me?.email||"")}</div></div>
          <button class="btn ghost small" onclick="signOutAll()">Cerrar sesión</button>
        </div>
        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-         <div style="flex:1;min-width:200px"><b>TeraBox</b><div style="color:var(--faint);font-size:13px">${demo?"Modo demo, sin conectar":"Conectado como "+esc(tbUser?.name||"tu cuenta")+" · la sesión no se guarda"}</div></div>
+         <div style="flex:1;min-width:220px"><b>TeraBox</b><div style="color:var(--faint);font-size:13px;line-height:1.5">${demo?"Modo demo, sin conectar":"Conectado como "+esc(tbUser?.name||"tu cuenta")+(savedConn?" · conexión guardada cifrada en tu cuenta, entras directo sin pegar nada":" · sesión solo de esta visita")}</div></div>
          <button class="btn ghost small" onclick="gateConnect()">${demo?"Conectar":"Cambiar sesión"}</button>
+         ${!demo?`<button class="btn danger small" onclick="disconnectSaved()">Desconectar y borrar guardada</button>`:""}
        </div>
        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-         <div style="flex:1;min-width:200px"><b>Almacenamiento</b><div style="color:var(--faint);font-size:13px">${fmtBytes(quota?.used||0)} de ${fmtBytes(quota?.total||1099511627776)} · ${fmtBytes(Math.max((quota?.total||0)-(quota?.used||0),0))} disponibles</div></div>
-         <button class="btn ghost small" onclick="refreshQuota().then(()=>{renderConfig();toast('Espacio actualizado')})">Actualizar</button>
+         <div style="flex:1;min-width:220px"><b>Almacenamiento</b><div style="color:var(--faint);font-size:13px">${fmtBytes(quota?.used||0)} de ${fmtBytes(quota?.total||1099511627776)} · ${fmtBytes(Math.max((quota?.total||0)-(quota?.used||0),0))} disponibles</div></div>
+         <button class="btn ghost small" onclick="refreshQuota().then(()=>{loadStats();renderConfig();toast('Espacio actualizado')})">Actualizar</button>
+       </div>
+       <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+         <div style="flex:1;min-width:220px"><b>Atajos</b><div style="color:var(--faint);font-size:13px;line-height:1.6">Ctrl+K buscar · Ctrl+A seleccionar todo · Supr eliminar · Enter abrir · ←/→ en vista previa · Esc cerrar</div></div>
        </div>
      </div>
      <p style="color:var(--faint);font-size:12.5px;line-height:1.6;margin-top:24px">
        Honesto: TeraBox no tiene API oficial, así que esto usa su API interna web con tu sesión.
-       Si TeraBox cambia algo, puede fallar hasta ajustarlo. La cuenta gratis admite archivos de hasta 4 GB
-       y la descarga puede ir lenta: no uses esto como única copia de lo importante.</p>
+       Tu conexión guardada va cifrada en el servidor y solo el puente la descifra tras comprobar
+       que eres la cuenta propietaria; nunca vuelve a tu navegador. La sesión de TeraBox caducará
+       algún día y ese día pegas una nueva una sola vez. La cuenta gratis admite archivos de hasta
+       4 GB y la descarga puede ir lenta: no uses esto como única copia de lo importante.</p>
    </div>`;
 }
 function setTheme(t){
@@ -919,7 +1180,7 @@ function setTheme(t){
   if(view==="config")renderConfig();
 }
 async function signOutAll(){
-  ndus="";demo=false;tbUser=null;
+  ndus="";demo=false;tbUser=null;previewCache.clear();thumbCache.clear();
   await sb.auth.signOut();me=null;gateLogin();
 }
 
@@ -929,16 +1190,19 @@ $("#searchInput").addEventListener("input",e=>{
   clearTimeout(searchTimer);
   const q=e.target.value.trim();
   if(!q){if(view==="buscar")go("archivos");return}
+  const seq=++searchSeq;
   searchTimer=setTimeout(async()=>{
     view="buscar";selected.clear();renderNav();
     $("#pageTitle").textContent="Buscar";$("#pageSub").textContent="Resultados para «"+q+"»";
     $("#view").innerHTML=loadingHtml();
     try{
-      files=demo?demoFiles.filter(f=>f.server_filename.toLowerCase().includes(q.toLowerCase()))
+      const found=demo?demoFiles.filter(f=>f.server_filename.toLowerCase().includes(q.toLowerCase()))
         :((await api("search",{q})).list||[]);
-      renderFiles();
+      if(seq!==searchSeq)return;
+      files=found;visibleCount=120;renderFiles();
     }catch(ex){
-      $("#view").innerHTML=`<div class="glass empty"><b>La búsqueda falló</b>${esc(ex.message)}</div>`;
+      if(seq!==searchSeq)return;
+      $("#view").innerHTML=`<div class="empty"><b>La búsqueda falló</b>${esc(ex.message)}<br><br><button class="btn ghost small" onclick="$('#searchInput').dispatchEvent(new Event('input'))">Reintentar</button></div>`;
     }
   },450);
 });
@@ -1002,19 +1266,30 @@ function crc32Update(crc,data){
 /* ===== Subir ===== */
 const CHUNK=4*1024*1024;
 function renderTransfers(){
-  $("#transfers").innerHTML=transfers.map(t=>`
+  $("#transfers").innerHTML=transfers.map((t,i)=>`
    <div class="glass transfer">
-     <div style="color:var(--accent2)">${ico("up",24)}</div>
+     <div style="color:var(--accent)">${ico("up",24)}</div>
      <div class="grow">
        <div class="name">${esc(t.name)}</div>
-       <div class="meta">${esc(t.status)} · ${fmtBytes(t.done)} de ${fmtBytes(t.size)}${t.error?" · "+esc(t.error):""}</div>
+       <div class="meta">${esc(t.status)} · ${fmtBytes(t.done)} de ${fmtBytes(t.size)}${t.speed&&!t.finished?" · "+fmtBytes(t.speed)+"/s":""}${t.eta&&!t.finished?" · quedan ~"+t.eta+"s":""}${t.error?" · "+esc(t.error):""}</div>
        <div class="bar"><i style="width:${t.size?Math.min(100,t.done/t.size*100):0}%"></i></div>
      </div>
-     ${t.finished?`<span class="chip ${t.error?"red":"green"}">${t.error?"Error":"Listo"}</span>`:`<span class="chip">${t.size?Math.floor(t.done/t.size*100):0}%</span>`}
+     ${t.finished
+       ? `<span class="chip ${t.error?"red":"green"}">${t.error?"Error":"Listo"}</span>
+          ${t.error?`<button class="btn ghost small" onclick="retryTransfer(${i})">Reintentar</button>`:""}
+          <button class="btn ghost small" onclick="transfers.splice(${i},1);renderTransfers()">Quitar</button>`
+       : `<span class="chip">${t.size?Math.floor(t.done/t.size*100):0}%</span>
+          <button class="btn danger small" onclick="cancelTransfer(${i})">Cancelar</button>`}
    </div>`).join("");
 }
+function cancelTransfer(i){const t=transfers[i];if(t?.abort)t.abort.abort()}
+async function retryTransfer(i){
+  const t=transfers[i];if(!t?.file)return;
+  transfers.splice(i,1);renderTransfers();
+  await hashAndUpload(t.file,t.destDir);
+}
 async function hashAndUpload(file,destDir){
-  const t={name:file.name,size:file.size,done:0,status:"Preparando…",finished:false,error:""};
+  const t={name:file.webkitRelativePath||file.name,size:file.size,done:0,status:"Preparando…",finished:false,error:"",file,destDir,abort:new AbortController(),speed:0,eta:0};
   transfers.unshift(t);renderTransfers();
   try{
     if(demo)throw new Error("Modo demo: conecta tu TeraBox para subir de verdad");
@@ -1044,7 +1319,14 @@ async function hashAndUpload(file,destDir){
         form.append("uploadid",pre.uploadid);form.append("partseq",String(i));
         form.append("uhost",pre.uhost);form.append("file",parts[i],"blob");
         t.status=`Subiendo parte ${i+1} de ${chunks}…`;renderTransfers();
-        await apiChunk(form);
+        const started=Date.now(),base=file.size/2+i*CHUNK/2;
+        await apiChunk(form,frac=>{
+          t.done=base+frac*Math.min(CHUNK,file.size-i*CHUNK)/2;
+          const secs=(Date.now()-started)/1000;
+          if(secs>0.4&&frac>0){t.speed=frac*Math.min(CHUNK,file.size-i*CHUNK)/secs;
+            t.eta=Math.max(1,Math.round((file.size-t.done*2)/Math.max(t.speed,1)))}
+          renderTransfers();
+        },t.abort.signal);
         t.done=file.size/2+Math.min(file.size,(i+1)*CHUNK)/2;renderTransfers();
       }
     }
@@ -1052,19 +1334,38 @@ async function hashAndUpload(file,destDir){
     await api("upload-create",{dir:destDir,name:file.name,size:file.size,hash,uploadid:pre.uploadid});
     t.done=file.size;t.status="En tu nube";t.finished=true;renderTransfers();
     toast("Subido: "+file.name);
-    refreshQuota();
+    refreshQuota();loadStats();
     if(view==="archivos"||view==="inicio"||view==="recientes")loadView();
     setTimeout(()=>{transfers=transfers.filter(x=>x!==t);renderTransfers()},6000);
   }catch(e){
-    t.error=e.message;t.status="No se pudo subir";t.finished=true;renderTransfers();
-    toast(e.message);
+    t.error=e.cancelled?"Cancelada por ti":e.message;
+    t.status=e.cancelled?"Cancelada":"No se pudo subir";t.finished=true;renderTransfers();
+    if(!e.cancelled)toast(e.message);
   }
 }
 async function uploadFiles(fileList){
   const destDir=view==="archivos"?dir:"/VorekCloud";
-  for(const f of fileList)await hashAndUpload(f,destDir);
+  const made=new Set();
+  for(const f of fileList){
+    let dest=destDir;
+    const rel=f.webkitRelativePath||"";
+    if(rel.includes("/")){
+      const sub=rel.split("/").slice(0,-1).join("/");
+      dest=(destDir==="/"? "" : destDir)+"/"+sub;
+      if(!made.has(dest)&&!demo){
+        const parts=dest.split("/").filter(Boolean);let acc="";
+        for(const part of parts){acc+="/"+part;
+          if(!made.has(acc)){try{await api("mkdir",{path:acc})}catch{}made.add(acc)}}
+      }
+    }
+    await hashAndUpload(f,dest);
+  }
 }
 $("#filePicker").addEventListener("change",e=>{
+  if(e.target.files.length)uploadFiles([...e.target.files]);
+  e.target.value="";
+});
+$("#folderPicker").addEventListener("change",e=>{
   if(e.target.files.length)uploadFiles([...e.target.files]);
   e.target.value="";
 });
@@ -1080,7 +1381,14 @@ document.addEventListener("drop",e=>{
 
 /* ===== Arranque ===== */
 (async()=>{
-  try{if(localStorage.getItem("vorek-cloud-theme")==="light")document.body.classList.add("light")}catch{}
+  const params=new URLSearchParams(location.search);
+  if(params.has("demo")){
+    demo=true;me={email:"frailincorderooficial@gmail.com"};
+    tbUser={name:"Demo"};quota={total:1099511627776,used:80530636800};
+    enterApp();
+    const v=params.get("view");if(v&&TITLES[v])go(v);
+    return;
+  }
   const {data}=await sb.auth.getSession();
   if(data?.session?.user){me=data.session.user;gateConnect()}
   else gateLogin();
