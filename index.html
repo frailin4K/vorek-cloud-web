@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VOREK Cloud — cloud.vorek.lat</title>
 <meta name="description" content="Tu nube personal VOREK: tus archivos, en tu cuenta, desde cualquier navegador.">
-<link rel="icon" href="/assets/favicon.png">
+<link rel="icon" href="/assets/favicon-cloud.png">
 <meta name="theme-color" content="#eceaf5">
 <style>
 :root{
@@ -45,7 +45,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 /* ===== Login / conectar ===== */
 #gate{min-height:100vh;display:grid;place-items:center;padding:22px}
 .gate-card{width:min(460px,100%);padding:40px 36px;text-align:center;border-radius:28px;box-shadow:var(--shadow)}
-.gate-card img.logo{height:30px;margin-bottom:14px}
+.gate-card img.logo{height:38px;margin-bottom:14px}
 .gate-card h1{font-size:27px;letter-spacing:-.02em;font-weight:800;color:var(--accent)}
 .gate-card .sub{color:var(--mut);margin:8px 0 22px;font-size:14.5px;line-height:1.55}
 .gate-card form{display:grid;gap:12px;text-align:left}
@@ -67,7 +67,7 @@ aside{scrollbar-width:none;height:100dvh;overflow-y:auto;padding:44px 0 24px;dis
 aside .brand{padding:0 34px 38px;text-align:left}
 aside .brand .word{font-size:21px;font-weight:800;color:var(--accent);letter-spacing:-.02em}
 aside .brand span{display:block;color:var(--faint);font-size:12px;font-weight:700;margin-top:2px}
-aside .brand img{display:none}
+aside .brand img{height:36px;width:auto;display:block}
 #nav{display:flex;flex-direction:column;gap:4px}
 .navitem{position:relative;display:flex;align-items:center;gap:15px;padding:11px 34px;color:#9a9aad;font-size:14.5px;font-weight:600;text-align:left;width:100%}
 .navitem svg{flex:none}
@@ -266,7 +266,7 @@ select.sort{width:auto;border-radius:999px;padding:9px 14px;font-weight:700;font
 <div id="app">
   <div class="layout">
     <aside>
-      <div class="brand"><div class="word">VOREK Cloud</div><span>Tu nube personal</span></div>
+      <div class="brand"><img src="/assets/logo-cloud.png" alt="VOREK Cloud"><span>Tu nube personal · carpeta VorekCloud</span></div>
       <nav id="nav"></nav>
       <div class="connbox" id="connBox"></div>
     </aside>
@@ -389,7 +389,7 @@ const TITLES={inicio:["Inicio","Tus archivos, siempre a mano"],archivos:["Mis ar
  buscar:["Buscar","Resultados en toda tu nube"]};
 const CATS={videos:1,fotos:3,documentos:4};
 let me=null, ndus="", tbUser=null, quota=null, demo=false;
-let view="inicio", dir="/", files=[], shares=[], selected=new Set(), layout="grid", sortBy="name";
+let view="inicio", dir="/VorekCloud", files=[], shares=[], selected=new Set(), layout="grid", sortBy="name";
 let transfers=[];
 let savedConn=false, stats=null, visibleCount=120, lastSelIdx=-1, loadSeq=0, searchSeq=0;
 let returnCtx=null, downloading=false;
@@ -487,7 +487,7 @@ async function apiChunk(form,onProgress,signal){
 function gateLogin(err=""){
   $("#gate").style.display="grid";$("#app").style.display="none";
   $("#gateCard").innerHTML=`
-   <img class="logo" src="/assets/logo.png" alt="VOREK">
+   <img class="logo" src="/assets/logo-cloud.png" alt="VOREK">
    <h1>VOREK Cloud</h1>
    <p class="sub">Tu nube personal. Entra con tu cuenta de VREK para abrirla.</p>
    <form id="loginForm">
@@ -512,7 +512,7 @@ function gateLogin(err=""){
 async function gateConnect(err=""){
   $("#gate").style.display="grid";$("#app").style.display="none";
   if(!err&&!demo){
-    $("#gateCard").innerHTML=`<img class="logo" src="/assets/logo.png" alt="VOREK">
+    $("#gateCard").innerHTML=`<img class="logo" src="/assets/logo-cloud.png" alt="VOREK">
       <h1>VOREK Cloud</h1><p class="sub"><span class="spin"></span><br><br>Buscando tu conexión guardada…</p>`;
     try{
       const r=await api("connection-status");
@@ -525,7 +525,7 @@ async function gateConnect(err=""){
     }catch{/* sin guardada o puente caído: se pide pegar */ }
   }
   $("#gateCard").innerHTML=`
-   <img class="logo" src="/assets/logo.png" alt="VOREK">
+   <img class="logo" src="/assets/logo-cloud.png" alt="VOREK">
    <h1>Conecta tu TeraBox</h1>
    <p class="sub">Tus archivos viven en tu cuenta de TeraBox de 1 TB.<br>Conéctala una vez y queda guardada en tu cuenta.</p>
    <div class="steps">
@@ -576,7 +576,7 @@ function enterApp(){
   $("#avatarBox").textContent=(me?.email||"F")[0].toUpperCase();
   renderNav();renderStorage();refreshQuota();loadStats();refreshRecent();
   if(returnCtx){
-    const ctx=returnCtx;returnCtx=null;dir=ctx.dir||"/";
+    const ctx=returnCtx;returnCtx=null;dir=ctx.dir||"/VorekCloud";
     if(ctx.q){$("#searchInput").value=ctx.q;$("#searchInput").dispatchEvent(new Event("input"))}
     else go(ctx.view&&ctx.view!=="buscar"?ctx.view:"archivos");
   }else go("inicio");
@@ -635,7 +635,7 @@ function renderStorage(){
         stroke-dasharray="${(used>0?Math.max(fill,14):0).toFixed(1)} ${C.toFixed(1)}" stroke-linecap="${pct<1.5?"butt":"round"}"/>
     </svg>
     <div class="big">${fmtBytes(used)}</div>
-    <div class="s">Usados de ${fmtBytes(total)} · ${fmtBytes(Math.max(total-used,0))} disponibles${demo?" · datos de demo":""}</div>
+    <div class="s">De ${fmtBytes(total)} en tu cuenta · desglose: tu carpeta VorekCloud${demo?" · datos de demo":""}</div>
   </div>`;
   const rb=$("#rightBreak");
   if(rb)rb.innerHTML=Object.entries(TYPE_META).map(([k,m])=>{
@@ -760,9 +760,9 @@ function sortedFiles(){
 }
 function crumbsHtml(){
   if(view!=="archivos")return "";
-  const parts=dir.split("/").filter(Boolean);
-  let acc="";
-  return `<div class="crumbs"><button onclick="openDir('/')">Mi nube</button>`+
+  const parts=dir.replace(/^\/VorekCloud/,"").split("/").filter(Boolean);
+  let acc="/VorekCloud";
+  return `<div class="crumbs"><button onclick="openDir('/VorekCloud')">Mi nube</button>`+
     parts.map(p=>{acc+="/"+p;const target=acc;return `<span class="sep">›</span><button onclick="openDir('${esc(target)}')">${esc(p)}</button>`}).join("")+"</div>";
 }
 function toolbarHtml(){
@@ -910,12 +910,12 @@ function openModal(html){$("#modalBox").innerHTML=html;$("#modal").classList.add
 function closeModal(){$("#modal").classList.remove("open")}
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
 function mkdirModal(){
-  openModal(`<h3>Nueva carpeta</h3><p class="hint">Se creará en ${esc(view==="archivos"?dir:"/")}.</p>
+  openModal(`<h3>Nueva carpeta</h3><p class="hint">Se creará en ${esc(view==="archivos"?dir:"/VorekCloud")}.</p>
    <form id="mForm"><label>Nombre<input id="mName" required placeholder="Mi carpeta" autofocus></label>
    <div class="actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button>
    <button class="btn">Crear carpeta</button></div></form>`);
   $("#mForm").onsubmit=async e=>{e.preventDefault();
-    try{await api("mkdir",{path:(view==="archivos"&&dir!=="/"?dir:"")+"/"+$("#mName").value.trim()});
+    try{await api("mkdir",{path:(view==="archivos"?dir:"/VorekCloud")+"/"+$("#mName").value.trim()});
       closeModal();toast("Carpeta creada");if(view!=="archivos")go("archivos");else loadView()}
     catch(ex){toast(ex.message)}};
 }
@@ -934,9 +934,9 @@ function renameModal(){
 }
 function moveModal(op){
   const items=selFiles();
-  let dest="/";
+  let dest="/VorekCloud";
   openModal(`<h3>${op==="move"?"Mover":"Copiar"} ${items.length} elemento(s)</h3>
-   <p class="hint">Elige la carpeta destino tocándola. Estás en <b id="pickPath">/</b></p>
+   <p class="hint">Elige la carpeta destino tocándola. Estás en <b id="pickPath">/VorekCloud</b></p>
    <div class="folderpick" id="pickList"><p style="color:var(--mut);padding:10px"><span class="spin"></span> Cargando carpetas…</p></div>
    <div class="actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button>
    <button class="btn" id="pickGo">${op==="move"?"Mover aquí":"Copiar aquí"}</button></div>`);
@@ -945,18 +945,18 @@ function moveModal(op){
     const list=$("#pickList");
     list.innerHTML=`<p style="color:var(--mut);padding:10px"><span class="spin"></span> Cargando…</p>`;
     try{
-      const all=demo?(d==="/"?demoFiles:[]):((await api("list",{dir:d})).list||[]);
+      const all=demo?(d==="/VorekCloud"?demoFiles:[]):((await api("list",{dir:d})).list||[]);
       const folders=all.filter(f=>f.isdir&&!items.some(i=>i.path===f.path));
-      const up=d!=="/"?`<button onclick="void(0)" data-up="1">${ico("folder",19)}<span>.. (subir)</span></button>`:"";
+      const up=d!=="/VorekCloud"?`<button onclick="void(0)" data-up="1">${ico("folder",19)}<span>.. (subir)</span></button>`:"";
       list.innerHTML=up+(folders.length
         ? folders.map(f=>`<button data-dir="${esc(f.path)}">${ico("folder",19)}<span>${esc(f.server_filename)}</span></button>`).join("")
         : `<p style="color:var(--mut);padding:10px">Sin subcarpetas aquí. Puedes dejarlo en esta carpeta.</p>`);
       list.querySelectorAll("button[data-dir]").forEach(b=>b.onclick=()=>browse(b.dataset.dir));
       const upBtn=list.querySelector("button[data-up]");
-      if(upBtn)upBtn.onclick=()=>browse(d.split("/").slice(0,-1).join("/")||"/");
+      if(upBtn)upBtn.onclick=()=>browse(d.split("/").slice(0,-1).join("/")||"/VorekCloud");
     }catch(e){list.innerHTML=`<p style="color:var(--red);padding:10px">${esc(e.message)}</p>`}
   }
-  browse("/");
+  browse("/VorekCloud");
   $("#pickGo").onclick=async()=>{
     try{await api("op",{op,items,dest});
       closeModal();selected.clear();toast(op==="move"?"Movido a "+dest:"Copiado a "+dest);loadView();loadStats()}
@@ -1022,7 +1022,7 @@ async function previewFile(f,keepList=false){
   }
   $("#previewName").textContent=f.server_filename;
   $("#previewCount").textContent=previewIdx>=0?(previewIdx+1)+" de "+previewList.length:"";
-  $("#previewBody").innerHTML=`<div style="text-align:center;color:var(--mut)"><span class="spin"></span><br><br>Preparando vista previa…</div>`;
+  $("#previewBody").innerHTML=`<div style="text-align:center;color:var(--mut)"><div class="uv-ring"></div><br>Preparando vista previa…<br><span class="uv-dots"><i></i><i></i><i></i></span></div>`;
   $("#previewModal").classList.add("open");
   previewLink="";
   updatePreviewNav();
@@ -1041,7 +1041,17 @@ async function previewFile(f,keepList=false){
     const fail=()=>previewError(f,"No se pudo mostrar aquí. Puede ser el formato o que la sesión de TeraBox caducó.");
     if(PREVIEW_IMG.includes(ext)){
       body.innerHTML=`<img src="${esc(link.url)}" alt="${esc(f.server_filename)}" title="Toca para ampliar" style="cursor:zoom-in">`;
-      const im=body.querySelector("img");im.onerror=fail;
+      const im=body.querySelector("img");
+      im.onerror=async()=>{
+        try{
+          const r=await fetch(link.url);
+          if(!r.ok)throw new Error("El puente respondió "+r.status+" al traer la foto");
+          const blob=await r.blob();
+          if(!blob.size)throw new Error("La foto llegó vacía desde TeraBox");
+          im.onerror=()=>previewError(f,"La foto llegó pero el navegador no pudo mostrarla ("+(blob.type||"sin tipo")+"). Descárgala para verla.");
+          im.src=URL.createObjectURL(blob);
+        }catch(e){previewError(f,e.message||"No se pudo traer la foto")}
+      };
       im.onclick=()=>{im.classList.toggle("zoom");im.style.cursor=im.classList.contains("zoom")?"zoom-out":"zoom-in"};
       const nx=previewList[previewIdx+1];
       if(nx&&PREVIEW_IMG.includes((nx.server_filename.split(".").pop()||"").toLowerCase())&&previewCache.has(nx.fs_id)){
@@ -1138,7 +1148,7 @@ async function renderHome(){
     const [rootList,recentList]=demo
       ? [demoFiles,demoFiles.filter(f=>!f.isdir).sort((a,b)=>b.server_mtime-a.server_mtime)]
       : await Promise.all([
-          api("list",{dir:"/"}).then(r=>r.list||[]).catch(()=>[]),
+          api("list",{dir:"/VorekCloud"}).then(r=>r.list||[]).catch(()=>[]),
           api("recent").then(r=>(r.list||[]).filter(f=>!f.isdir))]).then(([a,b])=>[a,b]);
     const folders=rootList.filter(f=>f.isdir);
     files=[...folders,...recentList.filter(f=>!folders.some(x=>x.fs_id===f.fs_id))];
@@ -1370,8 +1380,8 @@ async function hashAndUpload(file,destDir){
     await api("upload-create",{dir:destDir,name:file.name,size:file.size,hash,uploadid:pre.uploadid});
     t.done=file.size;t.status="En tu nube";t.finished=true;renderTransfers();
     toast("Subido: "+file.name);
-    refreshQuota();loadStats();
-    if(view==="archivos"||view==="inicio"||view==="recientes")loadView();
+    refreshQuota();loadStats();refreshRecent();previewCache.clear();
+    loadView();
     setTimeout(()=>{transfers=transfers.filter(x=>x!==t);renderTransfers()},6000);
   }catch(e){
     t.error=e.cancelled?"Cancelada por ti":e.message;
