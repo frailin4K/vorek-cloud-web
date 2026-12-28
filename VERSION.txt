@@ -1,3 +1,7 @@
+VOREK Cloud web v1.8.5
+2026-12-28
+Panel Recientes sin errores visuales: el nombre del archivo se trunca con … antes del boton de acciones, el boton queda fijo sin tapar texto y las filas alineadas en claro y oscuro.
+
 VOREK Cloud web v1.8.4
 2026-12-28
 Columna izquierda con mucho mas aire alrededor del logo, menu mas separado y Configuracion pegada abajo del todo. Arco de Almacenamiento con numeros mas chicos y centrados, texto resumido «De 1 TB · 0,03%» y tramo usado integrado sin punto suelto. Foto de perfil principal de VREK en el circulo de arriba a la derecha, con respaldo F si falla, en claro, oscuro y movil sin cortar.
