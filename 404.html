@@ -555,6 +555,15 @@ html[data-theme="dark"] #mobilebar button.on{background:#7c3aed;color:#fff}
 aside .brand img,.gate-card img.logo,.splash img.logo{filter:none}
 html[data-theme="dark"] aside .brand img,html[data-theme="dark"] .gate-card img.logo,html[data-theme="dark"] .splash img.logo{filter:invert(1) hue-rotate(180deg)}
 @media(max-width:860px){#mobilebar{background:#fff}html[data-theme="dark"] #mobilebar{background:#111116}}
+
+/* v1.8.3 paneles mas chicos, centro mas ancho */
+.layout{grid-template-columns:minmax(176px,208px) minmax(0,1fr) minmax(264px,320px)}
+aside .brand{padding:0 22px 28px}
+#nav{padding:0 10px}
+.navitem{padding:11px 14px;gap:12px}
+.rightpanel{padding:26px 20px 28px}
+@media(max-width:1240px){.layout{grid-template-columns:192px minmax(0,1fr)}}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
