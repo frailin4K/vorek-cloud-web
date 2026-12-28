@@ -1,3 +1,7 @@
+VOREK Cloud web v1.6.1
+2026-12-28
+Arreglo 400 vista previa foto: el puente prueba todas las variantes de cabeceras (antes un 400 de la primera cortaba el bucle), no manda cookie ni Referer al CDN firmado tras redireccion, registra estado/host en logs sin secretos y responde motivo real en espanol (502 upstream, 410 enlace caducado, 400 enlace no valido, 401 sesion). Frontend lee el motivo, reintenta con enlace temporal nuevo y respaldo miniatura grande. Bordes completamente redondos: botones, buscador, pastillas, campos, menus, barra de seleccion, toasts y movil en pastilla; tarjetas, modales y vista previa con radio maximo sin deformar; claro y oscuro.
+
 VOREK Cloud web v1.6.0
 2026-12-28
 Producto de uso diario: favoritos, actividad, menu contextual y clic derecho por seccion, arrastrar a carpetas, filtros tipo/fecha/tamano, orden tipo/direccion, pausa/reanudar subida, vista previa girar/zoom/compartir/favorito/info, PWA instalable, iconos con tooltip en acciones, papelera solo restaurar/eliminar para siempre/vaciar solo lo suyo via puente, espanol completo, sin textos demo visibles, plural correcto.
