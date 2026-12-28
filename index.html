@@ -581,7 +581,7 @@ aside .brand img{height:40px}
 /* v1.8.4 arco: numeros mas chicos, centrados y sin punto suelto */
 .arcwrap{position:relative;width:min(216px,100%);margin:2px auto 0;padding:4px 0 2px;text-align:center}
 .arcwrap svg{display:block;width:216px;max-width:100%;height:auto;margin:0 auto}
-.arcwrap .big{position:absolute;left:0;right:0;top:76px;transform:translateY(-50%);margin:0;font-size:22px;font-weight:900;letter-spacing:-.02em;line-height:1.1;text-align:center}
+.arcwrap .big{position:absolute;left:0;right:0;top:88px;transform:translateY(-50%);margin:0;font-size:22px;font-weight:900;letter-spacing:-.02em;line-height:1.1;text-align:center}
 .arcwrap .s{margin:6px auto 14px;max-width:230px;font-size:12px;line-height:1.45;text-align:center}
 
 /* v1.8.4 foto de perfil principal de VREK arriba a la derecha */
@@ -593,6 +593,20 @@ aside .brand img{height:40px}
 .rrow .grow{flex:1 1 auto;min-width:0;overflow:hidden}
 .rrow .name,.rrow .meta{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rrow>button{flex:0 0 38px;width:38px;height:38px;padding:0;display:grid;place-items:center}
+
+/* v1.8.6 reproductor de audio propio, limpio */
+.audioplayer{width:min(560px,100%);margin:8px auto;padding:28px 26px 24px;border-radius:24px;background:var(--surface2);border:1px solid var(--stroke);text-align:center}
+.audioplayer .aico{width:76px;height:76px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.audioplayer .aname{max-width:100%;font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audioplayer .ameta{color:var(--mut);font-size:12.5px;font-weight:700;margin-top:5px}
+.audioplayer .arow{display:flex;align-items:center;gap:14px;margin-top:22px}
+.audioplayer .aplay{flex:0 0 58px;width:58px;height:58px;border-radius:50%!important;display:grid;place-items:center;background:var(--accent);color:#fff}
+.audioplayer .aplay:hover{background:var(--accent-dark)}
+.audioplayer input[type=range]{flex:1;min-width:0;accent-color:var(--accent);cursor:pointer}
+.audioplayer .atime{flex:none;color:var(--mut);font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.audioplayer .avol{display:flex;align-items:center;gap:9px;margin-top:16px;color:var(--mut)}
+.audioplayer .avol input{flex:0 1 150px}
+@media(max-width:560px){.audioplayer{padding:24px 18px 20px}.audioplayer .arow{gap:10px}.audioplayer .aplay{flex-basis:52px;width:52px;height:52px}.audioplayer .avol input{flex:1}}
 </style>
 </head>
 <body>
@@ -756,6 +770,7 @@ const P={
  rotate:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
  pause:'<path d="M9 5v14M15 5v14"/>',
  play:'<path d="m7 4 13 8-13 8z"/>',
+ volume:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
  dots:'<circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/>',
  chevl:'<path d="m15 6-6 6 6 6"/>',
  chevr:'<path d="m9 6 6 6-6 6"/>',
@@ -1817,9 +1832,34 @@ async function previewFile(f,keepList=false){
         ? "Este vídeo MKV no se puede reproducir en el navegador. Descárgalo para verlo."
         : "No se pudo reproducir el vídeo aquí. Descárgalo para verlo.");
     }else if(PREVIEW_AUDIO.includes(ext)){
-      body.innerHTML=`<div style="text-align:center;color:var(--mut)">${ico("music",54)}<br><br>
-        <audio src="${esc(link.url)}" controls autoplay></audio></div>`;
-      body.querySelector("audio").onerror=fail;
+      body.innerHTML=`<div class="audioplayer">
+        <div class="aico">${ico("music",34)}</div>
+        <div class="aname" title="${esc(f.server_filename)}">${esc(f.server_filename)}</div>
+        <div class="ameta">${fmtBytes(f.size)} · ${esc(ext.toUpperCase())}</div>
+        <audio id="previewAudio" src="${esc(link.url)}" preload="metadata" autoplay></audio>
+        <div class="arow">
+          <button class="aplay" id="audioPlay" title="Pausar" aria-label="Pausar">${ico("pause",26)}</button>
+          <span class="atime" id="audioNow">0:00</span>
+          <input type="range" id="audioSeek" min="0" max="1000" value="0" aria-label="Progreso">
+          <span class="atime" id="audioTotal">0:00</span>
+        </div>
+        <div class="avol">${ico("volume",19)}<input type="range" id="audioVol" min="0" max="100" value="100" aria-label="Volumen"></div>
+      </div>`;
+      const au=body.querySelector("#previewAudio"),playBtn=body.querySelector("#audioPlay"),
+        seek=body.querySelector("#audioSeek"),nowEl=body.querySelector("#audioNow"),
+        totalEl=body.querySelector("#audioTotal"),vol=body.querySelector("#audioVol");
+      const fmtT=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+      const paintPlay=()=>{playBtn.innerHTML=ico(au.paused?"play":"pause",26);
+        playBtn.title=au.paused?"Reproducir":"Pausar";playBtn.setAttribute("aria-label",playBtn.title)};
+      playBtn.onclick=()=>{au.paused?au.play().catch(()=>{}):au.pause()};
+      au.onplay=paintPlay;au.onpause=paintPlay;au.onended=paintPlay;
+      au.onloadedmetadata=()=>{totalEl.textContent=fmtT(au.duration);paintPlay()};
+      au.ontimeupdate=()=>{nowEl.textContent=fmtT(au.currentTime);
+        if(au.duration&&document.activeElement!==seek)seek.value=Math.round(au.currentTime/au.duration*1000)};
+      seek.oninput=()=>{if(au.duration){au.currentTime=seek.value/1000*au.duration;nowEl.textContent=fmtT(au.currentTime)}};
+      vol.oninput=()=>{au.volume=vol.value/100;au.muted=vol.value==="0"};
+      au.onerror=fail;
+      au.play().catch(()=>paintPlay());
     }else if(ext==="pdf"){
       body.innerHTML=`<iframe src="${esc(link.url)}" title="${esc(f.server_filename)}"></iframe>
         <p style="color:var(--mut);font-size:13px;margin-top:10px">Si el PDF no se ve, <button style="color:var(--accent);font-weight:800" onclick="downloadPreview()">descárgalo</button>.</p>`;
@@ -1877,7 +1917,7 @@ document.addEventListener("keydown",e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#searchInput").focus()}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||"")){e.preventDefault();undoLast()}
   if(e.key==="?"&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||""))shortcutsModal();
-  if(e.key===" "&&$("#previewModal").classList.contains("open")){const v=$("#previewBody video");if(v){e.preventDefault();v.paused?v.play():v.pause()}}
+  if(e.key===" "&&$("#previewModal").classList.contains("open")){const v=$("#previewBody video")||$("#previewAudio");if(v){e.preventDefault();v.paused?v.play():v.pause()}}
   const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"");
   if(!typing&&$("#app").style.display==="block"){
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="a"&&files.length){e.preventDefault();selectAll()}

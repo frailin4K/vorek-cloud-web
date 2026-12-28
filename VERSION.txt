@@ -1,3 +1,7 @@
+VOREK Cloud web v1.8.6
+2026-12-28
+Vista previa de audio con reproductor propio limpio: icono de musica, play/pausa grande, barra de progreso, tiempo actual/total, volumen, nombre truncado y acciones abajo, en claro, oscuro y movil. Cifra del arco de Almacenamiento centrada en el centro del arco, con el texto resumido debajo.
+
 VOREK Cloud web v1.8.5
 2026-12-28
 Panel Recientes sin errores visuales: el nombre del archivo se trunca con … antes del boton de acciones, el boton queda fijo sin tapar texto y las filas alineadas en claro y oscuro.
