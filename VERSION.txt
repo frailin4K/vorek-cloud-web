@@ -1,3 +1,7 @@
+VOREK Cloud web v1.8.3
+2026-12-28
+Panel derecho de Almacenamiento y columna izquierda del menu mas chicos, centro mas ancho, claro/oscuro/movil sin cortar. Incluye arreglo v1.8.2 del boton de acciones.
+
 VOREK Cloud web v1.8.2
 2026-12-28
 Arreglo boton de acciones: al tocar los tres puntos en Inicio ya no manda a otro lugar; la causa era que abrir el menu repintaba toda la vista como lista de archivos. Ahora el menu se abre ahi mismo, la seleccion se pinta sin cambiar de seccion y tambien en recientes del panel derecho, clic derecho y movil.
