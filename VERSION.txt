@@ -1,3 +1,7 @@
+VOREK Cloud web v1.8.4
+2026-12-28
+Columna izquierda con mucho mas aire alrededor del logo, menu mas separado y Configuracion pegada abajo del todo. Arco de Almacenamiento con numeros mas chicos y centrados, texto resumido «De 1 TB · 0,03%» y tramo usado integrado sin punto suelto. Foto de perfil principal de VREK en el circulo de arriba a la derecha, con respaldo F si falla, en claro, oscuro y movil sin cortar.
+
 VOREK Cloud web v1.8.3
 2026-12-28
 Panel derecho de Almacenamiento y columna izquierda del menu mas chicos, centro mas ancho, claro/oscuro/movil sin cortar. Incluye arreglo v1.8.2 del boton de acciones.
