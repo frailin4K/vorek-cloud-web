@@ -6,6 +6,9 @@
 <title>VOREK Cloud — cloud.vorek.lat</title>
 <meta name="description" content="Tu nube personal VOREK: tus archivos, en tu cuenta, desde cualquier navegador.">
 <link rel="icon" href="/assets/favicon-cloud.png?v=1.5.2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#eceaf5">
 <style>
 :root{
@@ -23,7 +26,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent;font-size:15px;line-height:1.45}
+body{font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent;font-size:15px;line-height:1.45}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
 button:active,.pressing{transform:scale(.97)}
 button,.file,.lrow,.foldercard{transition:transform .1s ease,background .15s ease,border-color .15s ease,box-shadow .15s ease}
@@ -179,8 +182,8 @@ select.sort{width:auto;border-radius:999px;padding:9px 14px;font-weight:700;font
 .rightpanel .rhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .rightpanel h3{font-size:19px;font-weight:800;margin:14px 0 6px}
 .arcwrap{text-align:center;padding:8px 0 4px}
-.arcwrap .big{font-size:30px;font-weight:800;color:var(--accent);margin-top:-58px;position:relative;letter-spacing:-.5px;line-height:1.15}
-.arcwrap .s{color:var(--faint);font-size:12.5px;margin:3px 0 22px}
+.arcwrap .big{font-size:30px;font-weight:800;color:var(--accent);margin-top:-50px;position:relative;letter-spacing:-.5px;line-height:1.15}
+.arcwrap .s{color:var(--faint);font-size:12.5px;margin:6px 0 22px}
 .breakrow{display:flex;align-items:center;gap:14px;padding:13px 2px;width:100%;text-align:left;border-radius:14px}
 .breakrow:hover{background:var(--surface2)}
 .breakrow .tic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
@@ -516,6 +519,57 @@ async function api(action,extra={},attempt=0){
   if(data?.error) throw new Error(cleanMsg(data.error));
   return data;
 }
+
+/* ===== Cache inteligente: navegacion instantanea =====
+   Cada seccion/carpeta se guarda en memoria. Al volver se pinta al instante
+   desde cache y se refresca en segundo plano sin loader bloqueante.
+   Peticiones iguales en vuelo se comparten (una sola). */
+const dataCache=new Map(), inflight=new Map();
+const CACHE_FRESH_MS=20000;
+function cacheKey(action,extra={}){
+  if(action==="list")return "list:"+(extra.dir||"/VorekCloud");
+  if(action==="category")return "category:"+extra.id;
+  if(action==="search")return "search:"+(extra.q||"").toLowerCase();
+  return action;
+}
+function cachedData(action,extra={}){return dataCache.get(cacheKey(action,extra))?.data}
+function cacheAge(action,extra={}){const h=dataCache.get(cacheKey(action,extra));return h?Date.now()-h.at:Infinity}
+function fetchCached(action,extra={},force=false){
+  const key=cacheKey(action,extra), hit=dataCache.get(key);
+  if(hit&&!force&&Date.now()-hit.at<CACHE_FRESH_MS)return Promise.resolve(hit.data);
+  if(inflight.has(key))return inflight.get(key);
+  const pr=api(action,extra)
+    .then(data=>{dataCache.set(key,{data,at:Date.now()});return data})
+    .finally(()=>inflight.delete(key));
+  inflight.set(key,pr);
+  return pr;
+}
+function invalidateCache(prefixes){
+  for(const k of [...dataCache.keys()])
+    if(prefixes.some(pre=>k===pre||k.startsWith(pre)))dataCache.delete(k);
+}
+/* Solo lo afectado por subir/borrar/renombrar/mover/copiar/crear:
+   listados, categorias, recientes, papelera, desglose, cuota y busquedas.
+   Los enlaces compartidos se conservan salvo operacion de compartir. */
+function invalidateLists(){invalidateCache(["list:","category:","recent","trash","stats","quota","search:"])}
+let prefetchTimer=null;
+function prefetchIdle(){
+  if(demo)return;
+  clearTimeout(prefetchTimer);
+  const run=async()=>{
+    const jobs=[
+      ["list",{dir:"/VorekCloud"}],["recent",{}],["category",{id:CATS.fotos}],
+      ["category",{id:CATS.videos}],["category",{id:CATS.documentos}],
+      ["trash",{}],["shares",{}],["stats",{}],["quota",{}]
+    ];
+    for(const [a,e] of jobs){
+      if(demo)return;
+      if(cacheAge(a,e)<CACHE_FRESH_MS)continue;
+      try{await fetchCached(a,e)}catch{/* precarga silenciosa */}
+    }
+  };
+  prefetchTimer=setTimeout(()=>{("requestIdleCallback" in window)?requestIdleCallback(run,{timeout:4000}):run()},1200);
+}
 async function apiChunk(form,onProgress,signal,attempt=0){
   const session=await freshSession(attempt>0);
   if(!session)throw new Error("Tu sesión de VREK caducó. Entra otra vez.");
@@ -633,7 +687,7 @@ async function disconnectSaved(){
 function enterApp(){
   $("#gate").style.display="none";$("#app").style.display="block";
   $("#avatarBox").textContent=(me?.email||"F")[0].toUpperCase();
-  renderNav();renderStorage();refreshQuota();loadStats();refreshRecent();
+  renderNav();renderStorage();refreshQuota();loadStats();refreshRecent();prefetchIdle();
   if(returnCtx){
     const ctx=returnCtx;returnCtx=null;dir=ctx.dir||"/VorekCloud";
     if(ctx.q){$("#searchInput").value=ctx.q;$("#searchInput").dispatchEvent(new Event("input"))}
@@ -643,13 +697,13 @@ function enterApp(){
 async function refreshRecent(){
   const rr=$("#rightRecent");if(!rr)return;
   if(demo){rr.innerHTML=[...demoFiles].sort((a,b)=>b.server_mtime-a.server_mtime).slice(0,6).map(f=>recentRow(f)).join("");return}
-  rr.innerHTML=`<p style="color:var(--faint);font-size:13px"><span class="uv-dots"><i></i><i></i><i></i></span> Cargando recientes…</p>`;
-  try{
-    const list=(await api("recent")).list||[];
-    rr.innerHTML=list.length?list.slice(0,6).map(f=>recentRow(f)).join("")
-      :`<p style="color:var(--faint);font-size:13px">Sin recientes todavía.</p>`;
-    hydrateThumbs();
-  }catch{rr.innerHTML=`<p style="color:var(--faint);font-size:13px">No se pudieron cargar los recientes. <button style="color:var(--accent);font-weight:700" onclick="refreshRecent()">Reintentar</button></p>`}
+  const paint=list=>{rr.innerHTML=list.length?list.slice(0,6).map(f=>recentRow(f)).join("")
+    :`<p style="color:var(--faint);font-size:13px">Sin recientes todavía.</p>`;hydrateThumbs()};
+  const hit=cachedData("recent");
+  if(hit)paint(hit.list||[]);
+  else rr.innerHTML=`<p style="color:var(--faint);font-size:13px"><span class="uv-dots"><i></i><i></i><i></i></span> Cargando recientes…</p>`;
+  try{paint((await fetchCached("recent")).list||[])}
+  catch{if(!hit)rr.innerHTML=`<p style="color:var(--faint);font-size:13px">No se pudieron cargar los recientes. <button style="color:var(--accent);font-weight:700" onclick="refreshRecent()">Reintentar</button></p>`}
 }
 function recentRow(f){
   return `<button class="rrow" onclick="fileOpen(${f.fs_id})">
@@ -663,7 +717,8 @@ async function loadStats(){
     for(const f of demoFiles)if(!f.isdir){const t=typeOf(f);stats[t].count++;stats[t].size+=f.size||0}
     renderStorage();if(view==="inicio")renderHome();return;
   }
-  try{const r=await api("stats");stats=r.stats||null;renderStorage();if(view==="inicio")renderHome()}catch{}
+  const hit=cachedData("stats");if(hit){stats=hit.stats||null;renderStorage()}
+  try{const r=await fetchCached("stats");stats=r.stats||null;renderStorage();if(view==="inicio")renderHome()}catch{}
 }
 
 /* ===== Navegación ===== */
@@ -715,9 +770,10 @@ function renderStorage(){
       <span class="gb">${st?fmtBytes(st.size):'<span class="uv-bars"><i></i><i></i><i></i><i></i></span>'}</span></button>`;
   }).join("");
 }
-async function refreshQuota(){
+async function refreshQuota(force=false){
   if(demo)return;
-  try{quota=await api("quota");renderStorage()}catch{}
+  const hit=cachedData("quota");if(hit&&!quota){quota=hit;renderStorage()}
+  try{quota=await fetchCached("quota",{},force);renderStorage()}catch{}
 }
 function go(id){
   view=id;selected.clear();renderSelbar();renderNav();
@@ -728,34 +784,40 @@ function go(id){
 async function loadView(){
   const seq=++loadSeq;visibleCount=120;lastSelIdx=-1;
   const v=$("#view");
+  if(view==="inicio")return renderHome();
+  if(view==="config")return renderConfig();
+  const paint=()=>{
+    if(seq!==loadSeq)return;
+    if(view==="compartidos")renderShares();else renderFiles();
+  };
   try{
-    if(view==="inicio")return renderHome();
-    if(view==="config")return renderConfig();
-    if(view==="compartidos"){
-      v.innerHTML=loadingHtml();
-      shares=demo?[]:(await api("shares")).list||[];
-      return renderShares();
-    }
-    v.innerHTML=loadingHtml();
     if(demo){
-      if(view==="archivos")files=dir==="/"?demoFiles:[];
+      if(view==="compartidos")shares=[];
+      else if(view==="archivos")files=dir==="/VorekCloud"?demoFiles:[];
       else if(view==="recientes")files=[...demoFiles].sort((a,b)=>b.server_mtime-a.server_mtime);
       else if(view==="papelera")files=[];
       else files=demoFiles.filter(f=>f.category===CATS[view]);
-    }else if(view==="archivos"){
-      files=(await api("list",{dir})).list||[];
-    }else if(view==="recientes"){
-      files=(await api("recent")).list||[];
-    }else if(view==="papelera"){
-      files=(await api("trash")).list||[];
-    }else if(CATS[view]){
-      files=(await api("category",{id:CATS[view]})).list||[];
+      paint();return;
     }
+    const req=view==="compartidos"?["shares",{}]
+      :view==="archivos"?["list",{dir}]
+      :view==="recientes"?["recent",{}]
+      :view==="papelera"?["trash",{}]
+      :["category",{id:CATS[view]}];
+    const apply=data=>{
+      if(view==="compartidos")shares=data.list||[];
+      else files=data.list||[];
+    };
+    const hit=cachedData(req[0],req[1]);
+    if(hit){apply(hit);paint()}            /* instantaneo desde cache */
+    else v.innerHTML=loadingHtml();          /* loader solo primera carga real */
+    const data=await fetchCached(req[0],req[1]); /* refresco en segundo plano */
     if(seq!==loadSeq)return;
-    renderFiles();
+    apply(data);paint();prefetchIdle();
   }catch(e){
     if(seq!==loadSeq)return;
-    v.innerHTML=`<div class="empty"><b>No se pudo cargar</b>${esc(e.message)}<br><br><button class="btn ghost small" onclick="loadView()">Reintentar</button></div>`;
+    if(!cachedData("list",{dir})&&view!=="compartidos")
+      v.innerHTML=`<div class="empty"><b>No se pudo cargar</b>${esc(e.message)}<br><br><button class="btn ghost small" onclick="loadView()">Reintentar</button></div>`;
   }
 }
 const loadingHtml=()=>`<div class="loadbox" aria-label="Cargando tu nube"><div class="uv-ring"></div><b>Cargando tu nube…</b><span class="uv-dots"><i></i><i></i><i></i></span></div><div class="skel" style="margin-top:18px"><i></i><i></i><i></i><i></i></div>`;
@@ -987,12 +1049,12 @@ async function downloadSelected(){
 async function deleteSelected(){
   const items=selFiles();
   if(!confirm(`¿Eliminar ${items.length} elemento(s)? Irán a la papelera.`))return;
-  try{await api("op",{op:"delete",items});selected.clear();toast("Eliminado");loadView();refreshQuota()}
+  try{await api("op",{op:"delete",items});selected.clear();toast("Eliminado");invalidateLists();loadView();refreshQuota(true);loadStats();refreshRecent()}
   catch(e){toast(e.message)}
 }
 async function clearTrash(){
   if(!confirm("¿Vaciar la papelera del todo? Esto no se puede deshacer."))return;
-  try{await api("trash-clear");toast("Papelera vacía");loadView();refreshQuota()}
+  try{await api("trash-clear");toast("Papelera vacía");invalidateLists();loadView();refreshQuota(true);loadStats()}
   catch(e){toast(e.message)}
 }
 
@@ -1007,7 +1069,7 @@ function mkdirModal(){
    <button class="btn">Crear carpeta</button></div></form>`);
   $("#mForm").onsubmit=async e=>{e.preventDefault();
     try{await api("mkdir",{path:(view==="archivos"?dir:"/VorekCloud")+"/"+$("#mName").value.trim()});
-      closeModal();toast("Carpeta creada");if(view!=="archivos")go("archivos");else loadView()}
+      closeModal();toast("Carpeta creada");invalidateLists();if(view!=="archivos")go("archivos");else loadView()}
     catch(ex){toast(ex.message)}};
 }
 function renameModal(){
@@ -1020,7 +1082,7 @@ function renameModal(){
   if(dot>0)inp.setSelectionRange(0,dot);
   $("#mForm").onsubmit=async e=>{e.preventDefault();
     try{await api("op",{op:"rename",items:[{...f,newname:$("#mName").value.trim()}]});
-      closeModal();selected.clear();toast("Renombrado");loadView()}
+      closeModal();selected.clear();toast("Renombrado");invalidateLists();loadView();refreshRecent()}
     catch(ex){toast(ex.message)}};
 }
 function moveModal(op){
@@ -1036,7 +1098,7 @@ function moveModal(op){
     const list=$("#pickList");
     list.innerHTML=`<p style="color:var(--mut);padding:10px"><span class="spin"></span> Cargando…</p>`;
     try{
-      const all=demo?(d==="/VorekCloud"?demoFiles:[]):((await api("list",{dir:d})).list||[]);
+      const all=demo?(d==="/VorekCloud"?demoFiles:[]):((await fetchCached("list",{dir:d})).list||[]);
       const folders=all.filter(f=>f.isdir&&!items.some(i=>i.path===f.path));
       const up=d!=="/VorekCloud"?`<button onclick="void(0)" data-up="1">${ico("folder",19)}<span>.. (subir)</span></button>`:"";
       list.innerHTML=up+(folders.length
@@ -1050,7 +1112,7 @@ function moveModal(op){
   browse("/VorekCloud");
   $("#pickGo").onclick=async()=>{
     try{await api("op",{op,items,dest});
-      closeModal();selected.clear();toast(op==="move"?"Movido a "+dest:"Copiado a "+dest);loadView();loadStats()}
+      closeModal();selected.clear();toast(op==="move"?"Movido a "+dest:"Copiado a "+dest);invalidateLists();loadView();loadStats();refreshRecent();refreshQuota(true)}
     catch(ex){toast(ex.message)}
   };
 }
@@ -1074,7 +1136,7 @@ function shareModal(){
         ? `<label>Tu enlace<input readonly value="${esc(urlString(r.link))}" onclick="this.select()"></label>
            ${r.pass?`<p class="hint" style="margin:8px 0 0">Clave: <b>${esc(r.pass)}</b></p>`:""}`
         : `<p class="hint">Enlace creado; míralo en Compartidos.</p>`;
-      toast("Enlace creado");
+      invalidateCache(["shares"]);toast("Enlace creado");
     }catch(ex){toast(ex.message)}
     btn.disabled=false};
 }
@@ -1087,7 +1149,7 @@ function remoteModal(){
    <button class="btn">Subir a mi nube</button></div></form>`);
   $("#mForm").onsubmit=async e=>{e.preventDefault();
     try{const r=await api("remote-upload",{urls:$("#mUrls").value,dir:$("#mDir").value.trim()||"/VorekCloud"});
-      closeModal();toast(r.ok?"Subida remota en marcha":(r.msg||"TeraBox no aceptó el enlace"))}
+      closeModal();invalidateLists();toast(r.ok?"Subida remota en marcha":(r.msg||"TeraBox no aceptó el enlace"))}
     catch(ex){toast(ex.message)}};
 }
 
@@ -1230,29 +1292,37 @@ async function renderHome(){
       <span class="tic" style="background:${m.bg};color:${m.fg}">${ico(m.icon,17)}</span>
       ${st?st.count.toLocaleString("es")+" archivos":'<span class="uv-dots"><i></i><i></i><i></i></span>'}</button>`;
   }).join("");
+  const cachedHome=!demo&&cachedData("list",{dir:"/VorekCloud"})&&cachedData("recent");
   v.innerHTML=`<div class="countpills">${pills}</div>
    <div class="sec-head" style="margin-top:0"><h3>Folders</h3><button onclick="go('archivos')">Ver todo</button></div>
-   <div id="homeFolders">${loadingHtml()}</div>
+   <div id="homeFolders">${cachedHome?"":loadingHtml()}</div>
    <div class="sec-head"><h3>Files</h3><button onclick="go('recientes')">Ver todo</button></div>
-   <div id="homeRecent">${loadingHtml()}</div>`;
-  try{
-    const [rootList,recentList]=demo
-      ? [demoFiles,demoFiles.filter(f=>!f.isdir).sort((a,b)=>b.server_mtime-a.server_mtime)]
-      : await Promise.all([
-          api("list",{dir:"/VorekCloud"}).then(r=>r.list||[]).catch(()=>[]),
-          api("recent").then(r=>(r.list||[]).filter(f=>!f.isdir))]).then(([a,b])=>[a,b]);
+   <div id="homeRecent">${cachedHome?"":loadingHtml()}</div>`;
+  const paintHome=(rootList,recentList)=>{
     const folders=rootList.filter(f=>f.isdir);
     files=[...folders,...recentList.filter(f=>!folders.some(x=>x.fs_id===f.fs_id))];
-    const hf=$("#homeFolders");if(!hf)return;
+    const hf=$("#homeFolders");if(!hf)return false;
     hf.innerHTML=folders.length
       ? `<div class="foldergrid">${folders.slice(0,8).map(fileCard).join("")}</div>`
       : `<div class="empty"><b>Sin carpetas todavía</b>Crea la primera con «Crear nuevo».</div>`;
     const rr=$("#rightRecent");
     if(rr)rr.innerHTML=recentList.length?recentList.slice(0,6).map(f=>recentRow(f)).join(""):`<p style="color:var(--faint);font-size:13px">Sin recientes todavía.</p>`;
-    $("#homeRecent").innerHTML=recentList.length
+    const hr=$("#homeRecent");if(!hr)return false;
+    hr.innerHTML=recentList.length
       ? `<div class="ftable"><div class="thead"><span>Nombre ↑</span><span>Tamaño</span><span class="hide-m">Modificado</span><span class="hide-m">Miembros</span><span></span></div>${recentList.slice(0,10).map(fileRow).join("")}</div>`
       : `<div class="empty"><b>Sin archivos todavía</b>Sube tu primer archivo y aparecerá aquí.<br><br><button class="btn small" onclick="document.querySelector('#filePicker').click()">Subir archivos</button></div>`;
-    hydrateThumbs();
+    hydrateThumbs();return true;
+  };
+  if(cachedHome)paintHome(cachedData("list",{dir:"/VorekCloud"}).list||[],
+    (cachedData("recent").list||[]).filter(f=>!f.isdir));
+  try{
+    const [rootList,recentList]=demo
+      ? [demoFiles,demoFiles.filter(f=>!f.isdir).sort((a,b)=>b.server_mtime-a.server_mtime)]
+      : await Promise.all([
+          fetchCached("list",{dir:"/VorekCloud"}).then(r=>r.list||[]).catch(()=>cachedData("list",{dir:"/VorekCloud"})?.list||[]),
+          fetchCached("recent").then(r=>(r.list||[]).filter(f=>!f.isdir))]).then(([a,b])=>[a,b]);
+    if(view!=="inicio")return;
+    paintHome(rootList,recentList);prefetchIdle();
   }catch(e){
     const hr=$("#homeRecent");
     if(hr)hr.innerHTML=`<div class="empty"><b>No se pudo cargar tu nube</b>${esc(e.message)}<br><br><button class="btn ghost small" onclick="renderHome()">Reintentar</button></div>`;
@@ -1275,7 +1345,7 @@ function renderShares(){
 async function cancelShare(id){
   if(id===""||id==null)return toast("Este enlace no trae identificador");
   if(!confirm("¿Cancelar este enlace? Dejará de funcionar."))return;
-  try{await api("share-cancel",{ids:[isNaN(+id)?id:+id]});toast("Enlace cancelado");loadView()}
+  try{await api("share-cancel",{ids:[isNaN(+id)?id:+id]});toast("Enlace cancelado");invalidateCache(["shares"]);loadView()}
   catch(e){toast(e.message)}
 }
 function renderConfig(){
@@ -1297,7 +1367,7 @@ function renderConfig(){
        </div>
        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
          <div style="flex:1;min-width:220px"><b>Almacenamiento</b><div style="color:var(--faint);font-size:13px">${fmtBytes(quota?.used||0)} de ${fmtBytes(quota?.total||1099511627776)} · ${fmtBytes(Math.max((quota?.total||0)-(quota?.used||0),0))} disponibles</div></div>
-         <button class="btn ghost small" onclick="refreshQuota().then(()=>{loadStats();renderConfig();toast('Espacio actualizado')})">Actualizar</button>
+         <button class="btn ghost small" onclick="invalidateCache(['quota','stats']);refreshQuota(true).then(()=>{loadStats();renderConfig();toast('Espacio actualizado')})">Actualizar</button>
        </div>
        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
          <div style="flex:1;min-width:220px"><b>Atajos</b><div style="color:var(--faint);font-size:13px;line-height:1.6">Ctrl+K buscar · Ctrl+A seleccionar todo · Supr eliminar · Enter abrir · ←/→ en vista previa · Esc cerrar</div></div>
@@ -1317,7 +1387,7 @@ function setTheme(t){
   if(view==="config")renderConfig();
 }
 async function signOutAll(){
-  ndus="";demo=false;tbUser=null;previewCache.clear();thumbCache.clear();
+  ndus="";demo=false;tbUser=null;previewCache.clear();thumbCache.clear();dataCache.clear();inflight.clear();stats=null;quota=null;
   await sb.auth.signOut();me=null;gateLogin();
 }
 
@@ -1331,10 +1401,12 @@ $("#searchInput").addEventListener("input",e=>{
   searchTimer=setTimeout(async()=>{
     view="buscar";selected.clear();renderNav();
     $("#pageTitle").textContent="Buscar";$("#pageSub").textContent="Resultados para «"+q+"»";
-    $("#view").innerHTML=loadingHtml();
+    const hitSearch=!demo&&cachedData("search",{q});
+    if(hitSearch){files=hitSearch.list||[];visibleCount=120;renderFiles()}
+    else $("#view").innerHTML=loadingHtml();
     try{
       const found=demo?demoFiles.filter(f=>f.server_filename.toLowerCase().includes(q.toLowerCase()))
-        :((await api("search",{q})).list||[]);
+        :((await fetchCached("search",{q})).list||[]);
       if(seq!==searchSeq)return;
       files=found;visibleCount=120;renderFiles();
     }catch(ex){
@@ -1471,7 +1543,7 @@ async function hashAndUpload(file,destDir){
     await api("upload-create",{dir:destDir,name:file.name,size:file.size,hash,uploadid:pre.uploadid});
     t.done=file.size;t.status="En tu nube";t.finished=true;renderTransfers();
     toast("Subido: "+file.name);
-    refreshQuota();loadStats();refreshRecent();previewCache.clear();
+    invalidateLists();refreshQuota(true);loadStats();refreshRecent();previewCache.clear();
     loadView();
     setTimeout(()=>{transfers=transfers.filter(x=>x!==t);renderTransfers()},6000);
   }catch(e){
