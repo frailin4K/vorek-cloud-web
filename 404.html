@@ -169,7 +169,7 @@ select.sort{width:auto;border-radius:999px;padding:9px 14px;font-weight:700;font
 .file .check{position:absolute;top:14px;left:14px;z-index:1;opacity:0}
 .foldercard:hover .check,.file:hover .check,.foldercard.sel .check,.file.sel .check{opacity:1}
 @media(hover:none){.foldercard .check,.file .check{opacity:.55}}
-.file.sel .check,.lrow.sel .check{background:var(--accent);border-color:var(--accent);color:#fff}
+.file.sel .check,.lrow.sel .check,.trow.sel .check,.foldercard.sel .check{background:var(--accent);border-color:var(--accent);color:#fff}
 .list{display:grid;gap:6px}
 .lrow{display:flex;align-items:center;gap:13px;padding:12px 14px;cursor:pointer;border-radius:16px}
 .lrow:hover{background:var(--surface2)}
@@ -739,12 +739,12 @@ const TITLES={inicio:["Inicio","Tus archivos, siempre a mano"],archivos:["Mis ar
  buscar:["Buscar","Resultados en toda tu nube"]};
 const CATS={videos:1,musica:2,fotos:3,documentos:4};
 let me=null, ndus="", tbUser=null, quota=null, demo=false;
-let view="inicio", dir="/VorekCloud", files=[], shares=[], selected=new Set(), layout="grid", sortBy="name";
+let view="inicio", dir="/VorekCloud", files=[], shares=[], recentFiles=[], selected=new Set(), layout="grid", sortBy="name";
 let transfers=[];
 let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem("vorek-cloud-favs")||"[]"))}catch{}
 let activityLog=[];try{activityLog=JSON.parse(localStorage.getItem("vorek-cloud-activity")||"[]")}catch{}
 function logActivity(txt){activityLog.unshift({txt,at:Date.now()});activityLog=activityLog.slice(0,80);try{localStorage.setItem("vorek-cloud-activity",JSON.stringify(activityLog))}catch{}syncPrefsSoon()}
-function toggleFav(id){favorites.has(id)?favorites.delete(id):favorites.add(id);try{localStorage.setItem("vorek-cloud-favs",JSON.stringify([...favorites]))}catch{}syncPrefsSoon();const f=findFile(id);logActivity((favorites.has(id)?"Marcaste favorito: ":"Quitaste favorito: ")+(f?.server_filename||""));renderFiles();if(view==="inicio")renderHome()}
+function toggleFav(id){favorites.has(id)?favorites.delete(id):favorites.add(id);try{localStorage.setItem("vorek-cloud-favs",JSON.stringify([...favorites]))}catch{}syncPrefsSoon();const f=findFile(id);logActivity((favorites.has(id)?"Marcaste favorito: ":"Quitaste favorito: ")+(f?.server_filename||""));if(view==="inicio")paintSelection();else renderFiles()}
 let savedConn=false, stats=null, visibleCount=120, lastSelIdx=-1, loadSeq=0, searchSeq=0;
 let returnCtx=null, downloading=false;
 try{layout=localStorage.getItem("vorek-cloud-layout")||layout;sortBy=localStorage.getItem("vorek-cloud-sort")||sortBy}catch{}
@@ -1042,7 +1042,7 @@ function enterApp(){
 async function refreshRecent(){
   const rr=$("#rightRecent");if(!rr)return;
   if(demo){rr.innerHTML=[...demoFiles].sort((a,b)=>b.server_mtime-a.server_mtime).slice(0,6).map(f=>recentRow(f)).join("");return}
-  const paint=list=>{rr.innerHTML=list.length?list.slice(0,6).map(f=>recentRow(f)).join("")
+  const paint=list=>{recentFiles=list||[];rr.innerHTML=list.length?list.slice(0,6).map(f=>recentRow(f)).join("")
     :`<p style="color:var(--faint);font-size:13px">Sin recientes todavía.</p>`;hydrateThumbs()};
   const hit=cachedData("recent");
   if(hit)paint(hit.list||[]);
@@ -1052,10 +1052,11 @@ async function refreshRecent(){
 }
 function recentRow(f){
   const icon=f.isdir?`<span class="ric">${ico("folder",20)}</span>`:smallThumbIcon(f);
-  return `<button class="rrow" onclick="fileOpen(${f.fs_id})">
+  return `<div class="rrow" data-fsid="${f.fs_id}" role="button" tabindex="0" oncontextmenu="openCtx(event,${f.fs_id})" onclick="fileOpen(${f.fs_id})">
     ${icon}
     <span class="grow"><span class="name">${esc(f.server_filename)}</span>
-    <span class="meta" style="display:block">${f.isdir?"Carpeta":fmtBytes(f.size)} · ${fmtDate(f.server_mtime)}</span></span></button>`;
+    <span class="meta" style="display:block">${f.isdir?"Carpeta":fmtBytes(f.size)} · ${fmtDate(f.server_mtime)}</span></span>
+    <button class="btn ghost small" title="Más acciones" aria-label="Más acciones" onclick="event.stopPropagation();openCtx(event,${f.fs_id})">${ico("dots",18)}</button></div>`;
 }
 async function loadStats(){
   if(demo){
@@ -1338,13 +1339,13 @@ const EMPTY_MSG={
  favoritos:["Sin favoritos todavía","Toca la estrella de un archivo o carpeta para guardarlo aquí."],
  buscar:["Sin resultados","Prueba con otra palabra o revisa la ortografía."]};
 function fileCard(f){
-  if(f.isdir)return `<div class="foldercard ${selected.has(f.fs_id)?"sel":""}" tabindex="0" role="button" aria-label="${esc(f.server_filename)}" draggable="true" ondragstart="dragStart(event,${f.fs_id})" ondragover="dragOverFolder(event)" ondragleave="this.classList.remove('droptarget')" ondrop="dropOnFolder(event,'${esc(f.path)}')" oncontextmenu="openCtx(event,${f.fs_id})" onclick="fileOpen(${f.fs_id})">
+  if(f.isdir)return `<div class="foldercard ${selected.has(f.fs_id)?"sel":""}" data-fsid="${f.fs_id}" tabindex="0" role="button" aria-label="${esc(f.server_filename)}" draggable="true" ondragstart="dragStart(event,${f.fs_id})" ondragover="dragOverFolder(event)" ondragleave="this.classList.remove('droptarget')" ondrop="dropOnFolder(event,'${esc(f.path)}')" oncontextmenu="openCtx(event,${f.fs_id})" onclick="fileOpen(${f.fs_id})">
     <span class="check" title="Seleccionar" onclick="event.stopPropagation();fileClick(event,${f.fs_id})">${ico("check",13)}</span>
     <button class="favbtn ${favorites.has(f.fs_id)?"on":""}" title="Favorito" aria-label="Favorito" onclick="event.stopPropagation();toggleFav(${f.fs_id})">${ico("star",16)}</button><button class="dotsbtn" title="Más acciones" aria-label="Más acciones" onclick="event.stopPropagation();openCtx(event,${f.fs_id})">${ico("dots",18)}</button>
     <div class="fic" style="color:${["#f5b942","#38a8f8","#9d6bff","#fb7185","#34c98e"][Math.abs(Number(f.fs_id)||0)%5]}"><svg width="68" height="68" viewBox="0 0 24 24" fill="currentColor"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></div>
     <div class="name">${esc(f.server_filename)}</div>
     <div class="meta">Carpeta · ${fmtDate(f.server_mtime).replace(/ de \d{4}$/,"")}</div></div>`;
-  return `<div class="file ${selected.has(f.fs_id)?"sel":""}" tabindex="0" role="button" aria-label="${esc(f.server_filename)}" draggable="true" ondragstart="dragStart(event,${f.fs_id})" oncontextmenu="openCtx(event,${f.fs_id})" onclick="fileOpen(${f.fs_id})">
+  return `<div class="file ${selected.has(f.fs_id)?"sel":""}" data-fsid="${f.fs_id}" tabindex="0" role="button" aria-label="${esc(f.server_filename)}" draggable="true" ondragstart="dragStart(event,${f.fs_id})" oncontextmenu="openCtx(event,${f.fs_id})" onclick="fileOpen(${f.fs_id})">
     <button class="favbtn ${favorites.has(f.fs_id)?"on":""}" title="Favorito" aria-label="Favorito" onclick="event.stopPropagation();toggleFav(${f.fs_id})">${ico("star",16)}</button><button class="dotsbtn" title="Más acciones" aria-label="Más acciones" onclick="event.stopPropagation();openCtx(event,${f.fs_id})">${ico("dots",18)}</button>
     <span class="check" title="Seleccionar" onclick="event.stopPropagation();fileClick(event,${f.fs_id})">${ico("check",13)}</span>
     <div class="thumb">${thumbHtml(f)}</div>
@@ -1355,8 +1356,8 @@ function fileRow(f){
   const icon=f.isdir
     ? `<span class="tic" style="background:#e3f2ff;color:#7db1ff">${ico("folder",19)}</span>`
     : smallThumbIcon(f);
-  return `<div class="trow ${selected.has(f.fs_id)?"sel":""}" tabindex="0" draggable="true" ondragstart="dragStart(event,${f.fs_id})" ${f.isdir?`ondragover="dragOverFolder(event)" ondragleave="this.classList.remove('droptarget')" ondrop="dropOnFolder(event,'${esc(f.path)}')"`:""} oncontextmenu="openCtx(event,${f.fs_id})" onclick="fileOpen(${f.fs_id})">
-    <div class="fname"><span class="check" style="width:23px;height:23px;border-radius:50%;border:2px solid var(--stroke2);display:grid;place-items:center;color:transparent;background:var(--surface);flex:none;${selected.has(f.fs_id)?"background:var(--accent);border-color:var(--accent);color:#fff":""}" title="Seleccionar" onclick="event.stopPropagation();fileClick(event,${f.fs_id})">${ico("check",13)}</span>
+  return `<div class="trow ${selected.has(f.fs_id)?"sel":""}" data-fsid="${f.fs_id}" tabindex="0" draggable="true" ondragstart="dragStart(event,${f.fs_id})" ${f.isdir?`ondragover="dragOverFolder(event)" ondragleave="this.classList.remove('droptarget')" ondrop="dropOnFolder(event,'${esc(f.path)}')"`:""} oncontextmenu="openCtx(event,${f.fs_id})" onclick="fileOpen(${f.fs_id})">
+    <div class="fname"><span class="check" style="width:23px;height:23px;border-radius:50%;border:2px solid var(--stroke2);display:grid;place-items:center;color:transparent;background:var(--surface);flex:none" title="Seleccionar" onclick="event.stopPropagation();fileClick(event,${f.fs_id})">${ico("check",13)}</span>
     ${icon}<span>${esc(f.server_filename)}</span></div>
     <div class="cell">${f.isdir?"—":fmtBytes(f.size)}</div>
     <div class="cell hide-m">${fmtDate(f.server_mtime)}</div>
@@ -1380,7 +1381,14 @@ function renderFiles(){
   hydrateThumbs();
 }
 function selectAll(){sortedFiles().forEach(f=>selected.add(f.fs_id));renderFiles()}
-function findFile(id){return files.find(f=>f.fs_id===id)}
+function findFile(id){return files.find(f=>f.fs_id===id)||recentFiles.find(f=>f.fs_id===id)}
+function paintSelection(){
+  document.querySelectorAll("[data-fsid]").forEach(el=>{
+    const on=selected.has(Number(el.dataset.fsid));
+    el.classList.toggle("sel",on);
+  });
+  renderSelbar();
+}
 function fileClick(e,id){
   const arr=sortedFiles(),idx=arr.findIndex(f=>f.fs_id===id);
   if(e.shiftKey&&lastSelIdx>=0&&idx>=0){
@@ -1390,7 +1398,7 @@ function fileClick(e,id){
     selected.has(id)?selected.delete(id):selected.add(id);
   }
   lastSelIdx=idx;
-  renderFiles();
+  if(view==="inicio")paintSelection();else renderFiles();
 }
 function fileOpen(id){
   const f=findFile(id);if(!f)return;
@@ -1455,7 +1463,7 @@ function renderSelbar(){
     ${ib("trash","Eliminar","deleteSelected()","danger")}
     ${ib("x","Cancelar selección","selected.clear();renderFiles()")}`;
 }
-const selFiles=()=>files.filter(f=>selected.has(f.fs_id));
+const selFiles=()=>{const m=new Map([...recentFiles,...files].map(f=>[f.fs_id,f]));return [...selected].map(id=>m.get(id)).filter(Boolean)};
 
 
 let dragIds=[];
@@ -1472,7 +1480,7 @@ document.addEventListener("click",e=>{if(!e.target.closest("#ctxMenu"))closeCtx(
 function openCtx(e,id){
   e.preventDefault();e.stopPropagation();
   const f=findFile(id);if(!f)return;
-  if(!selected.has(id)){selected=new Set([id]);renderFiles()}
+  if(!selected.has(id)){selected=new Set([id]);paintSelection()}
   const m=$("#ctxMenu");
   const item=(icon,label,fn,cls="")=>`<button class="${cls}" role="menuitem" onclick="closeCtx();${fn}">${ico(icon,17)}<span>${label}</span></button>`;
   m.innerHTML=view==="papelera"
@@ -1488,7 +1496,7 @@ function openCtx(e,id){
   m.classList.add("open");
   const x=Math.min(e.clientX||e.pageX||20,innerWidth-240),y=Math.min(e.clientY||e.pageY||20,innerHeight-360);
   m.style.left=Math.max(8,x)+"px";m.style.top=Math.max(8,y)+"px";
-  m.querySelector("button")?.focus();
+  m.querySelector("button")?.focus({preventScroll:true});
 }
 function infoModal(id){const f=findFile(id);if(!f)return;
   const ext=f.isdir?"":(f.server_filename.split(".").pop()||"").toUpperCase();
