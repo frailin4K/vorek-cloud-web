@@ -1,3 +1,7 @@
+VOREK Cloud web v1.8.1
+2026-12-28
+Sin brillos: fuera resplandores y degradados brillantes; en claro se conservan las sombras suaves hermosas tal cual, en oscuro acabado mate sin sombras ni resplandor. Se mantiene la propuesta aprobada y todas las funciones. Miniaturas reales de muy baja calidad en filas Archivos/lista, cuadricula y recientes, con cache; si el listado no trae miniatura el puente la busca por fs_id en su carpeta e icono solo de respaldo.
+
 VOREK Cloud web v1.8.0
 2026-12-28
 Propuesta de interfaz aprobada por Frailin implementada tal cual: claro blanco/azul suave y oscuro negro/morado, menu activo pastilla, buscador pastilla, Crear nuevo degradado, pastillas de conteo en tarjeta, carpetas grandes con icono de colores, archivos en filas con miniatura ancha real, tarjeta de almacenamiento con arco y desglose, zona de subida punteada y recientes con miniatura. Sin Plan Pro, sin monetizacion y sin carpetas ni datos inventados: solo sus archivos reales de /VorekCloud. Todas las funciones v1.7.0 intactas.

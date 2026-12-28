@@ -216,6 +216,12 @@ class TeraBox {
   }
   async trash() { return await this.getJson("/api/recycle/list", { desc: "0", num: "5000", page: "1" }); }
   async clearTrash() { return await this.getJson("/api/recycle/clear", { async: "1" }); }
+  async trashRestore(ids: number[]) {
+    return await this.postForm("/api/recycle/restore", { fidlist: JSON.stringify(ids) });
+  }
+  async trashDelete(ids: number[]) {
+    return await this.postForm("/api/recycle/delete", { fidlist: JSON.stringify(ids) });
+  }
   async mkdir(path: string) {
     return await this.postForm("/api/create", { path, isdir: "1", block_list: "[]" }, { a: "commit" });
   }
@@ -450,18 +456,39 @@ const streamBase = () =>
 async function fetchUpstream(url: Any, ndus: string, range: string | null): Promise<Response> {
   const target = urlString(url);
   if (!target) throw new CloudError("TeraBox no devolvió un enlace válido para este archivo. Inténtalo otra vez.", "bad_upstream_url");
+  const browserUA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
+  // Variantes en orden. Antes, un 400 de la primera variante cortaba el
+  // bucle y nunca se probaban las demas: esa era una causa del 400 en la
+  // vista previa. Ahora se prueban todas hasta que una entregue el archivo.
   const variants: Record<string, string>[] = [
     { "User-Agent": UA, "Cookie": "lang=en; ndus=" + ndus, "Referer": "https://www.terabox.com/" },
+    { "User-Agent": browserUA, "Cookie": "lang=en; ndus=" + ndus, "Referer": "https://www.terabox.com/" },
     { "User-Agent": UA, "Cookie": "lang=en; ndus=" + ndus },
-    { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", "Cookie": "lang=en; ndus=" + ndus, "Referer": "https://www.terabox.com/" },
+    { "User-Agent": browserUA },
+    { "User-Agent": UA },
   ];
   let last: Response | null = null;
   for (const headers of variants) {
     let current = target;
     for (let hop = 0; hop < 6; hop++) {
       const h: Record<string, string> = { ...headers };
+      // Al saltar a otro host (CDN firmado de TeraBox/Baidu) NO se manda la
+      // cookie ni el Referer: ese servidor puede responder 400 al recibir
+      // cabeceras que no espera en una URL ya firmada.
+      try {
+        if (new URL(current).hostname !== new URL(target).hostname) {
+          delete h["Cookie"]; delete h["Referer"];
+        }
+      } catch { /* URL ya validada arriba */ }
       if (range) h["Range"] = range;
-      const r = await fetch(current, { headers: h, redirect: "manual", signal: AbortSignal.timeout(60000) });
+      let r: Response;
+      try {
+        r = await fetch(current, { headers: h, redirect: "manual", signal: AbortSignal.timeout(60000) });
+      } catch (e) {
+        console.error("vorek-cloud upstream fetch fallo", String((e as Error)?.message || e));
+        last = null;
+        break;
+      }
       if ([301, 302, 303, 307, 308].includes(r.status)) {
         const loc = r.headers.get("location");
         await r.body?.cancel().catch(() => {});
@@ -470,13 +497,14 @@ async function fetchUpstream(url: Any, ndus: string, range: string | null): Prom
         continue;
       }
       if (r.ok || r.status === 206) return r;
+      console.error("vorek-cloud upstream", r.status, (() => { try { return new URL(current).hostname; } catch { return "?"; } })());
       last = r;
-      break; // otro estado: probar la siguiente variante de cabeceras
+      break; // probar la siguiente variante de cabeceras, tambien ante 400
     }
-    if (last && ![401, 403, 404, 416].includes(last.status)) break;
     await last?.body?.cancel().catch(() => {});
   }
-  return last as Response;
+  if (!last) throw new CloudError("No se pudo conectar con TeraBox para traer el archivo. Inténtalo otra vez.", "upstream");
+  return last;
 }
 
 async function freshDlink(ndus: string, fsId: number): Promise<{ dlink: string; name: string }> {
@@ -500,7 +528,7 @@ async function serveStream(req: Request, url: URL): Promise<Response> {
     const headers: Record<string, string> = {
       ...corsHeaders(req),
       "Content-Type": ct.startsWith("image/") ? ct : "image/jpeg",
-      "Cache-Control": "private, max-age=3600",
+      "Cache-Control": "private, max-age=604800, immutable",
     };
     if (headOnly) { await up.body?.cancel().catch(() => {}); return new Response(null, { headers }); }
     return new Response(up.body, { headers });
@@ -572,8 +600,12 @@ Deno.serve(async (req: Request) => {
       return await serveStream(req, new URL(req.url));
     } catch (e) {
       const err = e as CloudError;
+      console.error("vorek-cloud stream error", err.code || "", cleanErr(err.message));
       return new Response(cleanErr(err.message) || "No se pudo abrir el archivo", {
-        status: err.code === "session_expired" ? 401 : 400,
+        status: err.code === "session_expired" ? 401
+          : err.code === "token_expired" ? 410
+          : err.code === "bad_token" ? 400
+          : 502,
         headers: { ...corsHeaders(req), "Content-Type": "text/plain; charset=utf-8" },
       });
     }
@@ -612,32 +644,79 @@ Deno.serve(async (req: Request) => {
       await deleteSavedNdus();
       return json(req, { ok: true, saved: false });
     }
+    // Favoritos y actividad sincronizados en su cuenta (tabla cerrada,
+    // solo service role tras verificar la cuenta propietaria).
+    if (action === "prefs-get" || action === "prefs-set") {
+      const prefsUrl = (Deno.env.get("SUPABASE_URL") || "") + "/rest/v1/vorek_cloud_prefs";
+      if (action === "prefs-get") {
+        const r = await fetch(prefsUrl + "?owner_email=eq." + encodeURIComponent(OWNER_EMAIL) +
+          "&select=favorites,activity&limit=1",
+          { headers: serviceHeaders(), signal: AbortSignal.timeout(10000) });
+        if (!r.ok) return json(req, { favorites: [], activity: [] });
+        const rows = await r.json().catch(() => []);
+        return json(req, { favorites: rows?.[0]?.favorites || [], activity: rows?.[0]?.activity || [] });
+      }
+      const favorites = Array.isArray(body.favorites)
+        ? body.favorites.filter((x: Any) => Number.isFinite(Number(x))).slice(0, 5000) : [];
+      const activity = Array.isArray(body.activity)
+        ? body.activity.slice(0, 80).map((a: Any) => ({
+            txt: String(a?.txt || "").slice(0, 200), at: Number(a?.at) || Date.now(),
+          })) : [];
+      const r = await fetch(prefsUrl + "?on_conflict=owner_email", {
+        method: "POST",
+        headers: { ...serviceHeaders(), "Prefer": "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify({ owner_email: OWNER_EMAIL, favorites, activity,
+          updated_at: new Date().toISOString() }),
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!r.ok) {
+        console.error("vorek-cloud prefs-set failed", r.status);
+        return json(req, { error: "No se pudieron sincronizar tus favoritos" }, 502);
+      }
+      return json(req, { ok: true });
+    }
     let ndus = String(body.ndus || "").trim();
     const fromSaved = !ndus;
     if (!ndus) ndus = await loadSavedNdus();
     if (action === "connection-status") {
       if (!ndus) return json(req, { saved: false, valid: false });
       const tb0 = new TeraBox(ndus);
-      try {
-        const check = await tb0.checkLogin();
-        if (errnoOf(check) !== 0 && !tb0.accountId) {
-          const q0 = await tb0.quota().catch(() => null);
-          if (!q0 || errnoOf(q0) !== 0) return json(req, { saved: true, valid: false });
-        }
-        let name = "Cuenta TeraBox", vip = false;
+      const confirmedInvalid = (r: Any) => {
+        const e = errnoOf(r);
+        const raw = String(r?.errmsg || r?.msg || r?.error_msg || "");
+        return e === -6 || /not logged|login required|bduss|ndus.*(invalid|expired)/i.test(raw);
+      };
+      let lastErr: Any = null;
+      for (let attempt = 0; attempt < 3; attempt++) {
         try {
-          const info = await tb0.userInfo();
-          const rec = info?.records?.[0];
-          if (rec) { name = rec.uname || name; vip = (rec.vip_type || 0) > 0; }
-        } catch { /* nombre opcional */ }
-        const q = await tb0.quota().catch(() => null);
-        return json(req, {
-          saved: true, valid: true, user: { name, vip },
-          quota: q && errnoOf(q) === 0 ? { total: q.total, used: q.used } : null,
-        });
-      } catch {
-        return json(req, { saved: true, valid: false });
+          const check = await tb0.checkLogin();
+          if (errnoOf(check) === 0 || tb0.accountId) {
+            let name = "Cuenta TeraBox", vip = false;
+            try {
+              const info = await tb0.userInfo();
+              const rec = info?.records?.[0];
+              if (rec) { name = rec.uname || name; vip = (rec.vip_type || 0) > 0; }
+            } catch { /* nombre opcional */ }
+            const q = await tb0.quota().catch(() => null);
+            return json(req, { saved: true, valid: true, user: { name, vip },
+              quota: q && errnoOf(q) === 0 ? { total: q.total, used: q.used } : null });
+          }
+          const q0 = await tb0.quota().catch(() => null);
+          if (q0 && errnoOf(q0) === 0) {
+            return json(req, { saved: true, valid: true, user: { name: "Cuenta TeraBox", vip: false },
+              quota: { total: q0.total, used: q0.used } });
+          }
+          if (confirmedInvalid(check) && q0 && confirmedInvalid(q0)) {
+            return json(req, { saved: true, valid: false, confirmed: true });
+          }
+          lastErr = check;
+        } catch (e) { lastErr = e; }
+        await new Promise((r) => setTimeout(r, 700 * (attempt + 1)));
       }
+      // Error temporal/red: NO marcar caducada. Entra con la guardada y
+      // las vistas reintentan; solo se pide nueva si TeraBox confirma.
+      return json(req, { saved: true, valid: true, degraded: true,
+        user: { name: "Cuenta TeraBox", vip: false }, quota: null });
     }
     if (!ndus) {
       return json(req, { error: "Conecta tu cuenta de TeraBox primero", code: "session_expired" }, 401);
@@ -765,8 +844,21 @@ Deno.serve(async (req: Request) => {
         return json(req, { list: listFrom(r).filter((f: Any) => inRoot(f.path)), errno: errnoOf(r) });
       }
       case "trash-clear": {
-        // Vaciar la papelera de TeraBox tocaría archivos fuera de VOREK Cloud.
-        throw new Error("La papelera se limpia archivo por archivo para no tocar nada fuera de tu carpeta VorekCloud");
+        throw new Error("Usa eliminar para siempre por elemento: vaciar global tocaría archivos fuera de tu carpeta VorekCloud");
+      }
+      case "trash-restore":
+      case "trash-delete": {
+        const items = Array.isArray(body.items) ? body.items : [];
+        if (!items.length) throw new Error("Selecciona al menos un elemento de la papelera");
+        if (items.some((i: Any) => !i.path || !inRoot(i.path))) {
+          throw new Error("Solo se puede tocar lo de tu carpeta VorekCloud");
+        }
+        const ids = items.map((i: Any) => Number(i.fs_id)).filter(Boolean);
+        if (!ids.length) throw new Error("Esos elementos no traen identificador");
+        const r = action === "trash-restore" ? await tb.trashRestore(ids) : await tb.trashDelete(ids);
+        return json(req, assertOk(r, action === "trash-restore"
+          ? "TeraBox no permitió restaurar desde aquí. Ábrelo en terabox.com, Papelera, Restaurar."
+          : "TeraBox no permitió eliminar para siempre desde aquí. Ábrelo en terabox.com, Papelera."));
       }
       case "mkdir": {
         return json(req, assertOk(await tb.mkdir(scopePath(body.path)), "No se pudo crear la carpeta"));
@@ -776,7 +868,7 @@ Deno.serve(async (req: Request) => {
         if (!["rename", "move", "copy", "delete"].includes(op)) throw new Error("Operación no válida");
         const items = Array.isArray(body.items) ? body.items : [];
         if (!items.length) throw new Error("Selecciona al menos un archivo");
-        if (items.some((i: Any) => i.path && !inRoot(i.path))) {
+        if (items.some((i: Any) => !i.path || !inRoot(i.path))) {
           throw new Error("Ese archivo está fuera de tu carpeta VorekCloud y no se toca desde aquí");
         }
         let params: Any;
@@ -817,22 +909,51 @@ Deno.serve(async (req: Request) => {
         return json(req, { links });
       }
       case "thumbs": {
-        // Miniaturas por el puente: las URL de TeraBox a veces rechazan
-        // cargarse desde otro dominio. Solo hosts de TeraBox/Baidu.
+        // Miniaturas muy pequenas (url1) por el puente, con cache larga.
+        // Acepta URL directas y archivos por fs_id: si el listado no trajo
+        // miniatura, se busca en su carpeta dentro de /VorekCloud.
         const urls = (Array.isArray(body.urls) ? body.urls : []).slice(0, 80);
+        const wanted = (Array.isArray(body.files) ? body.files : []).slice(0, 80);
         const exp = Math.floor(Date.now() / 1000) + 12 * 3600;
         const out: Record<string, string> = {};
+        const byId: Record<string, string> = {};
+        const proxy = async (clean: string) => {
+          const parsed = new URL(clean);
+          if (parsed.protocol !== "https:" ||
+              !/(^|\.)(terabox\.com|baidupcs\.com|dubox\.com)$/i.test(parsed.hostname)) return "";
+          const token = await makeToken({ k: "thumb", ndus, u: parsed.toString(), exp });
+          return streamBase() + "?t=" + token;
+        };
         for (const u of urls) {
-          try {
-            const clean = urlString(u); if (!clean) continue;
-            const parsed = new URL(clean);
-            if (parsed.protocol !== "https:" ||
-                !/(^|\.)(terabox\.com|baidupcs\.com|dubox\.com)$/i.test(parsed.hostname)) continue;
-            const token = await makeToken({ k: "thumb", ndus, u: parsed.toString(), exp });
-            out[clean] = streamBase() + "?t=" + token;
-          } catch { /* URL inválida: se omite */ }
+          try { const clean = urlString(u); if (!clean) continue;
+            const pr = await proxy(clean); if (pr) out[clean] = pr;
+          } catch { /* URL invalida: se omite */ }
         }
-        return json(req, { urls: out });
+        if (wanted.length) {
+          const parents = new Map<string, Any[]>();
+          for (const f of wanted) {
+            const path = cleanPath(f?.path || "");
+            if (!inRoot(path) || path === ROOT) continue;
+            const parent = path.slice(0, path.lastIndexOf("/")) || ROOT;
+            if (!parents.has(parent)) parents.set(parent, []);
+            parents.get(parent)!.push(f);
+          }
+          for (const [parent, items] of parents) {
+            try {
+              const r = await tb.list(parent);
+              const found = new Map(listFrom(r).map((x: Any) => [Number(x.fs_id), x]));
+              for (const f of items) {
+                const item = found.get(Number(f.fs_id));
+                const clean = urlString(item?.thumbs?.url1) || urlString(item?.thumb) ||
+                  urlString(item?.thumbs?.url2) || urlString(item?.thumbs?.url3);
+                if (!clean) continue;
+                const pr = await proxy(clean).catch(() => "");
+                if (pr) byId[String(f.fs_id)] = pr;
+              }
+            } catch { /* el frontend usa respaldo */ }
+          }
+        }
+        return json(req, { urls: out, byId });
       }
       case "shares": {
         const r = await tb.shares();
