@@ -1,3 +1,7 @@
+VOREK Cloud web v1.7.0
+2026-12-28
+Lista completa de Frailin: vista Musica con reproductor y cola, deshacer Ctrl+Z (eliminar/mover/renombrar) con boton Deshacer, enlace compartido copiado con un toque, confirmaciones propias bonitas sin dialogo del navegador, favoritos y actividad sincronizados en su cuenta (tabla vorek_cloud_prefs cerrada, puente v13), movil con todas las secciones en «Mas», descargar varios con aviso de tamano, informacion de archivo completa, buscar instantaneo local mientras escribe, filtros fecha/tamano y orden tamano, arrastrar carpetas desde el PC conservando estructura, vista previa de codigo con colores, atajos con ayuda (?), video -10s/+10s/pantalla completa, foto zoom con rueda, subida con velocidad suavizada. Sin textos que presionen.
+
 VOREK Cloud web v1.6.4
 2026-12-28
 Fuera el subtitulo «Tu nube personal · carpeta VorekCloud» bajo el logo, claro y oscuro, sin hueco raro.
