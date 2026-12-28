@@ -767,10 +767,10 @@ async function gateConnect(err=""){
      ${err?`<div class="gate-err" style="display:block">${esc(err)}</div>`:""}
      <label>Sesión de TeraBox (ndus)<input id="ndusInput" type="password" autocomplete="off" placeholder="Pega tu ndus aquí" required></label>
      <label class="savecheck"><input type="checkbox" id="saveConn" checked>
-       <span>Guardar en mi cuenta<small>Queda cifrada en el servidor, asociada a tu cuenta VREK. La próxima vez entras directo sin pegar nada. Nunca se muestra ni vuelve a tu navegador.</small></span></label>
+       <span>Guardar en mi cuenta<small>La próxima vez entras directo.</small></span></label>
      <button class="btn" style="justify-content:center" id="connectBtn">Conectar mi nube</button>
    </form>
-   </form>`;
+   <button id="signOutBtn" style="color:var(--mut);font-weight:700;margin-top:16px">Cerrar sesión de VREK</button>`;
   $("#connectForm").onsubmit=async e=>{
     e.preventDefault();
     const btn=$("#connectBtn");btn.disabled=true;btn.innerHTML='<span class="spin"></span> Conectando…';
