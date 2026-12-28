@@ -1,0 +1,3 @@
+VOREK Cloud web v1.0.0
+2026-12-28
+cloud.vorek.lat: nube personal web sobre TeraBox, puente seguro Supabase, solo cuenta propietaria.
