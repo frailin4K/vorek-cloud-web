@@ -1,8 +1,9 @@
-VOREK Cloud web v1.5.5
+VOREK Cloud web v1.5.6
 2026-12-28
 Arreglo 401 al ver/descargar: el puente vorek-cloud se despliega con verify_jwt=false porque img/video/descarga no pueden mandar Authorization y la puerta de Supabase respondia 401 UNAUTHORIZED_NO_AUTH_HEADER antes de llegar al puente; el POST sigue exigiendo la cuenta propietaria y el GET solo acepta el enlace temporal cifrado. Frontend: sesion VREK refrescada antes de cada peticion y reintento una vez tras refrescar ante 401, respaldo de foto/texto con cabeceras. Arco Storage igual a la referencia Cloudo: arco azul grueso recorriendo la parte superior, resto gris muy claro, cifra real centrada, minimo visual elegante con poco uso. Miniaturas reales llenando la tarjeta con loader y respaldo, videos con miniatura/play/duracion si existe, iconos lindos de colores por tipo en cuadricula y lista. Nada de tarjetas vacias.
 
-v1.5.5: logo elegido por Frailin (VREK negro inclinado con nubecita azul integrada en la K) en columna izquierda, login/conectar y favicon, recortado limpio con fondo transparente y sin deformar.
-v1.5.5: arco Storage con proporcion honesta real (sin minimo visual que parecia 70% lleno), cifra centrada sin solape y porcentaje usado visible.
-v1.5.5: tipografia Nunito en toda la web, redondeada, tierna y profesional, titulos 800/900 y cuerpo legible, mismos tamanos de la referencia.
-v1.5.5: navegacion instantanea e inteligente con cache en memoria por seccion/carpeta, pintado al instante y refresco en segundo plano sin loader, precarga de secciones en reposo, peticiones iguales compartidas e invalidacion solo de lo afectado al subir/borrar/renombrar/mover/compartir.
+v1.5.6: logo elegido por Frailin (VREK negro inclinado con nubecita azul integrada en la K) en columna izquierda, login/conectar y favicon, recortado limpio con fondo transparente y sin deformar.
+v1.5.6: arco Storage con proporcion honesta real (sin minimo visual que parecia 70% lleno), cifra centrada sin solape y porcentaje usado visible.
+v1.5.6: tipografia Nunito en toda la web, redondeada, tierna y profesional, titulos 800/900 y cuerpo legible, mismos tamanos de la referencia.
+v1.5.6: navegacion instantanea e inteligente con cache en memoria por seccion/carpeta, pintado al instante y refresco en segundo plano sin loader, precarga de secciones en reposo, peticiones iguales compartidas e invalidacion solo de lo afectado al subir/borrar/renombrar/mover/compartir.
+v1.5.6: pantalla de carga inicial nueva en lenguaje Cloudo blanco/azul con logo elegido y loader Uiverse, y modo oscuro completo azulado con interruptor visible que recuerda la eleccion y respeta el sistema.
