@@ -32,7 +32,7 @@ input,select,textarea{font:inherit;color:var(--text);background:#fff;border:1px 
 input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 ::placeholder{color:var(--faint)}
 .glass{background:var(--surface);border:1px solid var(--stroke);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:14px;background:var(--accent);color:#fff;font-weight:700;font-size:14.5px;box-shadow:0 10px 22px rgba(47,123,255,.28)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:11px;background:var(--accent);color:#fff;font-weight:700;font-size:14.5px;box-shadow:0 10px 22px rgba(47,123,255,.28)}
 .btn:hover{background:var(--accent-dark)}
 .btn.ghost{background:var(--surface3);color:var(--text);box-shadow:none}
 .btn.ghost:hover{background:var(--stroke2)}
@@ -62,14 +62,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 
 /* ===== App Cloudo: contenedor blanco, izquierda / centro / Storage ===== */
 #app{display:none;height:100dvh;width:100vw}
-.layout{display:grid;grid-template-columns:238px minmax(0,1fr) 330px;width:100vw;height:100dvh;background:#fff;overflow:hidden}
-aside{height:100dvh;overflow-y:auto;padding:34px 0 24px;display:flex;flex-direction:column;border-right:1px solid var(--stroke);background:#fff}
-aside .brand{padding:0 34px 30px}
-aside .brand .word{font-size:23px;font-weight:800;color:var(--accent);letter-spacing:-.02em}
+.layout{display:grid;grid-template-columns:minmax(212px,16.6%) minmax(0,1fr) minmax(308px,28.6%);width:100vw;height:100dvh;background:#fff;overflow:hidden}
+aside{scrollbar-width:none;height:100dvh;overflow-y:auto;padding:44px 0 24px;display:flex;flex-direction:column;border-right:1px solid var(--stroke);background:#fff}
+aside .brand{padding:0 34px 38px;text-align:left}
+aside .brand .word{font-size:21px;font-weight:800;color:var(--accent);letter-spacing:-.02em}
 aside .brand span{display:block;color:var(--faint);font-size:12px;font-weight:700;margin-top:2px}
 aside .brand img{display:none}
 #nav{display:flex;flex-direction:column;gap:4px}
-.navitem{position:relative;display:flex;align-items:center;gap:14px;padding:12px 34px;color:var(--mut);font-size:15px;font-weight:600;text-align:left;width:100%}
+.navitem{position:relative;display:flex;align-items:center;gap:15px;padding:11px 34px;color:#9a9aad;font-size:14.5px;font-weight:600;text-align:left;width:100%}
 .navitem svg{flex:none}
 .navitem:hover{color:var(--text)}
 .navitem.on{color:var(--text);font-weight:800}
@@ -78,11 +78,11 @@ aside .brand img{display:none}
 .connbox .ric{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
 .connbox b{display:block;font-size:14px;line-height:1.4}
 .connbox p{color:var(--mut);font-size:12.5px;line-height:1.5;margin:5px 0 12px}
-main{padding:30px clamp(20px,3vw,42px) 60px;min-width:0;height:100dvh;overflow-y:auto}
-.topbar{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+main{scrollbar-width:none;padding:34px clamp(24px,2.6vw,44px) 60px;min-width:0;height:100dvh;overflow-y:auto}
+.topbar{display:flex;align-items:center;gap:18px;margin-bottom:26px}
 .topbar .titles{display:none}
 .search{flex:1;min-width:180px;position:relative}
-.search input{border-radius:16px;padding:15px 18px 15px 48px;background:#fff;font-size:15px}
+.search input{border-radius:11px;padding:12px 16px 12px 46px;background:#fff;font-size:14.5px;border-color:#e3e3ec;box-shadow:0 2px 10px rgba(90,90,140,.05)}
 .search svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:var(--faint)}
 #connChip{display:none}
 .avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#5b9bff,var(--accent));flex:none}
@@ -94,17 +94,17 @@ main{padding:30px clamp(20px,3vw,42px) 60px;min-width:0;height:100dvh;overflow-y
 .createmenu.open{display:grid}
 .createmenu button{display:flex;gap:11px;align-items:center;padding:12px 13px;border-radius:12px;font-weight:700;text-align:left}
 .createmenu button:hover{background:var(--surface2)}
-.countpills{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
-.countpill{display:flex;align-items:center;gap:9px;background:var(--surface2);border-radius:12px;padding:10px 16px 10px 10px;font-weight:700;font-size:13.5px;color:var(--text)}
+.countpills{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+.countpill{display:flex;align-items:center;gap:10px;background:#f7f7fa;border-radius:9px;padding:7px 18px 7px 9px;font-weight:700;font-size:13px;min-height:38px;color:var(--text)}
 .countpill .tic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 16px}
-.sec-head h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.sec-head h3{font-size:18px;font-weight:800;letter-spacing:-.01em}
 .sec-head button{color:var(--accent);font-weight:700;font-size:13.5px}
-.foldergrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:18px}
-.foldercard{position:relative;background:var(--surface2);border:1px solid transparent;border-radius:20px;padding:22px 20px 18px;cursor:pointer;text-align:left}
+.foldergrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.foldercard{position:relative;background:#f7f7fa;border:1px solid transparent;border-radius:15px;padding:20px 20px 18px;min-height:122px;cursor:pointer;text-align:left}
 .foldercard:hover{background:#eef4ff;transform:translateY(-2px)}
 .foldercard.sel{border-color:var(--accent);background:var(--accent-soft)}
-.foldercard .fic{color:#7db1ff;margin-bottom:26px}
+.foldercard .fic{color:#7db1ff;margin-bottom:22px}
 .foldercard .dots{position:absolute;top:16px;right:14px;color:var(--faint);font-weight:800}
 .foldercard .name{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .foldercard .meta{color:var(--mut);font-size:12.5px;margin-top:3px}
@@ -113,7 +113,7 @@ main{padding:30px clamp(20px,3vw,42px) 60px;min-width:0;height:100dvh;overflow-y
 .ftable{width:100%}
 .ftable .thead,.ftable .trow{display:grid;grid-template-columns:minmax(0,1fr) 96px 150px 110px 36px;gap:14px;align-items:center}
 .ftable .thead{color:var(--mut);font-size:13.5px;font-weight:700;padding:6px 8px 12px}
-.ftable .trow{padding:13px 8px;border-top:1px solid var(--stroke);cursor:pointer;border-radius:12px}
+.ftable .trow{padding:11px 8px;border-top:1px solid var(--stroke);cursor:pointer;border-radius:12px}
 .ftable .trow:hover{background:var(--surface2)}
 .ftable .trow.sel{background:var(--accent-soft)}
 .ftable .fname{display:flex;align-items:center;gap:13px;min-width:0;font-weight:700;font-size:14.5px}
@@ -134,7 +134,7 @@ main{padding:30px clamp(20px,3vw,42px) 60px;min-width:0;height:100dvh;overflow-y
 .seg button{padding:7px 14px;border-radius:999px;color:var(--mut);font-weight:700;font-size:13px}
 .seg button.on{background:var(--accent);color:#fff}
 select.sort{width:auto;border-radius:999px;padding:9px 14px;font-weight:700;font-size:13.5px;background:var(--surface2);border:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .file{position:relative;background:var(--surface2);border:1px solid transparent;border-radius:20px;padding:22px 18px 18px;cursor:pointer;text-align:left}
 .file:hover{background:#eef4ff;transform:translateY(-2px)}
 .file.sel{border-color:var(--accent);background:var(--accent-soft)}
@@ -163,12 +163,12 @@ select.sort{width:auto;border-radius:999px;padding:9px 14px;font-weight:700;font
 .skel i{display:block;height:150px;border-radius:20px;background:linear-gradient(100deg,var(--surface2) 40%,#fff 50%,var(--surface2) 60%);background-size:200% 100%;animation:sk 1.2s infinite}
 @keyframes sk{to{background-position:-200% 0}}
 /* Panel derecho Storage, como la referencia */
-.rightpanel{border-left:1px solid var(--stroke);padding:30px 30px 26px;min-width:0;background:#fff;height:100dvh;overflow-y:auto}
+.rightpanel{scrollbar-width:none;border-left:1px solid var(--stroke);padding:32px clamp(24px,2.4vw,42px) 26px;min-width:0;background:#fff;height:100dvh;overflow-y:auto}
 .rightpanel .rhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .rightpanel h3{font-size:19px;font-weight:800;margin:14px 0 6px}
 .arcwrap{text-align:center;padding:8px 0 4px}
-.arcwrap .big{font-size:32px;font-weight:800;color:var(--accent);margin-top:-66px;position:relative}
-.arcwrap .s{color:var(--mut);font-size:13px;margin-bottom:16px}
+.arcwrap .big{font-size:34px;font-weight:800;color:var(--accent);margin-top:-74px;position:relative}
+.arcwrap .s{color:var(--mut);font-size:13px;margin:4px 0 20px}
 .breakrow{display:flex;align-items:center;gap:14px;padding:13px 2px;width:100%;text-align:left;border-radius:14px}
 .breakrow:hover{background:var(--surface2)}
 .breakrow .tic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
@@ -221,9 +221,21 @@ select.sort{width:auto;border-radius:999px;padding:9px 14px;font-weight:700;font
 #dropveil.show{display:grid}
 #dropveil div{border:3px dashed var(--accent);border-radius:28px;padding:52px 64px;font-size:23px;font-weight:800;color:var(--accent-dark);text-align:center;background:#fff}
 #mobilebar{display:none}
-.spin{width:18px;height:18px;border-radius:50%;border:3px solid var(--stroke2);border-top-color:var(--accent);animation:sp .7s linear infinite;display:inline-block;vertical-align:-3px}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid #dbeafe;border-top-color:var(--accent);border-right-color:#93c5fd;animation:sp .7s linear infinite;display:inline-block;vertical-align:-3px}
+.uv-dots{display:inline-flex;gap:7px;align-items:center;vertical-align:middle}
+.uv-dots i{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:uvbounce .9s ease-in-out infinite}
+.uv-dots i:nth-child(2){background:#60a5fa;animation-delay:.15s}
+.uv-dots i:nth-child(3){background:#bfdbfe;animation-delay:.3s}
+@keyframes uvbounce{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-8px);opacity:1}}
+.uv-ring{width:54px;height:54px;border-radius:50%;border:6px solid #dbeafe;border-top-color:var(--accent);border-right-color:#93c5fd;animation:sp .8s linear infinite;margin:0 auto}
+.uv-bars{display:inline-flex;gap:4px;align-items:flex-end;height:22px;vertical-align:middle}
+.uv-bars i{width:5px;border-radius:99px;background:var(--accent);animation:uvbar .8s ease-in-out infinite}
+.uv-bars i:nth-child(2){background:#60a5fa;animation-delay:.12s}.uv-bars i:nth-child(3){background:#93c5fa;animation-delay:.24s}.uv-bars i:nth-child(4){background:#bfdbfe;animation-delay:.36s}
+@keyframes uvbar{0%,100%{height:8px}50%{height:22px}}
+.loadbox{padding:44px 24px;text-align:center;color:var(--mut);border-radius:16px;background:#f7f7fa}
+.loadbox b{display:block;color:var(--text);font-size:16px;margin:16px 0 4px}
 @keyframes sp{to{transform:rotate(360deg)}}
-@media(max-width:1240px){.layout{grid-template-columns:220px minmax(0,1fr)}.rightpanel{display:none}}
+@media(max-width:1240px){.layout{grid-template-columns:220px minmax(0,1fr)}.rightpanel{display:none}.foldergrid,.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
 @media(max-width:860px){
   #app{padding:0}
   .layout{grid-template-columns:1fr;height:100dvh}
@@ -562,12 +574,29 @@ async function disconnectSaved(){
 function enterApp(){
   $("#gate").style.display="none";$("#app").style.display="block";
   $("#avatarBox").textContent=(me?.email||"F")[0].toUpperCase();
-  renderNav();renderStorage();refreshQuota();loadStats();
+  renderNav();renderStorage();refreshQuota();loadStats();refreshRecent();
   if(returnCtx){
     const ctx=returnCtx;returnCtx=null;dir=ctx.dir||"/";
     if(ctx.q){$("#searchInput").value=ctx.q;$("#searchInput").dispatchEvent(new Event("input"))}
     else go(ctx.view&&ctx.view!=="buscar"?ctx.view:"archivos");
   }else go("inicio");
+}
+async function refreshRecent(){
+  const rr=$("#rightRecent");if(!rr)return;
+  if(demo){rr.innerHTML=[...demoFiles].sort((a,b)=>b.server_mtime-a.server_mtime).slice(0,6).map(f=>recentRow(f)).join("");return}
+  rr.innerHTML=`<p style="color:var(--faint);font-size:13px"><span class="uv-dots"><i></i><i></i><i></i></span> Cargando recientes…</p>`;
+  try{
+    const list=(await api("recent")).list||[];
+    rr.innerHTML=list.length?list.slice(0,6).map(f=>recentRow(f)).join("")
+      :`<p style="color:var(--faint);font-size:13px">Sin recientes todavía.</p>`;
+    hydrateThumbs();
+  }catch{rr.innerHTML=`<p style="color:var(--faint);font-size:13px">No se pudieron cargar los recientes. <button style="color:var(--accent);font-weight:700" onclick="refreshRecent()">Reintentar</button></p>`}
+}
+function recentRow(f){
+  return `<button class="rrow" onclick="fileOpen(${f.fs_id})">
+    ${f.isdir?`<span class="ric">${ico("folder",18)}</span>`:typeIcon(f,18)}
+    <span class="grow"><span class="name">${esc(f.server_filename)}</span>
+    <span class="meta" style="display:block">${f.isdir?"Carpeta":fmtBytes(f.size)} · ${fmtDate(f.server_mtime)}</span></span></button>`;
 }
 async function loadStats(){
   if(demo){
@@ -600,10 +629,10 @@ function renderStorage(){
   const R=84,C=Math.PI*R,fill=C*Math.min(1,total?used/total:0);
   const rs=$("#rightStorage");
   if(rs)rs.innerHTML=`<div class="arcwrap">
-    <svg width="220" height="128" viewBox="0 0 220 128" role="img" aria-label="Almacenamiento usado">
+    <svg width="248" height="140" viewBox="0 0 220 128" role="img" aria-label="Almacenamiento usado">
       <path d="M 26 118 A 84 84 0 0 1 194 118" fill="none" stroke="#eef0f6" stroke-width="20" stroke-linecap="round"/>
-      <path d="M 26 118 A 84 84 0 0 1 194 118" fill="none" stroke="#2f7bff" stroke-width="20" stroke-linecap="round"
-        stroke-dasharray="${fill.toFixed(1)} ${C.toFixed(1)}"/>
+      <path d="M 26 118 A 84 84 0 0 1 194 118" fill="none" stroke="#2f7bff" stroke-width="21"
+        stroke-dasharray="${(used>0?Math.max(fill,14):0).toFixed(1)} ${C.toFixed(1)}" stroke-linecap="${pct<1.5?"butt":"round"}"/>
     </svg>
     <div class="big">${fmtBytes(used)}</div>
     <div class="s">Usados de ${fmtBytes(total)} · ${fmtBytes(Math.max(total-used,0))} disponibles${demo?" · datos de demo":""}</div>
@@ -614,8 +643,8 @@ function renderStorage(){
     return `<button class="breakrow" onclick="go('${m.view}')">
       <span class="tic" style="background:${m.bg};color:${m.fg}">${ico(m.icon,20)}</span>
       <span class="grow"><span class="name">${m.label}</span>
-      <span class="meta" style="display:block">${st?st.count.toLocaleString("es")+" archivos":"Calculando…"}</span></span>
-      <span class="gb">${st?fmtBytes(st.size):"—"}</span></button>`;
+      <span class="meta" style="display:block">${st?st.count.toLocaleString("es")+" archivos":'<span class="uv-dots"><i></i><i></i><i></i></span> Calculando' }</span></span>
+      <span class="gb">${st?fmtBytes(st.size):'<span class="uv-bars"><i></i><i></i><i></i><i></i></span>'}</span></button>`;
   }).join("");
 }
 async function refreshQuota(){
@@ -661,7 +690,7 @@ async function loadView(){
     v.innerHTML=`<div class="empty"><b>No se pudo cargar</b>${esc(e.message)}<br><br><button class="btn ghost small" onclick="loadView()">Reintentar</button></div>`;
   }
 }
-const loadingHtml=()=>`<div class="skel" aria-label="Cargando tu nube"><i></i><i></i><i></i><i></i></div><p style="color:var(--mut);text-align:center;margin-top:16px"><span class="spin"></span> Cargando tu nube…</p>`;
+const loadingHtml=()=>`<div class="loadbox" aria-label="Cargando tu nube"><div class="uv-ring"></div><b>Cargando tu nube…</b><span class="uv-dots"><i></i><i></i><i></i></span></div><div class="skel" style="margin-top:18px"><i></i><i></i><i></i><i></i></div>`;
 
 /* ===== Archivos ===== */
 function fileIcon(f){
@@ -681,6 +710,10 @@ function thumbHtml(f,big=true){
     const cached=thumbCache.get(t);
     return `<img ${cached?`src="${esc(cached)}"`:""} data-thumb="${esc(t)}" alt="" loading="lazy" onerror="this.remove()">`;
   }
+  if(!f.isdir&&!demo&&typeOf(f)==="fotos"){
+    const cached=thumbCache.get("file:"+f.fs_id);
+    return `<img ${cached?`src="${esc(cached)}"`:""} data-thumbfile="${f.fs_id}" data-thumbname="${esc(f.server_filename)}" alt="" loading="lazy" onerror="this.remove()">`;
+  }
   return fileIcon(f);
 }
 let thumbObserver=null,thumbQueue=new Set(),thumbTimer=null;
@@ -692,7 +725,7 @@ function hydrateThumbs(){
       clearTimeout(thumbTimer);thumbTimer=setTimeout(flushThumbs,60);
     },{rootMargin:"300px"});
   }
-  document.querySelectorAll("img[data-thumb]").forEach(i=>{if(!i.src)thumbObserver.observe(i)});
+  document.querySelectorAll("img[data-thumb],img[data-thumbfile]").forEach(i=>{if(!i.src)thumbObserver.observe(i)});
 }
 async function flushThumbs(){
   const imgs=[...thumbQueue].filter(i=>i.isConnected&&!i.src);thumbQueue.clear();
@@ -706,7 +739,15 @@ async function flushThumbs(){
   }catch{/* sin miniaturas se quedan los iconos */}
   for(const img of imgs){
     const proxy=urlString(thumbCache.get(img.dataset.thumb));
-    if(proxy)img.src=proxy;else img.remove();
+    if(proxy)img.src=proxy;
+    else if(img.dataset.thumbfile){
+      try{
+        const r=await api("download",{items:[{fs_id:Number(img.dataset.thumbfile),name:img.dataset.thumbname||"foto"}]});
+        const u=urlString(r.links?.[0]?.url);
+        if(u){thumbCache.set("file:"+img.dataset.thumbfile,u);img.src=u}else img.remove();
+      }catch{img.remove()}
+    }
+    else img.remove();
   }
   if(imgs.length>80)hydrateThumbs();
 }
@@ -1086,7 +1127,7 @@ async function renderHome(){
     const st=stats?.[k];
     return `<button class="countpill" onclick="go('${m.view}')">
       <span class="tic" style="background:${m.bg};color:${m.fg}">${ico(m.icon,17)}</span>
-      ${st?st.count.toLocaleString("es")+" archivos":"…"}</button>`;
+      ${st?st.count.toLocaleString("es")+" archivos":'<span class="uv-dots"><i></i><i></i><i></i></span>'}</button>`;
   }).join("");
   v.innerHTML=`<div class="countpills">${pills}</div>
    <div class="sec-head" style="margin-top:0"><h3>Folders</h3><button onclick="go('archivos')">Ver todo</button></div>
@@ -1095,10 +1136,10 @@ async function renderHome(){
    <div id="homeRecent">${loadingHtml()}</div>`;
   try{
     const [rootList,recentList]=demo
-      ? [demoFiles,[...demoFiles].sort((a,b)=>b.server_mtime-a.server_mtime)]
+      ? [demoFiles,demoFiles.filter(f=>!f.isdir).sort((a,b)=>b.server_mtime-a.server_mtime)]
       : await Promise.all([
           api("list",{dir:"/"}).then(r=>r.list||[]).catch(()=>[]),
-          api("recent").then(r=>r.list||[])]).then(([a,b])=>[a,b]);
+          api("recent").then(r=>(r.list||[]).filter(f=>!f.isdir))]).then(([a,b])=>[a,b]);
     const folders=rootList.filter(f=>f.isdir);
     files=[...folders,...recentList.filter(f=>!folders.some(x=>x.fs_id===f.fs_id))];
     const hf=$("#homeFolders");if(!hf)return;
@@ -1106,12 +1147,7 @@ async function renderHome(){
       ? `<div class="foldergrid">${folders.slice(0,8).map(fileCard).join("")}</div>`
       : `<div class="empty"><b>Sin carpetas todavía</b>Crea la primera con «Crear nuevo».</div>`;
     const rr=$("#rightRecent");
-    if(rr)rr.innerHTML=recentList.length?recentList.slice(0,6).map(f=>`
-      <button class="rrow" onclick="fileOpen(${f.fs_id})">
-        ${f.isdir?`<span class="ric">${ico("folder",18)}</span>`:typeIcon(f,18)}
-        <span class="grow"><span class="name">${esc(f.server_filename)}</span>
-        <span class="meta" style="display:block">${f.isdir?"Carpeta":fmtBytes(f.size)} · ${fmtDate(f.server_mtime)}</span></span>
-      </button>`).join(""):`<p style="color:var(--faint);font-size:13px">Sin recientes todavía.</p>`;
+    if(rr)rr.innerHTML=recentList.length?recentList.slice(0,6).map(f=>recentRow(f)).join(""):`<p style="color:var(--faint);font-size:13px">Sin recientes todavía.</p>`;
     $("#homeRecent").innerHTML=recentList.length
       ? `<div class="ftable"><div class="thead"><span>Nombre ↑</span><span>Tamaño</span><span class="hide-m">Modificado</span><span class="hide-m">Miembros</span><span></span></div>${recentList.slice(0,10).map(fileRow).join("")}</div>`
       : `<div class="empty"><b>Sin archivos todavía</b>Sube tu primer archivo y aparecerá aquí.<br><br><button class="btn small" onclick="document.querySelector('#filePicker').click()">Subir archivos</button></div>`;
