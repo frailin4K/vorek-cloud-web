@@ -1,3 +1,7 @@
+VOREK Cloud web v1.8.9
+2026-12-28
+Recuperacion de contrasena por nuestro proveedor Resend (remitente VREK soporte@auth.authentic.lat) con enlace a cloud.vorek.lat, y captura del hash type=recovery antes de crear el cliente de Supabase para que abra la pantalla de contrasena nueva y no mande a la web.
+
 VOREK Cloud web v1.8.8
 2026-12-28
 frailin@vorek.lat tambien entra como admin (puente acepta su cuenta y la del Gmail propietario, misma conexion guardada) y pantalla para poner contrasena nueva desde el enlace de recuperacion enviado a su buzon.
