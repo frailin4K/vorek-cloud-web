@@ -607,6 +607,10 @@ aside .brand img{height:40px}
 .audioplayer .avol{display:flex;align-items:center;gap:9px;margin-top:16px;color:var(--mut)}
 .audioplayer .avol input{flex:0 1 150px}
 @media(max-width:560px){.audioplayer{padding:24px 18px 20px}.audioplayer .arow{gap:10px}.audioplayer .aplay{flex-basis:52px;width:52px;height:52px}.audioplayer .avol input{flex:1}}
+
+/* v1.8.7 arco limpio: pista visible en claro y oscuro */
+:root{--arc-track:#dbe7f5}
+html[data-theme="dark"]{--arc-track:#3a3a48}
 </style>
 </head>
 <body>
@@ -1136,13 +1140,13 @@ function renderStorage(){
   const total=quota?.total||1099511627776, used=quota?.used||0;
   const pct=Math.min(100,total?used/total*100:0);
   const R=84,C=Math.PI*R;
-  /* Proporcion HONESTA real: 264 MB de 1 TB es ~0,03%. Con tan poco uso,
-     un extremo redondo se ve como un punto suelto; por eso el tramo
-     minimo va integrado al inicio del arco con extremo recto. Cuando el
-     uso crece, el extremo vuelve a ser redondo. El % en texto es real. */
+  /* Proporcion HONESTA real: 264 MB de 1 TB es ~0,03%. El tramo minimo
+     lleva el mismo extremo redondo y el mismo grosor que la pista, asi
+     su tapa queda alineada con el arranque del arco: se ve integrado,
+     sin rayita ni punto suelto. El % en texto es el real. */
   const rawFill=C*Math.min(1,pct/100);
-  const fill=used>0?Math.max(rawFill,5):0;
-  const fillCap=rawFill<18?"butt":"round";
+  const fill=used>0?Math.max(rawFill,10):0;
+  const fillCap="round";
   const pctTxt=(pct<0.1?pct.toFixed(2):pct<10?pct.toFixed(1):Math.round(pct)).toString().replace(".",",");
   const rs=$("#rightStorage");
   if(rs)rs.innerHTML=`<div class="arcwrap">
