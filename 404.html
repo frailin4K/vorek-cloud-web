@@ -701,6 +701,9 @@ html[data-theme="dark"]{--arc-track:#3a3a48}
 "use strict";
 const SUPABASE_URL="https://awkmefvkzsaencazhpyt.supabase.co";
 const SUPABASE_KEY="sb_publishable_sqCjpLESYpINPiy6aQOkDg_3I-dgRCl";
+/* Capturar recovery ANTES de crear el cliente: supabase-js procesa el hash
+   de la URL al arrancar y lo limpia; si se revisa después, se pierde. */
+const RECOVERY_HASH=/[#&]type=recovery(?:&|$)/.test(location.hash);
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"vorek-cloud-auth"}});
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -2298,7 +2301,12 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch
     const v=params.get("view");if(v&&TITLES[v])go(v);
     return;
   }
-  if(/type=recovery/.test(location.hash)){await sb.auth.getSession();gateRecovery();return}
+  if(RECOVERY_HASH){
+    const {data}=await sb.auth.getSession();
+    if(data?.session?.user){me=data.session.user;gateRecovery()}
+    else gateLogin("Ese enlace ya venció o ya se usó. Pide uno nuevo y ábrelo desde tu correo.");
+    return;
+  }
   const {data}=await sb.auth.getSession();
   if(data?.session?.user){me=data.session.user;gateConnect()}
   else gateLogin();
