@@ -230,6 +230,20 @@ const SUPABASE_KEY="sb_publishable_sqCjpLESYpINPiy6aQOkDg_3I-dgRCl";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"vorek-cloud-auth"}});
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* Solo URLs de texto http(s): si algo llega como objeto, se extrae su campo
+   url/dlink o se descarta. Nunca debe verse "[object Object]" en pantalla. */
+const urlString=(v,d=0)=>{
+  if(d>4||v==null)return "";
+  if(typeof v==="string"){const t=v.trim();return /^https?:\/\//i.test(t)?t:(t.startsWith("//")?"https:"+t:"")}
+  if(Array.isArray(v)){for(const x of v){const u=urlString(x,d+1);if(u)return u}return ""}
+  if(typeof v==="object"){
+    for(const k of ["url","dlink","download_url","href","link","src"]){const u=urlString(v[k],d+1);if(u)return u}
+    for(const x of Object.values(v)){const u=urlString(x,d+1);if(u)return u}
+  }
+  return "";
+};
+const cleanMsg=m=>/\[object Object\]|Invalid URL/i.test(String(m||""))
+  ? "No se pudo preparar el enlace del archivo. Inténtalo otra vez." : String(m||"");
 const fmtBytes=b=>{b=Number(b||0);if(b<1024)return b+" B";if(b<1048576)return (b/1024).toFixed(0)+" KB";if(b<1073741824)return (b/1048576).toFixed(1)+" MB";if(b<1099511627776)return (b/1073741824).toFixed(2)+" GB";return (b/1099511627776).toFixed(2)+" TB"};
 const fmtDate=ts=>{if(!ts)return"—";const d=new Date(ts*1000);return isNaN(d)?"—":d.toLocaleDateString("es-DO",{day:"numeric",month:"short",year:"numeric"})};
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),4200)}
@@ -292,8 +306,8 @@ async function api(action,extra={}){
     ({data,error}=await Promise.race([sb.functions.invoke("vorek-cloud",{body:{action,ndus,...extra}}),timeout]));
   }finally{clearTimeout(timer)}
   if(error){
-    let msg=error.message||"Error de conexión",code="";
-    try{const j=await error.context.json();if(j?.error)msg=j.error;code=j?.code||""}catch{}
+    let msg=cleanMsg(error.message)||"Error de conexión",code="";
+    try{const j=await error.context.json();if(j?.error)msg=cleanMsg(j.error);code=j?.code||""}catch{}
     const e=new Error(msg);e.code=code;
     if(code==="session_expired"&&action!=="connect"&&!reconnecting){
       reconnecting=true;ndus="";
@@ -301,7 +315,7 @@ async function api(action,extra={}){
     }
     throw e;
   }
-  if(data?.error) throw new Error(data.error);
+  if(data?.error) throw new Error(cleanMsg(data.error));
   return data;
 }
 async function apiChunk(form){
@@ -454,7 +468,7 @@ function fileIcon(f){
 }
 const thumbCache=new Map();
 function thumbHtml(f,big=true){
-  const t=f.thumbs?.url3||f.thumbs?.url2||f.thumbs?.url1||f.thumb||"";
+  const t=urlString(f.thumbs?.url3)||urlString(f.thumbs?.url2)||urlString(f.thumbs?.url1)||urlString(f.thumb);
   if(t&&!f.isdir&&!demo){
     const cached=thumbCache.get(t);
     return `<img ${cached?`src="${esc(cached)}"`:""} data-thumb="${esc(t)}" alt="" loading="lazy" onerror="this.remove()">`;
@@ -469,11 +483,11 @@ async function hydrateThumbs(){
   try{
     if(urls.length){
       const r=await api("thumbs",{urls});
-      for(const [orig,proxy] of Object.entries(r.urls||{}))thumbCache.set(orig,proxy);
+      for(const [orig,proxy] of Object.entries(r.urls||{})){const u=urlString(proxy);if(u)thumbCache.set(orig,u)}
     }
   }catch{/* sin miniaturas se quedan los iconos */}
   for(const img of imgs){
-    const proxy=thumbCache.get(img.dataset.thumb);
+    const proxy=urlString(thumbCache.get(img.dataset.thumb));
     if(proxy)img.src=proxy;else img.remove();
   }
 }
@@ -570,13 +584,15 @@ async function downloadSelected(){
   try{
     toast(items.length>1?"Preparando "+items.length+" descargas…":"Preparando descarga…");
     const r=await api("download",{items:items.map(f=>({fs_id:f.fs_id,name:f.server_filename}))});
-    for(const [i,link] of r.links.entries()){
+    const links=(Array.isArray(r.links)?r.links:[]).map(l=>urlString(l?.download_url)||urlString(l?.url)).filter(Boolean);
+    if(!links.length)throw new Error("El puente no devolvió un enlace válido para descargar. Inténtalo otra vez.");
+    for(const [i,href] of links.entries()){
       if(i)await new Promise(res=>setTimeout(res,700));
       const a=document.createElement("a");
-      a.href=link.download_url;a.rel="noopener";
+      a.href=href;a.rel="noopener";
       document.body.appendChild(a);a.click();a.remove();
     }
-    toast(items.length>1
+    toast(links.length>1
       ? "Descargas en marcha ⬇️ Si el navegador pide permiso para varias, acéptalo"
       : "Descarga en marcha ⬇️");
   }catch(e){toast(e.message)}
@@ -646,8 +662,8 @@ function shareModal(){
     const btn=$("#mGo");btn.disabled=true;
     try{
       const r=await api("share",{ids:items.map(f=>f.fs_id),pass:$("#mPass").value.trim(),period:+$("#mPeriod").value});
-      $("#shareOut").innerHTML=r.link
-        ? `<label>Tu enlace<input readonly value="${esc(r.link)}" onclick="this.select()"></label>
+      $("#shareOut").innerHTML=urlString(r.link)
+        ? `<label>Tu enlace<input readonly value="${esc(urlString(r.link))}" onclick="this.select()"></label>
            ${r.pass?`<p class="hint" style="margin:8px 0 0">Clave: <b>${esc(r.pass)}</b></p>`:""}`
         : `<p class="hint">Enlace creado; míralo en Compartidos.</p>`;
       toast("Enlace creado 🔗");
@@ -675,7 +691,7 @@ const PREVIEW_AUDIO=["mp3","wav","ogg","m4a","flac","aac","opus"];
 const PREVIEW_TEXT=["txt","md","log","json","csv","xml","html","css","js","ts"];
 function previewError(f,msg){
   $("#previewBody").innerHTML=`<div style="text-align:center;color:var(--mut);line-height:1.6">
-    ${fileIcon(f)}<br><br>${esc(msg)}<br><br>
+    ${fileIcon(f)}<br><br>${esc(cleanMsg(msg))}<br><br>
     <button class="btn ghost small" onclick="previewFile(previewFileNow,true)">Reintentar</button>
     <button class="btn small" onclick="downloadPreview()">Descargar</button></div>`;
 }
@@ -693,7 +709,9 @@ async function previewFile(f,keepList=false){
   updatePreviewNav();
   try{
     const r=await api("download",{items:[{fs_id:f.fs_id,name:f.server_filename}]});
-    const link=r.links[0];
+    const raw=(Array.isArray(r.links)?r.links:[])[0]||{};
+    const link={url:urlString(raw.url),download_url:urlString(raw.download_url)||urlString(raw.url)};
+    if(!link.url)throw new Error("El puente no devolvió un enlace válido para ver este archivo. Pulsa Reintentar.");
     previewLink=link.download_url;
     const ext=(f.server_filename.split(".").pop()||"").toLowerCase();
     const body=$("#previewBody");
@@ -722,7 +740,7 @@ async function previewFile(f,keepList=false){
         Puedes descargarlo con el botón de arriba.</div>`;
     }
   }catch(e){
-    previewError(f,e.message);
+    previewError(f,cleanMsg(e.message));
   }
 }
 function updatePreviewNav(){
@@ -737,9 +755,10 @@ function previewStep(d){
   previewFile(previewList[n],true);
 }
 function downloadPreview(){
-  if(!previewLink)return toast("Espera a que cargue la vista previa");
+  const href=urlString(previewLink);
+  if(!href)return toast("Espera a que cargue la vista previa");
   const a=document.createElement("a");
-  a.href=previewLink;a.rel="noopener";
+  a.href=href;a.rel="noopener";
   document.body.appendChild(a);a.click();a.remove();
   toast("Descarga en marcha ⬇️");
 }
