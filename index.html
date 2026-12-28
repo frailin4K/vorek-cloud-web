@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VOREK Cloud — cloud.vorek.lat</title>
 <meta name="description" content="Tu nube personal VOREK: tus archivos, en tu cuenta, desde cualquier navegador.">
-<link rel="icon" href="/assets/favicon-cloud.png">
+<link rel="icon" href="/assets/favicon-cloud.png?v=1.5.2">
 <meta name="theme-color" content="#eceaf5">
 <style>
 :root{
@@ -278,7 +278,7 @@ select.sort{width:auto;border-radius:999px;padding:9px 14px;font-weight:700;font
 <div id="app">
   <div class="layout">
     <aside>
-      <div class="brand"><img src="/assets/logo-cloud.png" alt="VOREK Cloud"><span>Tu nube personal · carpeta VorekCloud</span></div>
+      <div class="brand"><img src="/assets/logo-cloud.png?v=1.5.2" alt="VOREK Cloud"><span>Tu nube personal · carpeta VorekCloud</span></div>
       <nav id="nav"></nav>
       <div class="connbox" id="connBox"></div>
     </aside>
@@ -546,7 +546,7 @@ async function apiChunk(form,onProgress,signal,attempt=0){
 function gateLogin(err=""){
   $("#gate").style.display="grid";$("#app").style.display="none";
   $("#gateCard").innerHTML=`
-   <img class="logo" src="/assets/logo-cloud.png" alt="VOREK">
+   <img class="logo" src="/assets/logo-cloud.png?v=1.5.2" alt="VOREK">
    <h1>VOREK Cloud</h1>
    <p class="sub">Tu nube personal. Entra con tu cuenta de VREK para abrirla.</p>
    <form id="loginForm">
@@ -571,7 +571,7 @@ function gateLogin(err=""){
 async function gateConnect(err=""){
   $("#gate").style.display="grid";$("#app").style.display="none";
   if(!err&&!demo){
-    $("#gateCard").innerHTML=`<img class="logo" src="/assets/logo-cloud.png" alt="VOREK">
+    $("#gateCard").innerHTML=`<img class="logo" src="/assets/logo-cloud.png?v=1.5.2" alt="VOREK">
       <h1>VOREK Cloud</h1><p class="sub"><span class="spin"></span><br><br>Buscando tu conexión guardada…</p>`;
     try{
       const r=await api("connection-status");
@@ -584,7 +584,7 @@ async function gateConnect(err=""){
     }catch{/* sin guardada o puente caído: se pide pegar */ }
   }
   $("#gateCard").innerHTML=`
-   <img class="logo" src="/assets/logo-cloud.png" alt="VOREK">
+   <img class="logo" src="/assets/logo-cloud.png?v=1.5.2" alt="VOREK">
    <h1>Conecta tu TeraBox</h1>
    <p class="sub">Tus archivos viven en tu cuenta de TeraBox de 1 TB.<br>Conéctala una vez y queda guardada en tu cuenta.</p>
    <div class="steps">
