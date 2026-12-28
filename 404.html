@@ -54,7 +54,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 
 /* ===== Login / conectar ===== */
 #gate{min-height:100vh;display:grid;place-items:center;padding:22px}
-.gate-card{width:min(460px,100%);padding:40px 36px;text-align:center;border-radius:28px;box-shadow:var(--shadow)}
+.gate-card{width:min(440px,100%);padding:42px 38px;text-align:center;border-radius:28px;box-shadow:var(--shadow);background:var(--surface)}
 .gate-card img.logo{height:38px;margin-bottom:14px}
 .gate-card h1{font-size:27px;letter-spacing:-.02em;font-weight:800;color:var(--accent)}
 .gate-card .sub{color:var(--mut);margin:8px 0 22px;font-size:14.5px;line-height:1.55}
@@ -714,12 +714,12 @@ function gateLogin(err=""){
   $("#gateCard").innerHTML=`
    <img class="logo" src="/assets/logo-cloud.png?v=1.6.0" alt="VOREK">
    <h1>VOREK Cloud</h1>
-   <p class="sub">Tu nube personal. Entra con tu cuenta de VREK para abrirla.</p>
+   <p class="sub">Entra con tu correo y contraseña.</p>
    <form id="loginForm">
      ${err?`<div class="gate-err" style="display:block">${esc(err)}</div>`:""}
      <label>Correo<input id="loginEmail" type="email" autocomplete="username" placeholder="tu@correo.com" required value="${esc(localStorage.getItem('vorek-cloud-email')||'')}"></label>
-     <label>Contraseña<input id="loginPass" type="password" autocomplete="current-password" placeholder="Tu contraseña de VREK" required></label>
-     <button class="btn" style="justify-content:center" id="loginBtn">Entrar a mi nube</button>
+     <label>Contraseña<input id="loginPass" type="password" autocomplete="current-password" placeholder="Contraseña" required></label>
+     <button class="btn" style="justify-content:center" id="loginBtn">Entrar</button>
    </form>
    `;
   $("#loginForm").onsubmit=async e=>{
@@ -743,21 +743,28 @@ async function gateConnect(err=""){
       <h1>VOREK Cloud</h1>`+CLOUDUP_SVG+`
       <p>Buscando tu conexión guardada…</p>
       <span class="uv-dots"><i></i><i></i><i></i></span>`;
-    try{
-      const r=await api("connection-status");
-      if(r.saved&&r.valid){
-        savedConn=true;ndus="";tbUser=r.user;quota=r.quota;
-        enterApp();toast("Hola, "+(tbUser?.name||"Frailin"));
-        return;
+    for(let attempt=0;attempt<3;attempt++){
+      try{
+        const r=await api("connection-status");
+        if(r.saved&&r.valid){
+          savedConn=true;ndus="";tbUser=r.user;quota=r.quota;
+          enterApp();
+          return;
+        }
+        if(r.saved&&!r.valid&&r.confirmed){err="Tu sesión de TeraBox caducó. Pega una nueva y queda guardada.";break}
+        if(!r.saved)break;
+      }catch{
+        if(attempt<2){await new Promise(res=>setTimeout(res,800*(attempt+1)));continue}
+        // Puente/red temporal: no pedir ndus, entrar y reintentar en vistas.
+        savedConn=true;ndus="";enterApp();return;
       }
-      if(r.saved&&!r.valid)err="Tu conexión guardada de TeraBox caducó. Pega una sesión nueva y la reemplazo en tu cuenta.";
-    }catch{/* sin guardada o puente caído: se pide pegar */ }
+    }
   }
   $("#gateCard").classList.remove("splash");
   $("#gateCard").innerHTML=`
    <img class="logo" src="/assets/logo-cloud.png?v=1.6.0" alt="VOREK">
    <h1>Conecta tu TeraBox</h1>
-   <p class="sub">Tus archivos viven en tu cuenta de TeraBox de 1 TB.<br>Conéctala una vez y queda guardada en tu cuenta.</p>
+   <p class="sub">Una sola vez. Después entras solo con tu correo y contraseña.</p>
    <div class="steps">
      <div><b>1.</b> Abre <b>terabox.com</b> con tu sesión iniciada.</div>
      <div><b>2.</b> Pulsa <code>F12</code> → <b>Aplicación</b> → <b>Cookies</b> → terabox.com.</div>
@@ -781,7 +788,7 @@ async function gateConnect(err=""){
       tbUser=r.user;quota=r.quota;savedConn=!!r.saved;
       if(savedConn)ndus=""; /* ya vive cifrada en el servidor */
       enterApp();
-      toast(savedConn?"Guardada en tu cuenta. La próxima entras directo":"Nube conectada. Hola, "+(tbUser?.name||"Frailin"));
+      toast("Hola, "+(tbUser?.name||"Frailin"));
     }catch(ex){ndus="";gateConnect(ex.message)}
   };
   $("#signOutBtn").onclick=async()=>{await sb.auth.signOut();me=null;gateLogin()};
