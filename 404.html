@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VOREK Cloud — cloud.vorek.lat</title>
 <meta name="description" content="Tu nube personal VOREK: tus archivos, en tu cuenta, desde cualquier navegador.">
-<link rel="icon" href="/assets/favicon-cloud.png?v=1.6.4">
+<link rel="icon" href="/assets/favicon-cloud.png?v=1.7.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="VOREK Cloud">
-<link rel="apple-touch-icon" href="/assets/favicon-cloud.png?v=1.6.4">
+<link rel="apple-touch-icon" href="/assets/favicon-cloud.png?v=1.7.0">
 <script>try{var _t=localStorage.getItem("vorek-cloud-theme");if(_t!=="dark"&&_t!=="light")_t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=_t}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>
 :root{
@@ -369,6 +369,32 @@ button,.btn,input,select,textarea,.search,.countpill,.chip,.seg,.seg button,
 .ftable{border-radius:20px!important;overflow:hidden}
 .trow,.thead{border-radius:14px!important}
 ::-webkit-scrollbar-thumb{border-radius:999px}
+
+/* ===== v1.7 lista completa ===== */
+:root{--faint:#8a8a9e}
+html[data-theme="dark"]{--faint:#9d9dab;--mut:#b8b8c4}
+#toast button{margin-left:12px;color:#7db1ff;font-weight:900}
+html[data-theme="dark"] #toast button{color:#7c3aed}
+#musicbar{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);z-index:45;display:flex;align-items:center;gap:12px;width:min(680px,calc(100vw - 24px));padding:12px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--stroke);box-shadow:var(--shadow);transition:transform .25s ease}
+#musicbar.show{transform:translateX(-50%)}
+#musicbar .grow{flex:1;min-width:0}
+#musicbar .name{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+#musicbar audio{width:min(300px,42vw);height:36px}
+@media(max-width:860px){#musicbar{bottom:calc(96px + env(safe-area-inset-bottom));border-radius:24px;flex-wrap:wrap}#musicbar audio{width:100%}}
+.moregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.moregrid button{display:grid;place-items:center;gap:7px;padding:16px 8px;border-radius:20px!important;background:var(--surface2);font-weight:800;font-size:13px;color:var(--text)}
+.moregrid button.on{background:var(--accent-soft);color:var(--accent)}
+.infogrid{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;font-size:14px;margin:6px 0 4px}
+.infogrid dt{color:var(--mut);font-weight:800}.infogrid dd{margin:0;word-break:break-all}
+kbd{background:var(--surface3);border:1px solid var(--stroke2);border-bottom-width:2px;border-radius:7px;padding:1px 7px;font-family:inherit;font-size:12.5px;font-weight:800}
+.shortcutrow{display:flex;justify-content:space-between;gap:16px;padding:9px 2px;border-top:1px solid var(--stroke);font-size:14px}
+#previewBody pre .tk-k{color:#9333ea;font-weight:700}#previewBody pre .tk-s{color:#16a34a}
+#previewBody pre .tk-c{color:var(--faint);font-style:italic}#previewBody pre .tk-n{color:#ea580c}
+html[data-theme="dark"] #previewBody pre .tk-k{color:#c4b5fd}html[data-theme="dark"] #previewBody pre .tk-s{color:#86efac}
+html[data-theme="dark"] #previewBody pre .tk-n{color:#fdba74}
+.confirmico{width:62px;height:62px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.confirmico.danger{background:#fff1f3;color:var(--red)}
+html[data-theme="dark"] .confirmico.danger{background:#3a1626}
 </style>
 </head>
 <body>
@@ -377,7 +403,7 @@ button,.btn,input,select,textarea,.search,.countpill,.chip,.seg,.seg button,
 <section id="gate">
   <button class="themebtn" id="gateTheme" onclick="toggleTheme()" title="Cambiar claro / oscuro" aria-label="Cambiar claro / oscuro"><svg class="sun" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
   <div class="glass gate-card splash" id="gateCard">
-    <img class="logo" src="/assets/logo-cloud.png?v=1.6.4" alt="VOREK">
+    <img class="logo" src="/assets/logo-cloud.png?v=1.7.0" alt="VOREK">
     <h1>VOREK Cloud</h1>
     <svg class="cloudup" viewBox="0 0 210 170" aria-hidden="true"><defs><linearGradient id="cloudGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent-dark)"/></linearGradient></defs><g class="cloudbody"><path d="M58 108a30 30 0 0 1-4-59.6A42 42 0 0 1 136 34a34 34 0 0 1 30 33.4A27 27 0 0 1 158 108Z" fill="url(#cloudGrad)" opacity=".95"/></g><line class="trail" x1="105" y1="112" x2="105" y2="150" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" opacity=".45"/><g class="upfile"><rect x="88" y="104" width="34" height="42" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5"/><path d="M96 118h18M96 127h18M96 136h11" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" opacity=".65"/></g><g class="uparrow"><path d="M105 96V74M93 86l12-12 12 12" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
     <p>Abriendo tu nube…</p>
@@ -389,7 +415,7 @@ button,.btn,input,select,textarea,.search,.countpill,.chip,.seg,.seg button,
 <div id="app">
   <div class="layout">
     <aside>
-      <div class="brand"><img src="/assets/logo-cloud.png?v=1.6.4" alt="VOREK Cloud"></div>
+      <div class="brand"><img src="/assets/logo-cloud.png?v=1.7.0" alt="VOREK Cloud"></div>
       <nav id="nav"></nav>
     </aside>
     <main>
@@ -433,6 +459,7 @@ button,.btn,input,select,textarea,.search,.countpill,.chip,.seg,.seg button,
 </div>
 
 <div class="selbar glass" id="selbar"></div>
+<div id="musicbar" aria-label="Reproductor de música"></div>
 <div class="ctxmenu" id="ctxMenu" role="menu"></div>
 <div id="toast"></div>
 <div id="dropveil"><div>Suelta para subir a tu nube</div></div>
@@ -476,7 +503,25 @@ const cleanMsg=m=>/\[object Object\]|Invalid URL/i.test(String(m||""))
 const fmtBytes=b=>{b=Number(b||0);if(b<1024)return b+" B";if(b<1048576)return (b/1024).toFixed(0)+" KB";if(b<1073741824)return (b/1048576).toFixed(1)+" MB";if(b<1099511627776)return (b/1073741824).toFixed(2)+" GB";return (b/1099511627776).toFixed(2)+" TB"};
 const plural=(n,w="archivo")=>n.toLocaleString("es")+" "+w+(n===1?"":"s");
 const fmtDate=ts=>{if(!ts)return"—";const d=new Date(ts*1000);return isNaN(d)?"—":d.toLocaleDateString("es-DO",{day:"numeric",month:"short",year:"numeric"})};
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),4200)}
+function toast(m,actionLabel,actionFn){const t=$("#toast");t.innerHTML=esc(m)+(actionLabel?` <button id="toastAct">${esc(actionLabel)}</button>`:"");t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),actionLabel?8000:4200);const b=t.querySelector("#toastAct");if(b)b.onclick=()=>{t.classList.remove("show");actionFn&&actionFn()}}
+const undoStack=[];
+function pushUndo(label,fn){undoStack.push({label,fn});if(undoStack.length>20)undoStack.shift();toast(label,"Deshacer",()=>undoLast())}
+async function undoLast(){const u=undoStack.pop();if(!u)return toast("Nada que deshacer");try{await u.fn();toast("Deshecho")}catch(e){toast(e.message)}}
+function confirmModal(title,msg,okLabel="Confirmar",danger=false){
+  return new Promise(res=>{
+    openModal(`<div style="text-align:center"><div class="confirmico ${danger?"danger":""}">${ico(danger?"trash":"info",28)}</div>
+      <h3>${esc(title)}</h3><p class="hint" style="margin-bottom:4px">${esc(msg)}</p></div>
+      <div class="actions" style="justify-content:center">
+      <button class="btn ghost" id="cfNo">Cancelar</button>
+      <button class="btn ${danger?"danger":""}" id="cfYes">${esc(okLabel)}</button></div>`);
+    $("#cfNo").onclick=()=>{closeModal();res(false)};
+    $("#cfYes").onclick=()=>{closeModal();res(true)};
+    $("#cfYes").focus();
+  });
+}
+let prefsTimer=null;
+function syncPrefsSoon(){if(demo)return;clearTimeout(prefsTimer);prefsTimer=setTimeout(()=>{api("prefs-set",{favorites:[...favorites],activity:activityLog.slice(0,80)}).catch(()=>{})},900)}
+async function loadPrefs(){if(demo)return;try{const r=await api("prefs-get");if(Array.isArray(r.favorites)&&r.favorites.length){favorites=new Set([...favorites,...r.favorites]);try{localStorage.setItem("vorek-cloud-favs",JSON.stringify([...favorites]))}catch{}}if(Array.isArray(r.activity)&&r.activity.length){const seen=new Set(activityLog.map(a=>a.at+a.txt));for(const a of r.activity)if(!seen.has(a.at+a.txt))activityLog.push(a);activityLog.sort((a,b)=>b.at-a.at);activityLog=activityLog.slice(0,80);try{localStorage.setItem("vorek-cloud-activity",JSON.stringify(activityLog))}catch{}}syncPrefsSoon()}catch{}}
 document.addEventListener("pointerdown",e=>{const b=e.target.closest("button");if(!b)return;b.classList.add("pressing");setTimeout(()=>b.classList.remove("pressing"),140)});
 
 /* Iconos lineales consistentes */
@@ -522,22 +567,22 @@ const ico=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="n
 /* ===== Estado ===== */
 const NAV=[
  ["inicio","home","Inicio"],["archivos","folder","Mis archivos"],["fotos","image","Fotos"],
- ["videos","video","Vídeos"],["documentos","doc","Documentos"],["favoritos","star","Favoritos"],["compartidos","share","Compartidos"],["actividad","activity","Actividad"],
+ ["videos","video","Vídeos"],["musica","music","Música"],["documentos","doc","Documentos"],["favoritos","star","Favoritos"],["compartidos","share","Compartidos"],["actividad","activity","Actividad"],
  ["recientes","clock","Recientes"],["papelera","trash","Papelera"],["config","gear","Configuración"]
 ];
 const TITLES={inicio:["Inicio","Tus archivos, siempre a mano"],archivos:["Mis archivos","Todo tu almacenamiento"],
  fotos:["Fotos","Tus imágenes"],videos:["Vídeos","Tus vídeos"],documentos:["Documentos","Tus documentos"],
- favoritos:["Favoritos","Lo que marcas con estrella"],compartidos:["Compartidos","Enlaces que has creado"],actividad:["Actividad","Lo que has hecho en tu nube"],recientes:["Recientes","Lo último que subiste"],
+ musica:["Música","Tu música, con reproductor"],favoritos:["Favoritos","Lo que marcas con estrella"],compartidos:["Compartidos","Enlaces que has creado"],actividad:["Actividad","Lo que has hecho en tu nube"],recientes:["Recientes","Lo último que subiste"],
  papelera:["Papelera","Lo eliminado, antes de irse del todo"],config:["Configuración","Tu nube, a tu manera"],
  buscar:["Buscar","Resultados en toda tu nube"]};
-const CATS={videos:1,fotos:3,documentos:4};
+const CATS={videos:1,musica:2,fotos:3,documentos:4};
 let me=null, ndus="", tbUser=null, quota=null, demo=false;
 let view="inicio", dir="/VorekCloud", files=[], shares=[], selected=new Set(), layout="grid", sortBy="name";
 let transfers=[];
 let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem("vorek-cloud-favs")||"[]"))}catch{}
 let activityLog=[];try{activityLog=JSON.parse(localStorage.getItem("vorek-cloud-activity")||"[]")}catch{}
-function logActivity(txt){activityLog.unshift({txt,at:Date.now()});activityLog=activityLog.slice(0,80);try{localStorage.setItem("vorek-cloud-activity",JSON.stringify(activityLog))}catch{}}
-function toggleFav(id){favorites.has(id)?favorites.delete(id):favorites.add(id);try{localStorage.setItem("vorek-cloud-favs",JSON.stringify([...favorites]))}catch{}const f=findFile(id);logActivity((favorites.has(id)?"Marcaste favorito: ":"Quitaste favorito: ")+(f?.server_filename||""));renderFiles();if(view==="inicio")renderHome()}
+function logActivity(txt){activityLog.unshift({txt,at:Date.now()});activityLog=activityLog.slice(0,80);try{localStorage.setItem("vorek-cloud-activity",JSON.stringify(activityLog))}catch{}syncPrefsSoon()}
+function toggleFav(id){favorites.has(id)?favorites.delete(id):favorites.add(id);try{localStorage.setItem("vorek-cloud-favs",JSON.stringify([...favorites]))}catch{}syncPrefsSoon();const f=findFile(id);logActivity((favorites.has(id)?"Marcaste favorito: ":"Quitaste favorito: ")+(f?.server_filename||""));renderFiles();if(view==="inicio")renderHome()}
 let savedConn=false, stats=null, visibleCount=120, lastSelIdx=-1, loadSeq=0, searchSeq=0;
 let returnCtx=null, downloading=false;
 try{layout=localStorage.getItem("vorek-cloud-layout")||layout;sortBy=localStorage.getItem("vorek-cloud-sort")||sortBy}catch{}
@@ -545,7 +590,7 @@ const TYPE_META={
  documentos:{label:"Documentos",icon:"doc",bg:"#fff4e0",fg:"#f59e0b",view:"documentos"},
  fotos:{label:"Fotos",icon:"image",bg:"#e3f2ff",fg:"#2f7bff",view:"fotos"},
  videos:{label:"Vídeos",icon:"video",bg:"#ffe9e9",fg:"#ef4444",view:"videos"},
- musica:{label:"Música",icon:"music",bg:"#f3e8ff",fg:"#9333ea",view:"recientes"},
+ musica:{label:"Música",icon:"music",bg:"#f3e8ff",fg:"#9333ea",view:"musica"},
  otros:{label:"Otros archivos",icon:"file",bg:"#ffe3ee",fg:"#ec4899",view:"archivos"}};
 function typeOf(f){
   const ext=(f.server_filename.split(".").pop()||"").toLowerCase();
@@ -732,7 +777,7 @@ async function apiChunk(form,onProgress,signal,attempt=0){
 function gateLogin(err=""){
   $("#gate").style.display="grid";$("#app").style.display="none";$("#gateCard").classList.remove("splash");
   $("#gateCard").innerHTML=`
-   <img class="logo" src="/assets/logo-cloud.png?v=1.6.4" alt="VOREK">
+   <img class="logo" src="/assets/logo-cloud.png?v=1.7.0" alt="VOREK">
    <h1>VOREK Cloud</h1>
    <p class="sub">Entra con tu correo y contraseña.</p>
    <form id="loginForm">
@@ -759,7 +804,7 @@ async function gateConnect(err=""){
   $("#gate").style.display="grid";$("#app").style.display="none";
   if(!err&&!demo){
     $("#gateCard").classList.add("splash");
-    $("#gateCard").innerHTML=`<img class="logo" src="/assets/logo-cloud.png?v=1.6.4" alt="VOREK">
+    $("#gateCard").innerHTML=`<img class="logo" src="/assets/logo-cloud.png?v=1.7.0" alt="VOREK">
       <h1>VOREK Cloud</h1>`+CLOUDUP_SVG+`
       <p>Buscando tu conexión guardada…</p>
       <span class="uv-dots"><i></i><i></i><i></i></span>`;
@@ -782,7 +827,7 @@ async function gateConnect(err=""){
   }
   $("#gateCard").classList.remove("splash");
   $("#gateCard").innerHTML=`
-   <img class="logo" src="/assets/logo-cloud.png?v=1.6.4" alt="VOREK">
+   <img class="logo" src="/assets/logo-cloud.png?v=1.7.0" alt="VOREK">
    <h1>Conecta tu TeraBox</h1>
    <p class="sub">Una sola vez. Después entras solo con tu correo y contraseña.</p>
    <div class="steps">
@@ -814,7 +859,7 @@ async function gateConnect(err=""){
   $("#signOutBtn").onclick=async()=>{await sb.auth.signOut();me=null;gateLogin()};
 }
 async function disconnectSaved(){
-  if(!confirm("¿Borrar tu conexión de TeraBox guardada? Tendrás que pegar tu ndus otra vez para entrar."))return;
+  if(!await confirmModal("Desconectar TeraBox","Se borrará tu conexión guardada y tendrás que pegar tu ndus otra vez para entrar.","Desconectar",true))return;
   try{
     if(!demo)await api("disconnect");
     savedConn=false;ndus="";tbUser=null;stats=null;
@@ -825,7 +870,7 @@ async function disconnectSaved(){
 function enterApp(){
   $("#gate").style.display="none";$("#app").style.display="block";
   $("#avatarBox").textContent=(me?.email||"F")[0].toUpperCase();
-  renderNav();renderStorage();refreshQuota();loadStats();refreshRecent();prefetchIdle();
+  renderNav();renderStorage();refreshQuota();loadStats();refreshRecent();prefetchIdle();loadPrefs();
   if(returnCtx){
     const ctx=returnCtx;returnCtx=null;dir=ctx.dir||"/VorekCloud";
     if(ctx.q){$("#searchInput").value=ctx.q;$("#searchInput").dispatchEvent(new Event("input"))}
@@ -863,8 +908,9 @@ async function loadStats(){
 function renderNav(){
   $("#nav").innerHTML=NAV.map(([id,ic,label])=>
     `<button class="navitem ${view===id?"on":""}" onclick="go('${id}')">${ico(ic,20)}${label}</button>`).join("");
-  $("#mobilebar").innerHTML=[["inicio","home","Inicio"],["archivos","folder","Archivos"],["fotos","image","Fotos"],["recientes","clock","Recientes"],["config","gear","Ajustes"]]
-    .map(([id,ic,label])=>`<button class="${view===id?"on":""}" onclick="go('${id}')">${ico(ic,21)}${label}</button>`).join("");
+  $("#mobilebar").innerHTML=[["inicio","home","Inicio"],["archivos","folder","Archivos"],["fotos","image","Fotos"],["musica","music","Música"]]
+    .map(([id,ic,label])=>`<button class="${view===id?"on":""}" onclick="go('${id}')">${ico(ic,21)}${label}</button>`).join("")
+    +`<button class="${!["inicio","archivos","fotos","musica"].includes(view)?"on":""}" onclick="moreSheet()">${ico("grid",21)}Más</button>`;
   const chip=$("#connChip");
   if(demo){chip.textContent="Sin conectar";chip.className="chip amber"}
   else{chip.textContent="● "+(tbUser?.name||"TeraBox conectado");chip.className="chip green"}
@@ -906,6 +952,15 @@ async function refreshQuota(force=false){
   if(demo)return;
   const hit=cachedData("quota");if(hit&&!quota){quota=hit;renderStorage()}
   try{quota=await fetchCached("quota",{},force);renderStorage()}catch{}
+}
+function moreSheet(){
+  openModal(`<h3>Todas las secciones</h3><div class="moregrid">${NAV.map(([id,ic,label])=>
+    `<button class="${view===id?"on":""}" onclick="closeModal();go('${id}')">${ico(ic,24)}${label}</button>`).join("")}</div>`);
+}
+function shortcutsModal(){
+  const rows=[["Ctrl + K","Buscar"],["Ctrl + A","Seleccionar todo"],["Ctrl + Z","Deshacer eliminar o mover"],["Supr","Eliminar selección"],["Enter","Abrir selección"],["← / →","Anterior / siguiente en vista previa"],["Espacio","Pausar o seguir el vídeo"],["?","Esta ayuda"],["Esc","Cerrar"]];
+  openModal(`<h3>Atajos de teclado</h3>${rows.map(([k,d])=>`<div class="shortcutrow"><span>${d}</span><kbd>${k}</kbd></div>`).join("")}
+   <div class="actions"><button class="btn" onclick="closeModal()">Cerrar</button></div>`);
 }
 function go(id){
   view=id;selected.clear();renderSelbar();renderNav();
@@ -1064,6 +1119,7 @@ function toolbarHtml(){
     ${crumbsHtml()}
     <div class="spacer"></div>
     ${view==="papelera"&&files.length?ib("trash","Vaciar papelera (solo lo tuyo)","clearTrash()","danger"):""}
+    ${view==="musica"&&files.length?ib("play","Reproducir todo","playMusic(sortedFiles().find(f=>!f.isdir)?.fs_id)"):""}
     ${view!=="papelera"&&view!=="actividad"?`${ib("folder","Nueva carpeta","mkdirModal()")}${ib("link","Subir desde enlace","remoteModal()")}${ib("up","Subir archivos","document.querySelector('#filePicker').click()","")}`:""}
     ${files.length?ib("check","Seleccionar todo","selectAll()"):""}
     <button class="btn ghost small" title="Invertir orden" aria-label="Invertir orden" onclick="sortDir*=-1;renderFiles()">${ico("activity",16)}</button>
@@ -1089,6 +1145,7 @@ const EMPTY_MSG={
  papelera:["Papelera vacía","Lo que elimines aparecerá aquí antes de borrarse del todo."],
  fotos:["Sin fotos todavía","Sube tu primera foto y aparecerá aquí."],
  videos:["Sin vídeos todavía","Sube tu primer vídeo y aparecerá aquí."],
+ musica:["Sin música todavía","Sube tu primera canción y aparecerá aquí."],
  documentos:["Sin documentos todavía","Sube tu primer documento y aparecerá aquí."],
  recientes:["Sin recientes todavía","Sube tu primer archivo y aparecerá aquí."],
  favoritos:["Sin favoritos todavía","Toca la estrella de un archivo o carpeta para guardarlo aquí."],
@@ -1154,8 +1211,41 @@ function fileClick(e,id){
 function fileOpen(id){
   const f=findFile(id);if(!f)return;
   if(f.isdir){dir=f.path;view="archivos";$("#pageTitle").textContent="Mis archivos";$("#pageSub").textContent="Todo tu almacenamiento";renderNav();loadView();return}
+  if(typeOf(f)==="musica"&&view==="musica")return playMusic(id);
   previewFile(f);
 }
+let musicQueue=[],musicIdx=-1;
+async function playMusic(id){
+  musicQueue=sortedFiles().filter(f=>!f.isdir&&typeOf(f)==="musica");
+  if(!musicQueue.length)musicQueue=files.filter(f=>!f.isdir&&typeOf(f)==="musica");
+  musicIdx=musicQueue.findIndex(f=>f.fs_id===id);
+  if(musicIdx<0)return;
+  await playMusicAt(musicIdx);
+}
+async function playMusicAt(i){
+  const f=musicQueue[i];if(!f)return;musicIdx=i;
+  const bar=$("#musicbar");
+  bar.innerHTML=`<span style="color:var(--accent)">${ico("music",26)}</span>
+    <div class="grow"><div class="name">${esc(f.server_filename)}</div><div class="meta" style="color:var(--faint);font-size:12px">${fmtBytes(f.size)} · ${i+1} de ${musicQueue.length}</div></div>
+    <button class="btn ghost small" title="Anterior" aria-label="Anterior" onclick="musicStep(-1)">${ico("chevl",17)}</button>
+    <audio id="musicAudio" controls autoplay></audio>
+    <button class="btn ghost small" title="Siguiente" aria-label="Siguiente" onclick="musicStep(1)">${ico("chevr",17)}</button>
+    <button class="btn ghost small" title="Cerrar reproductor" aria-label="Cerrar reproductor" onclick="closeMusic()">${ico("x",16)}</button>`;
+  bar.classList.add("show");
+  const au=$("#musicAudio");
+  au.onended=()=>musicStep(1);
+  try{
+    let link=previewCache.get(f.fs_id);
+    if(!link){const r=await api("download",{items:[{fs_id:f.fs_id,name:f.server_filename}]});
+      const raw=(Array.isArray(r.links)?r.links:[])[0]||{};
+      link={url:bridgeUrl(raw.url),download_url:bridgeUrl(raw.download_url)||bridgeUrl(raw.url)};
+      if(link.url)previewCache.set(f.fs_id,link);}
+    if(!link.url)throw new Error("No se pudo preparar la canción. Inténtalo otra vez.");
+    au.src=link.url;au.play().catch(()=>{});
+  }catch(e){toast(e.message)}
+}
+function musicStep(d){const n=musicIdx+d;if(n>=0&&n<musicQueue.length)playMusicAt(n)}
+function closeMusic(){const bar=$("#musicbar");bar.classList.remove("show");bar.innerHTML="";musicIdx=-1}
 function openDir(d){dir=d;selected.clear();loadView()}
 function renderSelbar(){
   const bar=$("#selbar");const n=selected.size;
@@ -1190,7 +1280,9 @@ function dragOverFolder(e){if(!dragIds.length)return;e.preventDefault();e.curren
 async function dropOnFolder(e,dest){e.preventDefault();e.stopPropagation();e.currentTarget.classList.remove("droptarget");
   const items=files.filter(f=>dragIds.includes(f.fs_id)&&f.path!==dest);dragIds=[];
   if(!items.length)return;
-  try{await api("op",{op:"move",items,dest});selected.clear();toast("Movido a "+dest);logActivity("Moviste "+plural(items.length,"elemento")+" a "+dest);invalidateLists();loadView();refreshRecent()}catch(ex){toast(ex.message)}}
+  const origins=items.map(f=>({f,from:(f.path||"").split("/").slice(0,-1).join("/")||"/VorekCloud"}));
+  try{await api("op",{op:"move",items,dest});selected.clear();logActivity("Moviste "+plural(items.length,"elemento")+" a "+dest);invalidateLists();loadView();refreshRecent();
+    pushUndo("Movido a "+dest,async()=>{for(const o of origins)await api("op",{op:"move",items:[{...o.f,path:dest+"/"+o.f.server_filename}],dest:o.from});invalidateLists();loadView();refreshRecent()})}catch(ex){toast(ex.message)}}
 function closeCtx(){$("#ctxMenu").classList.remove("open")}
 document.addEventListener("click",e=>{if(!e.target.closest("#ctxMenu"))closeCtx()});
 function openCtx(e,id){
@@ -1202,7 +1294,7 @@ function openCtx(e,id){
   m.innerHTML=view==="papelera"
     ? item("restore","Restaurar","restoreSelected()")+item("trash","Eliminar para siempre","deleteForeverSelected()","danger")
     : item("play","Abrir",`fileOpen(${id})`)
-      +(f.isdir?"":item("download","Descargar","downloadSelected()")+item("share","Compartir enlace","shareModal()"))
+      +(f.isdir?"":(typeOf(f)==="musica"?item("play","Reproducir",`playMusic(${id})`):"")+item("download","Descargar","downloadSelected()")+item("share","Compartir enlace","shareModal()"))
       +item("star",favorites.has(id)?"Quitar favorito":"Favorito",`toggleFav(${id})`)
       +item("edit","Renombrar","renameModal()")
       +item("move","Mover a…","moveModal('move')")
@@ -1215,20 +1307,24 @@ function openCtx(e,id){
   m.querySelector("button")?.focus();
 }
 function infoModal(id){const f=findFile(id);if(!f)return;
-  openModal(`<h3>${esc(f.server_filename)}</h3><p class="hint">
-    Tipo: ${f.isdir?"Carpeta":TYPE_META[typeOf(f)].label}<br>
-    Tamaño: ${f.isdir?"—":fmtBytes(f.size)}<br>
-    Modificado: ${fmtDate(f.server_mtime)}<br>
-    Ruta: ${esc(f.path||"")}</p>
-    <div class="actions"><button class="btn" onclick="closeModal()">Cerrar</button></div>`)}
-async function restoreSelected(){
-  const items=selFiles();if(!items.length)return;
-  try{await api("trash-restore",{items});selected.clear();toast("Restaurado a su carpeta");logActivity("Restauraste "+plural(items.length,"elemento"));invalidateLists();loadView();refreshRecent();loadStats()}
-  catch(e){toast(e.message)}
-}
+  const ext=f.isdir?"":(f.server_filename.split(".").pop()||"").toUpperCase();
+  openModal(`<h3>${esc(f.server_filename)}</h3>
+    <dl class="infogrid">
+      <dt>Tipo</dt><dd>${f.isdir?"Carpeta":TYPE_META[typeOf(f)].label+(ext?" · "+ext:"")}</dd>
+      <dt>Tamaño</dt><dd>${f.isdir?"—":fmtBytes(f.size)+" ("+Number(f.size||0).toLocaleString("es")+" bytes)"}</dd>
+      <dt>Modificado</dt><dd>${fmtDate(f.server_mtime)}</dd>
+      ${f.server_ctime?`<dt>Creado</dt><dd>${fmtDate(f.server_ctime)}</dd>`:""}
+      <dt>Carpeta</dt><dd>${esc((f.path||"").split("/").slice(0,-1).join("/")||"/VorekCloud")}</dd>
+      <dt>Ruta</dt><dd>${esc(f.path||"")}</dd>
+      <dt>Favorito</dt><dd>${favorites.has(f.fs_id)?"Sí":"No"}</dd>
+    </dl>
+    <div class="actions">
+      ${f.isdir?"":`<button class="btn ghost" onclick="selected=new Set([${f.fs_id}]);closeModal();downloadSelected()">Descargar</button>
+      <button class="btn ghost" onclick="selected=new Set([${f.fs_id}]);shareModal()">Compartir</button>`}
+      <button class="btn" onclick="closeModal()">Cerrar</button></div>`)}
 async function deleteForeverSelected(){
   const items=selFiles();if(!items.length)return;
-  if(!confirm("¿Eliminar para siempre "+plural(items.length,"elemento")+"? No se podrá recuperar."))return;
+  if(!await confirmModal("Eliminar para siempre","Se eliminará "+plural(items.length,"elemento")+" y no se podrá recuperar.","Eliminar para siempre",true))return;
   try{await api("trash-delete",{items});selected.clear();toast("Eliminado para siempre");logActivity("Eliminaste para siempre "+plural(items.length,"elemento"));invalidateLists();loadView();refreshQuota(true);loadStats()}
   catch(e){toast(e.message)}
 }
@@ -1244,7 +1340,7 @@ async function downloadSelected(){
   if(!items.length)return toast("Selecciona un archivo para descargar");
   downloading=true;
   try{
-    toast(items.length>1?"Preparando "+items.length+" descargas…":"Preparando descarga…");
+    toast(items.length>1?"Preparando "+items.length+" descargas ("+fmtBytes(items.reduce((a,f)=>a+(f.size||0),0))+")…":"Preparando descarga…");
     const r=await api("download",{items:items.map(f=>({fs_id:f.fs_id,name:f.server_filename}))});
     const links=(Array.isArray(r.links)?r.links:[]).map(l=>bridgeUrl(l?.download_url)||bridgeUrl(l?.url)).filter(Boolean);
     if(!links.length)throw new Error("El puente no devolvió un enlace válido para descargar. Inténtalo otra vez.");
@@ -1262,13 +1358,14 @@ async function downloadSelected(){
 }
 async function deleteSelected(){
   const items=selFiles();
-  if(!confirm(`¿Eliminar ${items.length} elemento(s)? Irán a la papelera.`))return;
-  try{await api("op",{op:"delete",items});selected.clear();toast("Eliminado");logActivity("Eliminaste "+plural(items.length,"elemento"));invalidateLists();loadView();refreshQuota(true);loadStats();refreshRecent()}
+  if(!await confirmModal("Eliminar","Irá a la papelera: "+plural(items.length,"elemento")+". Podrás restaurarlo desde ahí o deshacer con Ctrl+Z.","Eliminar",true))return;
+  try{await api("op",{op:"delete",items});selected.clear();logActivity("Eliminaste "+plural(items.length,"elemento"));invalidateLists();loadView();refreshQuota(true);loadStats();refreshRecent();
+    pushUndo("Eliminado · "+plural(items.length,"elemento"),async()=>{await api("trash-restore",{items});invalidateLists();loadView();refreshRecent();loadStats()})}
   catch(e){toast(e.message)}
 }
 async function clearTrash(){
   if(!files.length)return;
-  if(!confirm("¿Vaciar la papelera? Solo se eliminará para siempre lo de tu carpeta VorekCloud ("+plural(files.length,"elemento")+")."))return;
+  if(!await confirmModal("Vaciar papelera","Solo se eliminará para siempre lo de tu carpeta VorekCloud ("+plural(files.length,"elemento")+").","Vaciar",true))return;
   try{await api("trash-delete",{items:files});toast("Papelera vacía");logActivity("Vaciaste la papelera");invalidateLists();loadView();refreshQuota(true);loadStats()}
   catch(e){toast(e.message)}
 }
@@ -1296,8 +1393,10 @@ function renameModal(){
   const inp=$("#mName");const dot=f.server_filename.lastIndexOf(".");
   if(dot>0)inp.setSelectionRange(0,dot);
   $("#mForm").onsubmit=async e=>{e.preventDefault();
-    try{await api("op",{op:"rename",items:[{...f,newname:$("#mName").value.trim()}]});
-      closeModal();selected.clear();toast("Renombrado");logActivity("Renombraste un elemento");invalidateLists();loadView();refreshRecent()}
+    const newname=$("#mName").value.trim(),oldname=f.server_filename;
+    try{await api("op",{op:"rename",items:[{...f,newname}]});
+      closeModal();selected.clear();logActivity("Renombraste un elemento");invalidateLists();loadView();refreshRecent();
+      pushUndo("Renombrado a "+newname,async()=>{await api("op",{op:"rename",items:[{...f,path:(f.path||"").split("/").slice(0,-1).join("/")+"/"+newname,newname:oldname}]});invalidateLists();loadView();refreshRecent()})}
     catch(ex){toast(ex.message)}};
 }
 function moveModal(op){
@@ -1326,8 +1425,11 @@ function moveModal(op){
   }
   browse("/VorekCloud");
   $("#pickGo").onclick=async()=>{
+    const origins=items.map(f=>({f,from:(f.path||"").split("/").slice(0,-1).join("/")||"/VorekCloud"}));
     try{await api("op",{op,items,dest});
-      closeModal();selected.clear();toast(op==="move"?"Movido a "+dest:"Copiado a "+dest);invalidateLists();loadView();loadStats();refreshRecent();refreshQuota(true)}
+      closeModal();selected.clear();invalidateLists();loadView();loadStats();refreshRecent();refreshQuota(true);
+      if(op==="move")pushUndo("Movido a "+dest,async()=>{for(const o of origins)await api("op",{op:"move",items:[{...o.f,path:dest+"/"+o.f.server_filename}],dest:o.from});invalidateLists();loadView();refreshRecent()});
+      else toast("Copiado a "+dest)}
     catch(ex){toast(ex.message)}
   };
 }
@@ -1351,7 +1453,10 @@ function shareModal(){
         ? `<label>Tu enlace<input readonly value="${esc(urlString(r.link))}" onclick="this.select()"></label>
            ${r.pass?`<p class="hint" style="margin:8px 0 0">Clave: <b>${esc(r.pass)}</b></p>`:""}`
         : `<p class="hint">Enlace creado; míralo en Compartidos.</p>`;
-      invalidateCache(["shares"]);toast("Enlace creado");logActivity("Creaste un enlace compartido");
+      if(urlString(r.link)){try{await navigator.clipboard.writeText(urlString(r.link));toast("Enlace creado y copiado")}catch{toast("Enlace creado")}}
+      else toast("Enlace creado");
+      const out=$("#shareOut");if(out&&urlString(r.link))out.insertAdjacentHTML("beforeend",`<button type="button" class="btn ghost small" style="margin-top:10px" onclick="navigator.clipboard.writeText('${esc(urlString(r.link))}').then(()=>toast('Enlace copiado'))">Copiar enlace</button>`);
+      invalidateCache(["shares"]);logActivity("Creaste un enlace compartido");
     }catch(ex){toast(ex.message)}
     btn.disabled=false};
 }
@@ -1374,12 +1479,20 @@ const previewCache=new Map();
 const PREVIEW_IMG=["jpg","jpeg","png","gif","webp","bmp","svg","avif"];
 const PREVIEW_VIDEO=["mp4","webm","mov","m4v","mkv"];
 const PREVIEW_AUDIO=["mp3","wav","ogg","m4a","flac","aac","opus"];
-const PREVIEW_TEXT=["txt","md","log","json","csv","xml","html","css","js","ts"];
+const PREVIEW_TEXT=["txt","md","log","json","csv","xml","html","css","js","ts","py","java","c","cpp","h","rs","go","php","rb","sh","yml","yaml","toml","ini","sql"];
 function previewError(f,msg){
   $("#previewBody").innerHTML=`<div style="text-align:center;color:var(--mut);line-height:1.6">
     ${fileIcon(f)}<br><br>${esc(cleanMsg(msg))}<br><br>
     <button class="btn ghost small" onclick="previewFile(previewFileNow,true)">Reintentar</button>
     <button class="btn small" onclick="downloadPreview()" title="Descargar" aria-label="Descargar"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0 4-4m-4 4-4-4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></button></div>`;
+}
+function highlightCode(txt){
+  let h=esc(txt);
+  h=h.replace(/(\/\/[^\n]*|#[^\n]*)/g,'<span class="tk-c">$1</span>');
+  h=h.replace(/(&quot;[^&]*?&quot;|&#39;[^&]*?&#39;)/g,'<span class="tk-s">$1</span>');
+  h=h.replace(/\b(const|let|var|function|return|if|else|for|while|class|import|from|export|new|await|async|def|print|public|static|void|int|fn|mut|struct|impl|package|func|echo|SELECT|FROM|WHERE)\b/g,'<span class="tk-k">$1</span>');
+  h=h.replace(/\b(\d+(?:\.\d+)?)\b/g,'<span class="tk-n">$1</span>');
+  return h;
 }
 async function previewFile(f,keepList=false){
   if(!f)return;
@@ -1453,6 +1566,7 @@ async function previewFile(f,keepList=false){
         }
       };
       im.onclick=()=>{im.classList.toggle("zoom");im.style.cursor=im.classList.contains("zoom")?"zoom-out":"zoom-in"};
+      im.onwheel=e=>{e.preventDefault();pvZoom=Math.min(3,Math.max(1,pvZoom+(e.deltaY<0?0.25:-0.25)));im.style.transform=`rotate(${pvRot}deg) scale(${pvZoom})`};
       const nx=previewList[previewIdx+1];
       if(nx&&PREVIEW_IMG.includes((nx.server_filename.split(".").pop()||"").toLowerCase())&&previewCache.has(nx.fs_id)){
         const pre=new Image();pre.src=previewCache.get(nx.fs_id).url;
@@ -1462,6 +1576,10 @@ async function previewFile(f,keepList=false){
         <video src="${esc(link.url)}" controls autoplay playsinline style="max-width:100%;max-height:68vh;border-radius:14px"></video>
         <div id="previewWait" style="color:var(--mut);margin-top:10px"><span class="spin"></span> Cargando vídeo…</div></div>`;
       const v=body.querySelector("video");
+      pvTools.insertAdjacentHTML("beforeend",
+        `<button class="btn ghost small" title="Retroceder 10 segundos" aria-label="Retroceder 10 segundos" onclick="const v=document.querySelector('#previewBody video');if(v)v.currentTime=Math.max(0,v.currentTime-10)">−10s</button>
+         <button class="btn ghost small" title="Adelantar 10 segundos" aria-label="Adelantar 10 segundos" onclick="const v=document.querySelector('#previewBody video');if(v)v.currentTime+=10">+10s</button>
+         <button class="btn ghost small" title="Pantalla completa" aria-label="Pantalla completa" onclick="const v=document.querySelector('#previewBody video');if(v&&v.requestFullscreen)v.requestFullscreen()">${ico("grid",16)}</button>`);
       v.oncanplay=()=>{const w=$("#previewWait");if(w)w.remove()};
       v.onerror=()=>previewError(f,ext==="mkv"
         ? "Este vídeo MKV no se puede reproducir en el navegador. Descárgalo para verlo."
@@ -1478,7 +1596,7 @@ async function previewFile(f,keepList=false){
       const resp=await bridgeFetch(link.url);
       if(!resp.ok){const why=(await resp.text().catch(()=>"")).trim();throw new Error(why||("No se pudo leer el archivo ("+resp.status+")"))}
       const txt=(await resp.text()).slice(0,200000);
-      body.innerHTML=`<pre>${esc(txt)||"(archivo vacío)"}</pre>`;
+      body.innerHTML=`<pre>${highlightCode(txt)||"(archivo vacío)"}</pre>`;
     }else{
       body.innerHTML=`<div style="text-align:center;color:var(--mut);line-height:1.6">${fileIcon(f)}<br><br>
         Sin vista previa para este tipo de archivo (${esc(ext||"sin extensión")}).<br>
@@ -1525,6 +1643,9 @@ document.addEventListener("keydown",e=>{
     if(e.key==="ArrowRight")previewStep(1);
   }
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#searchInput").focus()}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||"")){e.preventDefault();undoLast()}
+  if(e.key==="?"&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||""))shortcutsModal();
+  if(e.key===" "&&$("#previewModal").classList.contains("open")){const v=$("#previewBody video");if(v){e.preventDefault();v.paused?v.play():v.pause()}}
   const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"");
   if(!typing&&$("#app").style.display==="block"){
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="a"&&files.length){e.preventDefault();selectAll()}
@@ -1594,7 +1715,7 @@ function renderShares(){
 }
 async function cancelShare(id){
   if(id===""||id==null)return toast("Este enlace no trae identificador");
-  if(!confirm("¿Cancelar este enlace? Dejará de funcionar."))return;
+  if(!await confirmModal("Cancelar enlace","Este enlace dejará de funcionar para quien lo tenga.","Cancelar enlace",true))return;
   try{await api("share-cancel",{ids:[isNaN(+id)?id:+id]});toast("Enlace cancelado");invalidateCache(["shares"]);loadView()}
   catch(e){toast(e.message)}
 }
@@ -1624,7 +1745,8 @@ function renderConfig(){
          <button class="btn ghost small" onclick="toggleTheme()">Cambiar a ${document.documentElement.dataset.theme==="dark"?"claro":"oscuro"}</button>
        </div>
        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-         <div style="flex:1;min-width:220px"><b>Atajos</b><div style="color:var(--faint);font-size:13px;line-height:1.6">Ctrl+K buscar · Ctrl+A seleccionar todo · Supr eliminar · Enter abrir · ←/→ en vista previa · Esc cerrar</div></div>
+         <div style="flex:1;min-width:220px"><b>Atajos</b><div style="color:var(--faint);font-size:13px;line-height:1.6">Ctrl+K buscar · Ctrl+Z deshacer · Ctrl+A seleccionar todo · Supr eliminar · Enter abrir · ←/→ en vista previa · Esc cerrar</div></div>
+         <button class="btn ghost small" onclick="shortcutsModal()">Ver atajos</button>
        </div>
      </div>
    </div>`;
@@ -1654,7 +1776,13 @@ $("#searchInput").addEventListener("input",e=>{
     $("#pageTitle").textContent="Buscar";$("#pageSub").textContent="Resultados para «"+q+"»";
     const hitSearch=!demo&&cachedData("search",{q});
     if(hitSearch){files=hitSearch.list||[];visibleCount=120;renderFiles()}
-    else $("#view").innerHTML=loadingHtml();
+    else{
+      const pool=[...(cachedData("list",{dir:"/VorekCloud"})?.list||[]),...(cachedData("recent")?.list||[])];
+      const seen=new Map(pool.map(f=>[f.fs_id,f]));
+      const local=[...seen.values()].filter(f=>f.server_filename.toLowerCase().includes(q.toLowerCase()));
+      if(local.length){files=local;visibleCount=120;renderFiles()}
+      else $("#view").innerHTML=loadingHtml();
+    }
     try{
       const found=demo?demoFiles.filter(f=>f.server_filename.toLowerCase().includes(q.toLowerCase()))
         :((await fetchCached("search",{q})).list||[]);
@@ -1664,7 +1792,7 @@ $("#searchInput").addEventListener("input",e=>{
       if(seq!==searchSeq)return;
       $("#view").innerHTML=`<div class="empty"><b>La búsqueda falló</b>${esc(ex.message)}<br><br><button class="btn ghost small" onclick="$('#searchInput').dispatchEvent(new Event('input'))">Reintentar</button></div>`;
     }
-  },450);
+  },180);
 });
 
 /* ===== MD5 + CRC32 en el navegador (para subir por partes) ===== */
@@ -1787,7 +1915,8 @@ async function hashAndUpload(file,destDir){
         await apiChunk(form,frac=>{
           t.done=base+frac*Math.min(CHUNK,file.size-i*CHUNK)/2;
           const secs=(Date.now()-started)/1000;
-          if(secs>0.4&&frac>0){t.speed=frac*Math.min(CHUNK,file.size-i*CHUNK)/secs;
+          if(secs>0.4&&frac>0){const inst=frac*Math.min(CHUNK,file.size-i*CHUNK)/secs;
+            t.speed=t.speed?t.speed*0.6+inst*0.4:inst;
             t.eta=Math.max(1,Math.round((file.size-t.done*2)/Math.max(t.speed,1)))}
           renderTransfers();
         },t.abort.signal);
@@ -1837,9 +1966,27 @@ let dragDepth=0;
 document.addEventListener("dragenter",e=>{e.preventDefault();if($("#app").style.display!=="block")return;dragDepth++;$("#dropveil").classList.add("show")});
 document.addEventListener("dragleave",e=>{dragDepth=Math.max(0,dragDepth-1);if(!dragDepth)$("#dropveil").classList.remove("show")});
 document.addEventListener("dragover",e=>e.preventDefault());
-document.addEventListener("drop",e=>{
+document.addEventListener("drop",async e=>{
   e.preventDefault();dragDepth=0;$("#dropveil").classList.remove("show");
   if($("#app").style.display!=="block")return;
+  const items=[...(e.dataTransfer.items||[])];
+  const entries=items.map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);
+  if(entries.some(en=>en.isDirectory)){
+    const out=[];
+    const walk=async(en,path)=>{
+      if(en.isFile){await new Promise(res=>en.file(f=>{try{Object.defineProperty(f,"webkitRelativePath",{value:path+f.name})}catch{}out.push(f);res()},res))}
+      else if(en.isDirectory){
+        const reader=en.createReader();
+        let batch;
+        do{batch=await new Promise(res=>reader.readEntries(res,()=>res([])));
+          for(const child of batch)await walk(child,path+en.name+"/");
+        }while(batch.length);
+      }
+    };
+    for(const en of entries)await walk(en,"");
+    if(out.length)uploadFiles(out);
+    return;
+  }
   if(e.dataTransfer.files.length)uploadFiles([...e.dataTransfer.files]);
 });
 
@@ -1847,6 +1994,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch
 /* ===== Arranque ===== */
 (async()=>{
   const params=new URLSearchParams(location.search);
+  if(params.get("theme")==="dark"||params.get("theme")==="light")document.documentElement.dataset.theme=params.get("theme");
   if(params.has("demo")){
     demo=true;me={email:"frailincorderooficial@gmail.com"};
     tbUser={name:"Demo"};quota={total:1099511627776,used:80530636800};
