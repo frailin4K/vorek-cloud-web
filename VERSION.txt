@@ -1,3 +1,7 @@
+VOREK Cloud web v1.6.0
+2026-12-28
+Producto de uso diario: favoritos, actividad, menu contextual y clic derecho por seccion, arrastrar a carpetas, filtros tipo/fecha/tamano, orden tipo/direccion, pausa/reanudar subida, vista previa girar/zoom/compartir/favorito/info, PWA instalable, iconos con tooltip en acciones, papelera solo restaurar/eliminar para siempre/vaciar solo lo suyo via puente, espanol completo, sin textos demo visibles, plural correcto.
+
 VOREK Cloud web v1.5.7
 2026-12-28
 Arreglo 401 al ver/descargar: el puente vorek-cloud se despliega con verify_jwt=false porque img/video/descarga no pueden mandar Authorization y la puerta de Supabase respondia 401 UNAUTHORIZED_NO_AUTH_HEADER antes de llegar al puente; el POST sigue exigiendo la cuenta propietaria y el GET solo acepta el enlace temporal cifrado. Frontend: sesion VREK refrescada antes de cada peticion y reintento una vez tras refrescar ante 401, respaldo de foto/texto con cabeceras. Arco Storage igual a la referencia Cloudo: arco azul grueso recorriendo la parte superior, resto gris muy claro, cifra real centrada, minimo visual elegante con poco uso. Miniaturas reales llenando la tarjeta con loader y respaldo, videos con miniatura/play/duracion si existe, iconos lindos de colores por tipo en cuadricula y lista. Nada de tarjetas vacias.
