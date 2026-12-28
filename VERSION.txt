@@ -1,3 +1,7 @@
+VOREK Cloud web v1.8.8
+2026-12-28
+frailin@vorek.lat tambien entra como admin (puente acepta su cuenta y la del Gmail propietario, misma conexion guardada) y pantalla para poner contrasena nueva desde el enlace de recuperacion enviado a su buzon.
+
 VOREK Cloud web v1.8.7
 2026-12-28
 Arco de Almacenamiento limpio: pista visible en claro y oscuro, tramo usado honesto integrado al inicio con extremo redondo alineado con la pista, sin rayita ni punto suelto.
