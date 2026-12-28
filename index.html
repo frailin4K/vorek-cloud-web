@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VOREK Cloud — cloud.vorek.lat</title>
 <meta name="description" content="Tu nube personal VOREK: tus archivos, en tu cuenta, desde cualquier navegador.">
-<link rel="icon" href="/assets/favicon-cloud.png?v=1.6.1">
+<link rel="icon" href="/assets/favicon-cloud.png?v=1.6.2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="VOREK Cloud">
-<link rel="apple-touch-icon" href="/assets/favicon-cloud.png?v=1.6.1">
+<link rel="apple-touch-icon" href="/assets/favicon-cloud.png?v=1.6.2">
 <script>try{var _t=localStorage.getItem("vorek-cloud-theme");if(_t!=="dark"&&_t!=="light")_t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=_t}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>
 :root{
@@ -377,7 +377,7 @@ button,.btn,input,select,textarea,.search,.countpill,.chip,.seg,.seg button,
 <section id="gate">
   <button class="themebtn" id="gateTheme" onclick="toggleTheme()" title="Cambiar claro / oscuro" aria-label="Cambiar claro / oscuro"><svg class="sun" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
   <div class="glass gate-card splash" id="gateCard">
-    <img class="logo" src="/assets/logo-cloud.png?v=1.6.1" alt="VOREK">
+    <img class="logo" src="/assets/logo-cloud.png?v=1.6.2" alt="VOREK">
     <h1>VOREK Cloud</h1>
     <svg class="cloudup" viewBox="0 0 210 170" aria-hidden="true"><defs><linearGradient id="cloudGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent-dark)"/></linearGradient></defs><g class="cloudbody"><path d="M58 108a30 30 0 0 1-4-59.6A42 42 0 0 1 136 34a34 34 0 0 1 30 33.4A27 27 0 0 1 158 108Z" fill="url(#cloudGrad)" opacity=".95"/></g><line class="trail" x1="105" y1="112" x2="105" y2="150" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" opacity=".45"/><g class="upfile"><rect x="88" y="104" width="34" height="42" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5"/><path d="M96 118h18M96 127h18M96 136h11" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" opacity=".65"/></g><g class="uparrow"><path d="M105 96V74M93 86l12-12 12 12" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
     <p>Abriendo tu nube…</p>
@@ -389,7 +389,7 @@ button,.btn,input,select,textarea,.search,.countpill,.chip,.seg,.seg button,
 <div id="app">
   <div class="layout">
     <aside>
-      <div class="brand"><img src="/assets/logo-cloud.png?v=1.6.1" alt="VOREK Cloud"><span>Tu nube personal · carpeta VorekCloud</span></div>
+      <div class="brand"><img src="/assets/logo-cloud.png?v=1.6.2" alt="VOREK Cloud"><span>Tu nube personal · carpeta VorekCloud</span></div>
       <nav id="nav"></nav>
     </aside>
     <main>
@@ -732,7 +732,7 @@ async function apiChunk(form,onProgress,signal,attempt=0){
 function gateLogin(err=""){
   $("#gate").style.display="grid";$("#app").style.display="none";$("#gateCard").classList.remove("splash");
   $("#gateCard").innerHTML=`
-   <img class="logo" src="/assets/logo-cloud.png?v=1.6.1" alt="VOREK">
+   <img class="logo" src="/assets/logo-cloud.png?v=1.6.2" alt="VOREK">
    <h1>VOREK Cloud</h1>
    <p class="sub">Entra con tu correo y contraseña.</p>
    <form id="loginForm">
@@ -759,7 +759,7 @@ async function gateConnect(err=""){
   $("#gate").style.display="grid";$("#app").style.display="none";
   if(!err&&!demo){
     $("#gateCard").classList.add("splash");
-    $("#gateCard").innerHTML=`<img class="logo" src="/assets/logo-cloud.png?v=1.6.1" alt="VOREK">
+    $("#gateCard").innerHTML=`<img class="logo" src="/assets/logo-cloud.png?v=1.6.2" alt="VOREK">
       <h1>VOREK Cloud</h1>`+CLOUDUP_SVG+`
       <p>Buscando tu conexión guardada…</p>
       <span class="uv-dots"><i></i><i></i><i></i></span>`;
@@ -782,7 +782,7 @@ async function gateConnect(err=""){
   }
   $("#gateCard").classList.remove("splash");
   $("#gateCard").innerHTML=`
-   <img class="logo" src="/assets/logo-cloud.png?v=1.6.1" alt="VOREK">
+   <img class="logo" src="/assets/logo-cloud.png?v=1.6.2" alt="VOREK">
    <h1>Conecta tu TeraBox</h1>
    <p class="sub">Una sola vez. Después entras solo con tu correo y contraseña.</p>
    <div class="steps">
@@ -1731,7 +1731,7 @@ function renderTransfers(){
      <div style="color:var(--accent)">${ico("up",24)}</div>
      <div class="grow">
        <div class="name">${esc(t.name)}</div>
-       <div class="meta">${esc(t.status)} · ${fmtBytes(t.done)} de ${fmtBytes(t.size)}${t.speed&&!t.finished?" · "+fmtBytes(t.speed)+"/s":""}${t.eta&&!t.finished?" · quedan ~"+t.eta+"s":""}${t.error?" · "+esc(t.error):""}</div>
+       <div class="meta">${esc(t.status)} · ${fmtBytes(t.done)} de ${fmtBytes(t.size)}${t.speed&&!t.finished?" · "+fmtBytes(t.speed)+"/s":""}${t.eta&&!t.finished?" · quedan ~"+(t.eta>=60?Math.round(t.eta/60)+" min":t.eta+" s"):""}${t.error?" · "+esc(t.error):""}</div>
        <div class="bar"><i style="width:${t.size?Math.min(100,t.done/t.size*100):0}%"></i></div>
      </div>
      ${t.finished
@@ -1752,7 +1752,7 @@ async function retryTransfer(i){
   await hashAndUpload(t.file,t.destDir);
 }
 async function hashAndUpload(file,destDir){
-  const t={name:file.webkitRelativePath||file.name,size:file.size,done:0,status:"Preparando…",finished:false,error:"",file,destDir,abort:new AbortController(),speed:0,eta:0};
+  const t={name:file.webkitRelativePath||file.name,size:file.size,done:0,status:"Subiendo…",finished:false,error:"",file,destDir,abort:new AbortController(),speed:0,eta:0};
   transfers.unshift(t);renderTransfers();
   try{
     if(demo)throw new Error("Conecta tu TeraBox para subir de verdad");
@@ -1770,10 +1770,10 @@ async function hashAndUpload(file,destDir){
       if(sliceLeft>0){sliceMd5.update(buf.subarray(0,Math.min(sliceLeft,buf.length)));sliceLeft-=buf.length}
       crc=crc32Update(crc,buf);
       t.done=Math.min(file.size,(i+1)*CHUNK)/2;
-      t.status="Calculando huella…";renderTransfers();
+      t.status="Subiendo…";renderTransfers();
     }
     const hash={file:fileMd5.hex(),slice:sliceMd5.hex(),crc32:crc,chunks:chunkMd5s};
-    t.status="Conectando con TeraBox…";renderTransfers();
+    t.status="Subiendo…";renderTransfers();
     const pre=await api("upload-precreate",{dir:destDir,name:file.name,size:file.size,hash});
     if(pre.return_type!==2){
       for(let i=0;i<chunks;i++){
@@ -1782,7 +1782,7 @@ async function hashAndUpload(file,destDir){
         form.append("ndus",ndus);form.append("dir",destDir);form.append("name",file.name);
         form.append("uploadid",pre.uploadid);form.append("partseq",String(i));
         form.append("uhost",pre.uhost);form.append("file",parts[i],"blob");
-        t.status=`Subiendo parte ${i+1} de ${chunks}…`;renderTransfers();
+        t.status="Subiendo…";renderTransfers();
         const started=Date.now(),base=file.size/2+i*CHUNK/2;
         await apiChunk(form,frac=>{
           t.done=base+frac*Math.min(CHUNK,file.size-i*CHUNK)/2;
@@ -1794,7 +1794,7 @@ async function hashAndUpload(file,destDir){
         t.done=file.size/2+Math.min(file.size,(i+1)*CHUNK)/2;renderTransfers();
       }
     }
-    t.status="Terminando…";renderTransfers();
+    t.status="Subiendo…";renderTransfers();
     await api("upload-create",{dir:destDir,name:file.name,size:file.size,hash,uploadid:pre.uploadid});
     t.done=file.size;t.status="En tu nube";t.finished=true;renderTransfers();
     toast("Subido: "+file.name);logActivity("Subiste "+file.name);
